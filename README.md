@@ -1,22 +1,303 @@
-# CODING AGENTS: READ THIS FIRST
+# Драйв website design — entire project
 
-This is a **handoff bundle** from Claude Design (claude.ai/design).
+This project’s pages, files, and uploads as this browser tab had them at export.
+Anything left out is listed below.
 
-A user mocked up designs in HTML/CSS/JS using an AI design tool, then exported this bundle so a coding agent can implement the designs for real.
+## Contents
 
-## What you should do — IMPORTANT
+- `Canvas.dc.html`
+- `_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/CHANGELOG-standardisation.md`
+- `_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/_ds_bundle.js`
+- `_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/_ds_manifest.json`
+- `_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/components/components.css`
+- `_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/readme.md`
+- `_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/styles.css`
+- `_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/tokens/base.css`
+- `_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/tokens/colors.css`
+- `_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/tokens/elevation.css`
+- `_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/tokens/fonts.css`
+- `_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/tokens/layout.css`
+- `_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/tokens/motion.css`
+- `_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/tokens/space.css`
+- `_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/tokens/typography.css`
+- `assets/favicon.svg`
+- `assets/logo-full-v2.svg`
+- `assets/logo-v2-dark-md.svg`
+- `assets/logo-v2-dark-md2.svg`
+- `assets/logo-v2-dark-sm.svg`
+- `assets/logo-v2-dark.svg`
+- `assets/logo-v2-md.svg`
+- `assets/logo-v2-md2.svg`
+- `assets/logo-v2-sm.svg`
+- `assets/logo-v2.svg`
+- `assets/logo.svg`
+- `assets/notification-badge-96.png`
+- `assets/notification-badge.svg`
+- `assets/notification-icon-192.png`
+- `assets/notification-icon.svg`
+- `assets/operator-kyivstar.svg`
+- `assets/operator-vodafone.svg`
+- `assets/originals/logo-v2-dark.traced.svg`
+- `assets/originals/logo-v2.traced.svg`
+- `assets/originals/logo.traced.svg`
+- `assets/push/alarm-clock.png`
+- `assets/push/alarm-clock.svg`
+- `assets/push/arrow-left-right.png`
+- `assets/push/arrow-left-right.svg`
+- `assets/push/badge-percent.png`
+- `assets/push/badge-percent.svg`
+- `assets/push/banknote.png`
+- `assets/push/banknote.svg`
+- `assets/push/circle-check.png`
+- `assets/push/circle-check.svg`
+- `assets/push/circle-x-proposal.png`
+- `assets/push/circle-x-proposal.svg`
+- `assets/push/circle-x.png`
+- `assets/push/circle-x.svg`
+- `assets/push/clipboard-list.png`
+- `assets/push/clipboard-list.svg`
+- `assets/push/hourglass.png`
+- `assets/push/hourglass.svg`
+- `assets/push/inbox.png`
+- `assets/push/inbox.svg`
+- `assets/push/message-square.png`
+- `assets/push/message-square.svg`
+- `assets/push/shopping-bag.png`
+- `assets/push/shopping-bag.svg`
+- `assets/push/store.png`
+- `assets/push/store.svg`
+- `assets/push/truck.png`
+- `assets/push/truck.svg`
+- `assets/push/undo-2.png`
+- `assets/push/undo-2.svg`
+- `assets/push/v29.3/alarm-clock.png`
+- `assets/push/v29.3/arrow-left-right.png`
+- `assets/push/v29.3/badge-percent.png`
+- `assets/push/v29.3/banknote.png`
+- `assets/push/v29.3/circle-check.png`
+- `assets/push/v29.3/circle-x-proposal.png`
+- `assets/push/v29.3/circle-x.png`
+- `assets/push/v29.3/clipboard-list.png`
+- `assets/push/v29.3/hourglass.png`
+- `assets/push/v29.3/inbox.png`
+- `assets/push/v29.3/message-square.png`
+- `assets/push/v29.3/shopping-bag.png`
+- `assets/push/v29.3/store.png`
+- `assets/push/v29.3/truck.png`
+- `assets/push/v29.3/undo-2.png`
+- `assets/push/v29.3/wallet.png`
+- `assets/push/wallet.png`
+- `assets/push/wallet.svg`
+- `assets/vehicle-no-photo.png`
+- `cart-store.js`
+- `cashback-hint.js`
+- `content/legal/offer.md`
+- `content/legal/privacy.md`
+- `content/legal/returns.md`
+- `exports/drive-shop-16x9-v4.jpg`
+- `exports/drive-shop-4x3-v4.jpg`
+- `screenshots/01-addr-probe.png`
+- `screenshots/01-cab-notify.jpg`
+- `screenshots/01-cab-notify2.jpg`
+- `screenshots/01-catalog-ship.png`
+- `screenshots/01-criteria-360.jpg`
+- `screenshots/01-criteria-360b.jpg`
+- `screenshots/01-customer-360.jpg`
+- `screenshots/01-lead-360.jpg`
+- `screenshots/01-lead-360b.jpg`
+- `screenshots/01-lead-360c.jpg`
+- `screenshots/01-logic.png`
+- `screenshots/01-notify-check.jpg`
+- `screenshots/01-notify-check2.jpg`
+- `screenshots/01-offline-check.jpg`
+- `screenshots/01-offline-check2.jpg`
+- `screenshots/01-op-icons-2.png`
+- `screenshots/01-op-icons.png`
+- `screenshots/01-order-360.jpg`
+- `screenshots/01-order-360b.jpg`
+- `screenshots/01-order-360d.jpg`
+- `screenshots/01-order-360e.jpg`
+- `screenshots/01-orders-360.jpg`
+- `screenshots/01-orders-360b.jpg`
+- `screenshots/01-orders-360c.jpg`
+- `screenshots/01-panel-notify.jpg`
+- `screenshots/01-q.png`
+- `screenshots/01-q2.png`
+- `screenshots/01-returns-360.jpg`
+- `screenshots/01-returns-360b.jpg`
+- `screenshots/01-returns-fonts.jpg`
+- `screenshots/01-settings-360.jpg`
+- `screenshots/01-settings-360c.jpg`
+- `screenshots/01-ship-radio.png`
+- `screenshots/01-sugg-both.png`
+- `screenshots/01-suggest.png`
+- `screenshots/01-suggest2.png`
+- `screenshots/01-tree.png`
+- `screenshots/01-tree3.png`
+- `screenshots/01-tree4.png`
+- `screenshots/01-ttn-360.jpg`
+- `screenshots/01-ttn-360b.jpg`
+- `screenshots/02-addr-probe.png`
+- `screenshots/02-cab-notify.jpg`
+- `screenshots/02-cab-notify2.jpg`
+- `screenshots/02-catalog-ship.png`
+- `screenshots/02-criteria-360.jpg`
+- `screenshots/02-criteria-360b.jpg`
+- `screenshots/02-customer-360.jpg`
+- `screenshots/02-lead-360.jpg`
+- `screenshots/02-lead-360b.jpg`
+- `screenshots/02-lead-360c.jpg`
+- `screenshots/02-logic.png`
+- `screenshots/02-notify-check.jpg`
+- `screenshots/02-notify-check2.jpg`
+- `screenshots/02-offline-check.jpg`
+- `screenshots/02-offline-check2.jpg`
+- `screenshots/02-op-icons-2.png`
+- `screenshots/02-op-icons.png`
+- `screenshots/02-order-360.jpg`
+- `screenshots/02-order-360b.jpg`
+- `screenshots/02-order-360d.jpg`
+- `screenshots/02-order-360e.jpg`
+- `screenshots/02-orders-360.jpg`
+- `screenshots/02-orders-360b.jpg`
+- `screenshots/02-orders-360c.jpg`
+- `screenshots/02-panel-notify.jpg`
+- `screenshots/02-q.png`
+- `screenshots/02-q2.png`
+- `screenshots/02-returns-360.jpg`
+- `screenshots/02-returns-360b.jpg`
+- `screenshots/02-returns-fonts.jpg`
+- `screenshots/02-settings-360.jpg`
+- `screenshots/02-settings-360c.jpg`
+- `screenshots/02-ship-radio.png`
+- `screenshots/02-sugg-both.png`
+- `screenshots/02-suggest.png`
+- `screenshots/02-suggest2.png`
+- `screenshots/02-tree.png`
+- `screenshots/02-tree3.png`
+- `screenshots/02-tree4.png`
+- `screenshots/02-ttn-360.jpg`
+- `screenshots/02-ttn-360b.jpg`
+- `screenshots/03-addr-probe.png`
+- `screenshots/03-cab-notify.jpg`
+- `screenshots/03-logic.png`
+- `screenshots/03-notify-check.jpg`
+- `screenshots/03-notify-check2.jpg`
+- `screenshots/03-order-360.jpg`
+- `screenshots/03-order-360b.jpg`
+- `screenshots/03-order-360e.jpg`
+- `screenshots/03-q2.png`
+- `screenshots/03-returns-fonts.jpg`
+- `screenshots/03-tree3.png`
+- `screenshots/03-tree4.png`
+- `screenshots/04-logic.png`
+- `screenshots/04-notify-check.jpg`
+- `screenshots/04-notify-check2.jpg`
+- `screenshots/04-order-360b.jpg`
+- `screenshots/04-order-360e.jpg`
+- `screenshots/04-tree4.png`
+- `screenshots/05-order-360e.jpg`
+- `screenshots/add.png`
+- `screenshots/add2.png`
+- `screenshots/add3.png`
+- `screenshots/addr-form-360.png`
+- `screenshots/addr-probe.png`
+- `screenshots/badge-check.png`
+- `screenshots/catalog-batch.png`
+- `screenshots/catalog-qty.png`
+- `screenshots/catalog-staff.png`
+- `screenshots/facets.png`
+- `screenshots/info-current.png`
+- `screenshots/logic2.png`
+- `screenshots/logo-check.png`
+- `screenshots/logo-clean-check.png`
+- `screenshots/logo-cmp-2.png`
+- `screenshots/logo-cmp-large.png`
+- `screenshots/logo-cmp-small.png`
+- `screenshots/logo-cmp-zoom.png`
+- `screenshots/logo-dark-zoom.png`
+- `screenshots/logo-small.png`
+- `screenshots/mag2.png`
+- `screenshots/md-1x-1.png`
+- `screenshots/md-large-1.png`
+- `screenshots/md-large-2.png`
+- `screenshots/md-zoom-1.png`
+- `screenshots/op-icons.png`
+- `screenshots/order-360c.jpg`
+- `screenshots/part-pill.png`
+- `screenshots/part-pill2.png`
+- `screenshots/probe.png`
+- `screenshots/qty-fit.png`
+- `screenshots/row.png`
+- `screenshots/settings-360b.jpg`
+- `screenshots/ship.png`
+- `screenshots/sm-dark-large.png`
+- `screenshots/sm-large-2.png`
+- `screenshots/sm-large-3.png`
+- `screenshots/sm-large.png`
+- `screenshots/sm-zoom-4.png`
+- `screenshots/sm-zoom.png`
+- `screenshots/tree-indent.png`
+- `screenshots/tree2.png`
+- `screenshots/treesearch.png`
+- `screenshots/vin-candidates.png`
+- `support.js`
+- `tools/retrace-small.js`
+- `tools/retrace.js`
+- `uploads/20260922_171829.jpg`
+- `uploads/Gemini_Generated_Image_g21z05g21z05g21z.jpg`
+- `uploads/image_2026-09-12_19-21-44.png`
+- `uploads/image_2026-09-12_22-09-22.png`
+- `uploads/logo_compressed.jpg`
+- `uploads/operator_logos-1788437259271-3nb6.svg`
+- `uploads/operator_logos-1788437259277-tzcc.svg`
+- `uploads/pasted-1788279773989-0.png`
+- `uploads/pasted-1788279799483-0.png`
+- `uploads/pasted-1788280218561-0.png`
+- `uploads/pasted-1788892559473-0.png`
+- `uploads/pasted-1789213566906-0.png`
+- `uploads/pasted-1789216850454-0.png`
+- `uploads/pasted-1789231478867-0.png`
+- `uploads/pasted-1789236071948-0.png`
+- `uploads/pasted-1789237136665-0.png`
+- `uploads/pasted-1789464663626-0.png`
+- `uploads/pasted-1790456341712-0.png`
+- `uploads/pasted-1791206710383-0.png`
+- `uploads/pasted-1791207037806-0.png`
+- `Бейдж кешбеку - варіанти.dc.html`
+- `Бейдж кешбеку.dc.html`
+- `Вхід.dc.html`
+- `Гараж - варіанти.dc.html`
+- `Головна.dc.html`
+- `Документи.dc.html`
+- `Картка деталі.dc.html`
+- `Каталог за авто.dc.html`
+- `Кошик.dc.html`
+- `Логотип - варіант C і фавікон.dc.html`
+- `Логотип - малий розмір.dc.html`
+- `Мобільний перегляд.dc.html`
+- `Мій кабінет.dc.html`
+- `Немає-в-наявності.dc.html`
+- `Оригінальні каталоги.dc.html`
+- `Оформлення.dc.html`
+- `Панель.dc.html`
+- `Перехід в Універсальні - варіанти.dc.html`
+- `Пошук за артикулом.dc.html`
+- `Сповіщення.dc.html`
+- `Стандартизація - до і після.dc.html`
+- `Телефон - варіанти.dc.html`
+- `Універсальні товари - варіанти.dc.html`
+- `Універсальні товари.dc.html`
+- `_runtime/` — what runs the pages in a browser; not part of the design
 
-**Find the primary design file under `website-design/project/` and read it top to bottom.** Then **follow its imports**: open every file it pulls in (shared components, CSS, scripts) so you understand how the pieces fit together before you start implementing.
+## Viewing
 
-**If anything is ambiguous, ask the user to confirm before you start implementing.** It's much cheaper to clarify scope up front than to build the wrong thing.
+Unpack the zip, then double-click a page to open it. Each page has one added script tag, which loads `_runtime/open-from-disk.js`.
+`_runtime/` holds copies of the text files as they were at export, so a page opened this way doesn’t show later edits to them. Files over 8 MB have no copy, and copies stop at 128 MB in all.
+After editing, or if a page looks empty or broken, start a local web server in this folder (for example `python3 -I -m http.server`) and open the page through it.
+A page that relies on the editor, or calls Claude, may not run from a folder.
 
-## About the design files
+## Left out of this export
 
-The design medium is **HTML/CSS/JS** — these are prototypes, not production code. Your job is to **recreate them pixel-perfectly** in whatever technology makes sense for the target codebase (React, Vue, native, whatever fits). Match the visual output; don't copy the prototype's internal structure unless it happens to fit.
-
-**Don't render these files in a browser or take screenshots unless the user asks you to.** Everything you need — dimensions, colors, layout rules — is spelled out in the source. Read the HTML and CSS directly; a screenshot won't tell you anything they don't.
-
-## Bundle contents
-
-- `website-design/README.md` — this file
-- `website-design/project/` — the `"Драйв" website design` project files (HTML prototypes, assets, components)
+This export leaves out files the editor keeps for its own use. It also leaves out hidden files
+(files whose names start with a dot), except the ones a page saves for itself.

@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="86d39a0c-d95f-4046-b816-a5c03b6afa03"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/tokens/fonts.css">
+<link rel="stylesheet" href="_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/tokens/colors.css">
+<link rel="stylesheet" href="_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/tokens/typography.css">
+<link rel="stylesheet" href="_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/tokens/space.css">
+<link rel="stylesheet" href="_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/tokens/elevation.css">
+<link rel="stylesheet" href="_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/tokens/motion.css">
+<link rel="stylesheet" href="_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/tokens/layout.css">
+<link rel="stylesheet" href="_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/tokens/base.css">
+<link rel="stylesheet" href="_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/components/components.css">
+<link rel="stylesheet" href="_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/styles.css">
+<script src="https://unpkg.com/lucide@0.544.0/dist/umd/lucide.min.js"></script>
+<script src="_ds/design-system-d7c4f46a-eddf-4874-af71-8ec2161374b2/_ds_bundle.js?v=20"></script>
+<script src="cart-store.js?v=2"></script>
+<script src="cashback-hint.js"></script>
+<style>
+
+  /* Власний склад: «В наявності» замість «Відправка …», один рядок, висота рядка та сама. */
+  .ds-ship--own, .ds-offerline .ds-ship--own { color: var(--stock-in); font-weight: var(--weight-medium); }
+  [data-facets-toggle] { display: none !important; }
+  [data-sheet-close] { display: none; }
+  [data-layout] { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 900px) {
+    [data-layout][data-facets="true"] { grid-template-columns: minmax(0, 1fr) 248px !important; }
+  }
+  @media (max-width: 899px) {
+    [data-facets-toggle] { display: inline-flex !important; }
+    [data-facet-panel][data-open="false"] { display: none; }
+    [data-facet-panel][data-open="true"] {
+      position: fixed; inset: 0; z-index: 80;
+      background: var(--surface-overlay);
+    }
+    [data-facet-panel][data-open="true"] > div {
+      position: absolute; inset-block: 0; right: 0; width: min(360px, 100%);
+      overflow-y: auto; border: 0; border-left: 1px solid var(--line); border-radius: 0;
+      box-shadow: var(--shadow-lg);
+      padding: var(--space-4) var(--space-4) var(--space-8);
+    }
+    [data-sheet-close] { display: inline-flex; }
+    /* Кнопка застосування — на всю ширину аркуша, а не по ширині напису. */
+    [data-sheet-apply] { display: block !important; }
+    /* Поки «Фільтри» видно: вони першими, сортування — поруч, обидва по лівому краю.
+       Сортування переноситься, лише якщо поруч не вміщається найдовша опція. */
+    [data-toolbar-actions] { margin-left: 0 !important; flex: 1 1 100% !important; }
+    [data-toolbar-actions] .ds-sortfield__menu { right: auto; left: 0; }
+    .ds-sortfield__trigger[data-sortsizer] { display: flex !important; height: 0; border-top: 0; border-bottom: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+    [data-facets-toggle] { flex: 0 0 auto !important; justify-content: flex-start !important; order: -1; }
+  }
+  @media (max-width: 639px) {
+    .ds-row { padding-inline: var(--space-3) !important; }
+    .ds-pager { flex-wrap: wrap; }
+  }
+  /* Колонка сторінки не розтягується під min-content таблиці пропозицій. */
+  .ds-main { grid-template-columns: minmax(0, 1fr); }
+  /* Панель фільтрів — елемент сітки, тому без min-width:0 її min-content виносив рядок
+     чипів за межі контейнера на телефоні. */
+  [data-toolbar] { min-width: 0; }
+  [data-results] { grid-template-columns: minmax(0, 1fr); }
+  /* Телефон: рядок результату стає одноколонковим — ідентифікація зверху, пропозиції під нею
+     на всю ширину. */
+  @media (max-width: 699px) {
+    .ds-rows, .ds-rows > li, .ds-row { min-width: 0 !important; }
+    .ds-row { grid-template-columns: minmax(0, 1fr) !important; }
+    /* Блок запиту на підбір: 280 px мінімуму плюс паддинги не вміщувалися в 360 px. */
+    [data-cta] { min-width: 0 !important; padding-inline: var(--space-4) !important; }
+    [data-cta-copy] { min-width: 0 !important; flex-basis: 100% !important; }
+  }
+  /* Ширина колонки пропозицій тут не залежить від ширини екрана: від неї віднімається
+     216 px ідентичності деталі та 248 px фасетів, які зʼявляються з 900 px. Тому розкладка
+     рядка міряє саму колонку, а не вікно. */
+  [data-offers-col] { container-type: inline-size; container-name: offers; }
+  @container offers (max-width: 399px) {
+    /* Колонки живуть на списку, а рядки їх підхоплюють через subgrid — тільки так кількість
+       і ціна стоять в одну лінію в усіх пропозиціях. Колонка дати бере свою природну ширину,
+       щоб «Відправка …» і час відсічення лишалися кожне в один рядок. */
+    .ds-offers { grid-template-columns: minmax(0, 1fr) minmax(0, max-content) !important; justify-content: space-between !important; column-gap: var(--space-2) !important; row-gap: 0 !important; }
+    /* Рядки стають багаторядковими, тому межу між пропозиціями показує волосінь, а не проміжок. */
+    .ds-offerline + .ds-offerline { border-top: 1px solid var(--line) !important; }
+    .ds-offerline { grid-template-columns: subgrid !important; justify-content: normal !important; row-gap: 6px !important; align-items: start !important; padding: var(--space-2) var(--space-3) !important; }
+    .ds-offerline .ds-cutoff { grid-column: 1 / -1 !important; }
+    /* Назва складу переноситься — в один рядок вона в цій ширині не вміщається. */
+    .ds-offerline > [data-cell='ship'] > span { white-space: normal !important; }
+    .ds-offerline > [data-cell='ship'] { grid-column: 1 !important; grid-row: 1 !important; min-width: 0 !important; }
+    .ds-offerline > [data-cell='price'] { grid-column: 2 !important; grid-row: 1 !important; justify-self: end !important; }
+    .ds-offerline > [data-cell='stock'] { grid-column: 1 !important; grid-row: 2 !important; display: flex !important; align-items: center !important; gap: var(--space-2) !important; justify-self: start !important; align-self: center !important; }
+    .ds-offerline > [data-cell='btn'] { grid-column: 2 !important; grid-row: 2 !important; justify-self: end !important; }
+    .ds-offerline > [data-cell='marks'] { grid-column: 1 / -1 !important; grid-row: 3 !important; }
+  }
+  @container offers (min-width: 400px) and (max-width: 599px) {
+    /* Планшет: три спільні колонки — дата, кількість, ціна; мітки й кнопка другим рядком.
+       Колонки задані на списку, тому кількість вирівняна в усіх пропозиціях. */
+    .ds-offers { grid-template-columns: minmax(0, 1fr) 68px 126px !important; column-gap: var(--space-3) !important; row-gap: 0 !important; }
+    .ds-offerline + .ds-offerline { border-top: 1px solid var(--line) !important; }
+    .ds-offerline { grid-template-columns: subgrid !important; justify-content: normal !important; row-gap: 4px !important; padding-block: var(--space-2) !important; }
+    .ds-offerline > [data-cell='ship'] { grid-column: 1 !important; grid-row: 1 !important; }
+    .ds-offerline > [data-cell='ship'] > span { white-space: normal !important; }
+    .ds-offerline > [data-cell='stock'] { grid-column: 2 !important; grid-row: 1 !important; justify-self: stretch !important; justify-items: center !important; }
+    .ds-offerline > [data-cell='price'] { grid-column: 3 !important; grid-row: 1 !important; justify-self: end !important; }
+    .ds-offerline > [data-cell='marks'] { grid-column: 1 / 3 !important; grid-row: 2 !important; align-self: center !important; }
+    .ds-offerline > [data-cell='btn'] { grid-column: 3 !important; grid-row: 2 !important; justify-self: end !important; }
+  }
+  /* Колонка достатньо широка — рядок дизайн-системи в пʼять колонок, як на десктопі. */
+  @container offers (min-width: 600px) {
+    .ds-offers { grid-template-columns: 186px 68px minmax(120px, 1fr) 104px 126px !important; }
+    /* Бюджет колонок у вигляді продавця рахується від ширини контейнера мінус 24 px власних
+       паддінгів рядка та проміжки: інакше subgrid виходить за контейнер і крайні колонки обрізаються. */
+    /* Колонка дати ширша: назва складу має лишатися в один рядок при тому ж кеглі. */
+    /* Колонка міток найтісніша, тому проміжки та крайні колонки віддають їй запас:
+       сума колонок = ширина контейнера мінус 24 px паддінгів рядка і мінус проміжки. */
+    .ds-offers[data-staff='true'] { grid-template-columns: 232px 64px minmax(110px, 1fr) 116px 58px !important; column-gap: 4px !important; }
+    .ds-offers[data-staff='true'] .ds-offerline { column-gap: 4px !important; }
+    .ds-offers { row-gap: 0 !important; }
+    .ds-offerline + .ds-offerline { border-top: 1px solid var(--line) !important; }
+    .ds-offerline { grid-template-columns: subgrid !important; justify-content: normal !important; row-gap: 2px !important; padding-block: 6px !important; }
+    .ds-offerline > [data-cell] { grid-column: auto !important; grid-row: auto !important; justify-self: auto !important; }
+    .ds-offerline > [data-cell='stock'] { justify-items: center !important; }
+    .ds-offerline > [data-cell='price'] { justify-self: end !important; }
+  }
+</style>
+</helmet>
+
+<div class="ds-page">
+
+  <x-import component-from-global-scope="DesignSystem_d7c4f4.SiteHeader" cashback-percent="10" cart-count="{{ cartCount }}" hint-size="100%,150px"></x-import>
+
+  <main class="ds-container ds-main">
+
+    <sc-if value="{{ isAnalogs }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;gap:var(--space-4)">
+        <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--space-3)">
+          <h1 class="ds-section-title" style="margin:0">Комплект ГРМ з водяним насосом</h1>
+          <p class="ds-row__meta" style="margin:0;min-width:0">
+            <span title="BOSCH AUTOMOTIVE AFTERMARKET" style="font-weight:600;color:var(--text-body);min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">BOSCH AUTOMOTIVE AFTERMARKET</span>
+            <span style="display:inline-flex;align-items:center;gap:4px;min-width:0"><span class="ds-article" title="1 987 946 573" style="min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">1 987 946 573</span><sc-if value="{{ staffCopy }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ headCopy.copyArticle }}" title="{{ headCopy.copyArticleLabel }}" aria-label="{{ headCopy.copyArticleLabel }}" style="position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;border-radius:var(--radius-sm);background:none;color:var(--text-muted);cursor:pointer;transition:var(--transition-colors)" style-hover="background:var(--surface-sunken);color:var(--text-strong)" style-before="content:'';position:absolute;inset:-10px"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="{{ headCopy.copyArticleIcon }}" size="14" hint-size="14px,14px"></x-import></button></sc-if></span>
+          </p>
+        </div>
+        <x-import component-from-global-scope="DesignSystem_d7c4f4.TabStrip" tabs="{{ partTabs }}" active="analogs" hint-size="100%,44px"></x-import>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isNoQuery }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;gap:var(--space-3)">
+        <h1 class="ds-section-title" style="margin:0">Результати пошуку</h1>
+        <p style="margin:0;color:var(--text-muted)">Введіть номер деталі, щоб побачити результати</p>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isTooLong }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;gap:var(--space-3)">
+        <h1 class="ds-section-title" style="margin:0">Результати пошуку</h1>
+        <p style="margin:0;color:var(--text-muted)">Задовгий запит — не більше 100 символів</p>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSearch }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;gap:var(--space-3)">
+        <h1 class="ds-section-title" style="margin:0;flex-wrap:wrap">
+          Результати за
+          <span class="ds-article" style="font-size:var(--text-lg)">{{ queryEcho }}</span>
+          <sc-if value="{{ hasList }}" hint-placeholder-val="{{ true }}">
+            <span class="ds-section-title__count">{{ countLabel }}</span>
+          </sc-if>
+        </h1>
+        <sc-if value="{{ noticeResults }}" hint-placeholder-val="{{ true }}">
+          <x-import component-from-global-scope="DesignSystem_d7c4f4.Notice" hint-size="100%,56px">Цей номер є в кількох виробників — оберіть потрібного.</x-import>
+        </sc-if>
+        <sc-if value="{{ noticeCross }}" hint-placeholder-val="{{ false }}">
+          <x-import component-from-global-scope="DesignSystem_d7c4f4.Notice" tone="accent" hint-size="100%,56px">За цим номером нічого не знайдено — показуємо аналоги.</x-import>
+        </sc-if>
+        <sc-if value="{{ noticeFuzzy }}" hint-placeholder-val="{{ false }}">
+          <x-import component-from-global-scope="DesignSystem_d7c4f4.Notice" tone="warning" hint-size="100%,56px">Точного збігу немає. Показуємо схожі номери.</x-import>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4)">
+        <x-import component-from-global-scope="DesignSystem_d7c4f4.EmptyState" icon="package-search" title="{{ emptyTitle }}" hint-size="100%,180px">Перевірте номер деталі — можливо, у ньому помилка або цієї деталі та її аналогів немає в каталозі.</x-import>
+
+        <section data-cta style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-5);padding:var(--space-5) var(--space-6);border:1px solid var(--line);border-left:3px solid var(--red-500);border-radius:var(--radius-lg);background:var(--surface-sunken)">
+          <div data-cta-copy style="flex:1 1 420px;min-width:280px">
+            <p class="t-eyebrow" style="margin:0 0 6px">Запит на підбір запчастин</p>
+            <p style="margin:0;font-size:var(--text-lg);font-weight:600;line-height:1.3;color:var(--text-strong)">Надішліть VIN і список потрібного — менеджер підбере деталь вручну</p>
+            <p style="margin:6px 0 0;font-size:var(--text-sm);color:var(--text-muted)">Менеджер підбере запчастини вручну й передзвонить. Список можна написати словами або прикріпити файлом.</p>
+          </div>
+          <button class="ds-btn ds-btn--md ds-btn--primary" style="flex:none">Залишити запит</button>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ hasList }}" hint-placeholder-val="{{ true }}">
+      <div data-layout data-facets="{{ facetsAttr }}" style="display:grid;gap:var(--space-6);align-items:start">
+
+        <div data-results style="min-width:0;display:grid;gap:var(--space-4)">
+
+          <div data-toolbar style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--space-3) var(--space-4)">
+          <sc-if value="{{ showKindFilter }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:1 1 auto;min-width:0;display:grid;gap:var(--space-3)">
+              <div data-kind-chips style="display:none;flex-wrap:wrap;align-items:center;gap:var(--space-2)">
+                <span class="t-eyebrow" style="margin-right:var(--space-2)">Вид</span>
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Chip" as="button" active="{{ kindAll }}" onClick="{{ setKindAll }}" hint-size="auto,34px">Усі</x-import>
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Chip" as="button" active="{{ kindCross }}" count="{{ countCross }}" onClick="{{ setKindCross }}" hint-size="auto,34px">Аналог (кроси)</x-import>
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Chip" as="button" active="{{ kindOe }}" count="{{ countOe }}" onClick="{{ setKindOe }}" hint-size="auto,34px">Аналог (OE номер)</x-import>
+              </div>
+              <sc-if value="{{ kindCross }}" hint-placeholder-val="{{ false }}">
+                <p style="margin:0;font-size:var(--text-sm);color:var(--text-muted)">Постачальник вказує ці деталі як заміну.</p>
+              </sc-if>
+              <sc-if value="{{ kindOe }}" hint-placeholder-val="{{ false }}">
+                <p style="margin:0;font-size:var(--text-sm);color:var(--text-muted)">Знайшли за оригінальним номером: ці деталі заміняють той самий оригінал.</p>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <div data-toolbar-actions style="flex:0 1 auto;margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)">
+            <div class="ds-sortfield" data-sortfield>
+              <button type="button" class="ds-sortfield__trigger" data-sorttrigger aria-haspopup="listbox" aria-expanded="{{ sortOpenAttr }}" onClick="{{ toggleSort }}">
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="arrow-up-down" size="15" hint-size="15px,15px"></x-import>
+                <span>{{ sortLabel }}</span>
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="chevron-down" size="15" hint-size="15px,15px"></x-import>
+              </button>
+              <span class="ds-sortfield__trigger" data-sortsizer aria-hidden="true" style="display:none"><span style="width:15px;flex:none"></span><span style="display:grid;white-space:nowrap"><sc-for list="{{ sortOptions }}" as="opt" hint-placeholder-count="0"><span>{{ opt.label }}</span></sc-for></span><span style="width:15px;flex:none"></span></span>
+              <sc-if value="{{ sortOpen }}" hint-placeholder-val="{{ false }}">
+                <ul class="ds-sortfield__menu" data-sortmenu role="listbox">
+                  <sc-for list="{{ sortOptions }}" as="opt" hint-placeholder-count="4">
+                    <li role="option" aria-selected="{{ opt.selectedAttr }}" data-selected="{{ opt.selectedAttr }}" onClick="{{ opt.pick }}">{{ opt.label }}</li>
+                  </sc-for>
+                </ul>
+              </sc-if>
+            </div>
+            <button data-facets-toggle onClick="{{ toggleFacets }}" style="align-items:center;gap:8px;min-height:44px;padding:0 var(--space-3);border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);font:inherit;font-size:var(--text-sm);font-weight:600;color:var(--text-strong);cursor:pointer" style-hover="background:var(--surface-sunken);border-color:var(--ink-300)">
+              <x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="sliders-horizontal" size="17" hint-size="17px,17px"></x-import>
+              Фільтри
+              <span style="color:var(--text-muted);font-weight:400">{{ activeFilterLabel }}</span>
+            </button>
+          </div>
+          </div>
+
+          <sc-if value="{{ hasRows }}" hint-placeholder-val="{{ true }}">
+            <div data-results-list style="display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-5)">
+              <ul class="ds-rows" data-list="results" style="list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden">
+                <sc-for list="{{ rows }}" as="row" hint-placeholder-count="4">
+                  <sc-if value="{{ row.startsOutOfStock }}" hint-placeholder-val="{{ false }}">
+                    <li style="display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--space-3);padding:var(--space-3) var(--space-4);border-top:1px solid var(--line);background:var(--surface-sunken)">
+                      <span class="t-eyebrow" style="margin:0">Немає в наявності</span>
+                      <span style="font-size:var(--text-sm);color:var(--text-muted)">{{ outLabel }}</span>
+                    </li>
+                  </sc-if>
+                  <li class="ds-row" style="display:grid;grid-template-columns:minmax(0,216px) minmax(0,1fr);gap:var(--space-3) var(--space-5);align-items:start;padding-block:var(--space-3)">
+                    <div style="display:flex;gap:var(--space-3);min-width:0">
+                      <a href="#" style="flex:none">
+                        <x-import component-from-global-scope="DesignSystem_d7c4f4.PartThumb" size="{{ thumbSize }}" hint-size="64px,64px"></x-import>
+                      </a>
+                      <div style="min-width:0;display:grid;gap:2px;align-content:start">
+                        <span class="ds-row__meta" style="gap:4px 6px;min-width:0;flex-wrap:wrap">
+                          <span title="{{ row.brand }}" style="font-weight:600;color:var(--text-body);min-width:0;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">{{ row.brand }}</span>
+                          <sc-if value="{{ row.isOem }}" hint-placeholder-val="{{ true }}">
+                            <x-import component-from-global-scope="DesignSystem_d7c4f4.Badge" tone="oem" hint-size="auto,20px">Оригінал</x-import>
+                          </sc-if>
+                        </span>
+                        <a href="#" class="ds-row__title" title="{{ row.name }}" style="font-size:var(--text-sm);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden">{{ row.name }}</a>
+                        <span style="display:flex;align-items:center;gap:4px;min-width:0"><span class="ds-article" title="{{ row.article }}" style="min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">{{ row.article }}</span><sc-if value="{{ staffCopy }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ row.copyArticle }}" title="{{ row.copyArticleLabel }}" aria-label="{{ row.copyArticleLabel }}" style="position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;border-radius:var(--radius-sm);background:none;color:var(--text-muted);cursor:pointer;transition:var(--transition-colors)" style-hover="background:var(--surface-sunken);color:var(--text-strong)" style-before="content:'';position:absolute;inset:-10px"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="{{ row.copyArticleIcon }}" size="14" hint-size="14px,14px"></x-import></button></sc-if></span>
+                      </div>
+                    </div>
+
+                    <div data-offers-col style="min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-2)">
+                      <div class="ds-offers" data-offers data-staff="{{ staffAttr }}">
+                        <sc-for list="{{ row.offers }}" as="offer" hint-placeholder-count="2">
+                          <div class="ds-offerline" data-offer data-pinned="{{ offer.pinnedAttr }}" data-primary="{{ offer.primaryAttr }}">
+                            <div data-cell="ship" style="min-width:0;display:grid;gap:1px">
+                              <sc-if value="{{ offer.own }}" hint-placeholder-val="{{ false }}">
+                                <span class="ds-ship ds-ship--own">
+                                  <x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="package-check" size="15" hint-size="15px,15px"></x-import>
+                                  <span class="ds-ship__date">В наявності</span>
+                                </span>
+                              </sc-if>
+                              <sc-if value="{{ offer.notOwn }}" hint-placeholder-val="{{ true }}">
+                                <x-import component-from-global-scope="DesignSystem_d7c4f4.ShipDate" date="{{ offer.shipDate }}" relative="{{ offer.shipRelative }}" cutoff="{{ offer.shipCutoff }}" hint-size="auto,34px"></x-import>
+                              </sc-if>
+                              <sc-if value="{{ offer.warehouse }}" hint-placeholder-val="{{ false }}">
+                                <span style="font-size:var(--text-sm);color:var(--amber-600);white-space:nowrap">{{ offer.warehouse }}</span>
+                              </sc-if>
+                            </div>
+
+                            <div data-cell="stock" style="min-width:0;display:grid;justify-items:center;gap:3px">
+                              <span class="ds-stock ds-stock--in">{{ offer.qtyLabel }}</span>
+                              <sc-if value="{{ offer.minQtyLabel }}" hint-placeholder-val="{{ false }}">
+                                <span class="ds-minqty">{{ offer.minQtyLabel }}</span>
+                              </sc-if>
+                            </div>
+
+                            <div data-cell="marks" style="display:flex;flex-wrap:wrap;gap:4px">
+                              <sc-if value="{{ offer.bestPrice }}" hint-placeholder-val="{{ true }}">
+                                <x-import component-from-global-scope="DesignSystem_d7c4f4.Badge" tone="best-price" icon="tag" hint-size="auto,20px">Найкраща ціна</x-import>
+                              </sc-if>
+                              <sc-if value="{{ offer.bestDate }}" hint-placeholder-val="{{ false }}">
+                                <x-import component-from-global-scope="DesignSystem_d7c4f4.Badge" tone="best-date" icon="zap" hint-size="auto,20px">Найшвидше</x-import>
+                              </sc-if>
+                            </div>
+
+                            <div data-cell="price" style="display:grid;justify-items:end;gap:1px">
+                              <span style="position:relative;display:inline-flex">
+                                <x-import component-from-global-scope="DesignSystem_d7c4f4.PriceTag" value="{{ offer.price }}" size="md" hint-size="auto,24px"></x-import>
+                                <span data-cashback style="position:absolute;top:-12px;right:-14px">
+                                  <dc-import name="Бейдж кешбеку" percent="{{ offer.cbPercent }}" bonus="{{ offer.cbBonus }}" hint-size="18px,18px"></dc-import>
+                                </span>
+                              </span>
+                              <sc-if value="{{ offer.sellerPrice }}" hint-placeholder-val="{{ false }}">
+                                <span title="Офлайн-ціна · закупівельна" style="display:flex;align-items:baseline;gap:5px;white-space:nowrap;font-size:var(--text-sm);font-weight:600;font-variant-numeric:tabular-nums">
+                                  <span style="color:var(--amber-600)">{{ offer.sellerPrice }}</span>
+                                  <span style="color:var(--text-faint);font-weight:400">/</span>
+                                  <span style="color:var(--text-muted)">{{ offer.purchasePrice }}</span>
+                                </span>
+                              </sc-if>
+                            </div>
+
+                            <div data-cell="btn">
+                              <x-import component-from-global-scope="DesignSystem_d7c4f4.AddToCartButton" line-id="{{ offer.lineId }}" min-qty="{{ offer.minQty }}" max-qty="{{ offer.maxQty }}" more-href="" icon-only="{{ staffCart }}" hint-size="auto,34px"></x-import>
+                            </div>
+
+                          </div>
+                        </sc-for>
+                      </div>
+
+                      <sc-if value="{{ row.noOffers }}" hint-placeholder-val="{{ false }}">
+                        <div style="padding-inline:var(--space-3)">
+                          <dc-import name="Немає-в-наявності" last-known-price="{{ row.lastKnownPrice }}" hint-size="100%,48px"></dc-import>
+                        </div>
+                      </sc-if>
+                      <sc-if value="{{ row.hasRest }}" hint-placeholder-val="{{ false }}">
+                        <div style="padding-inline:var(--space-3)">
+                          <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="link" onClick="{{ row.expand }}" hint-size="auto,24px">{{ row.restLabel }}</x-import>
+                        </div>
+                      </sc-if>
+                    </div>
+                  </li>
+                </sc-for>
+              </ul>
+              <sc-if value="{{ pagerNumbers }}" hint-placeholder-val="{{ true }}">
+                <div class="ds-pager">
+                  <p class="ds-pager__state" style="margin:0">Показано {{ shownRange }} з {{ totalLabel }}</p>
+                  <nav class="ds-pager__pages" aria-label="Сторінки результатів">
+                    <a class="ds-pager__step" href="#" aria-disabled="{{ prevDisabledAttr }}" onClick="{{ goPrev }}">Назад</a>
+                    <sc-for list="{{ pageItems }}" as="item" hint-placeholder-count="3">
+                      <sc-if value="{{ item.isGap }}" hint-placeholder-val="{{ false }}">
+                        <span class="ds-pager__gap">…</span>
+                      </sc-if>
+                      <sc-if value="{{ item.isPage }}" hint-placeholder-val="{{ true }}">
+                        <a class="ds-pager__page" href="#" data-current="{{ item.currentAttr }}" onClick="{{ item.go }}">{{ item.label }}</a>
+                      </sc-if>
+                    </sc-for>
+                    <a class="ds-pager__step" href="#" aria-disabled="{{ nextDisabledAttr }}" onClick="{{ goNext }}">Далі</a>
+                  </nav>
+                </div>
+              </sc-if>
+              <sc-if value="{{ pagerMore }}" hint-placeholder-val="{{ false }}">
+                <div class="ds-pager__more-bar">
+                  <div style="display:grid;gap:var(--space-2);min-width:200px">
+                    <p class="ds-pager__state" style="margin:0" aria-live="polite">Показано {{ shownTo }} з {{ totalLabel }}</p>
+                    <div class="ds-pager__segs" aria-hidden="true">
+                      <sc-for list="{{ segments }}" as="seg" hint-placeholder-count="3">
+                        <span class="ds-pager__seg" data-filled="{{ seg.filled }}"></span>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <sc-if value="{{ hasMore }}" hint-placeholder-val="{{ true }}">
+                    <button class="ds-pager__more" onClick="{{ showMore }}">{{ moreLabel }}</button>
+                  </sc-if>
+                  <sc-if value="{{ allShown }}" hint-placeholder-val="{{ false }}">
+                    <p class="ds-pager__end">Це весь список за цим запитом.</p>
+                  </sc-if>
+                </div>
+              </sc-if>
+
+              <section style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-5);padding:var(--space-5) var(--space-6);border:1px solid var(--line);border-left:3px solid var(--red-500);border-radius:var(--radius-lg);background:var(--surface-sunken)">
+                <div style="flex:1 1 420px;min-width:280px">
+                  <p class="t-eyebrow" style="margin:0 0 6px">Запит на підбір запчастин</p>
+                  <p style="margin:0;font-size:var(--text-lg);font-weight:600;line-height:1.3;color:var(--text-strong)">Не знайшли деталь у каталозі — надішліть VIN і список потрібного</p>
+                  <p style="margin:6px 0 0;font-size:var(--text-sm);color:var(--text-muted)">Менеджер підбере запчастини вручну й передзвонить. Список можна написати словами або прикріпити файлом.</p>
+                </div>
+                <button class="ds-btn ds-btn--md ds-btn--primary" style="flex:none">Залишити запит</button>
+              </section>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}">
+            <x-import component-from-global-scope="DesignSystem_d7c4f4.EmptyState" icon="filter" title="Під ці фільтри нічого не підходить" action="{{ clearAction }}" hint-size="100%,200px">Зніміть частину умов — і список повернеться.</x-import>
+          </sc-if>
+
+        </div>
+
+        <sc-if value="{{ showFacets }}" hint-placeholder-val="{{ true }}">
+          <aside data-facet-panel data-open="{{ facetsOpenAttr }}" onClick="{{ closeSheetOnScrim }}" style="min-width:0">
+            <div style="padding:var(--space-4);border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface)">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)">
+                <p class="t-eyebrow" style="margin:0">Фільтри</p>
+                <sc-if value="{{ hasFilters }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ clearFilters }}" style="border:0;background:none;padding:0;font:inherit;font-size:var(--text-xs);color:var(--text-muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer" style-hover="color:var(--text-strong)">Очистити</button>
+                </sc-if>
+                <span data-sheet-close style="margin-left:auto" onClick="{{ toggleFacets }}">
+                  <x-import component-from-global-scope="DesignSystem_d7c4f4.IconButton" icon="x" label="Закрити фільтри" size="md" tone="plain" hint-size="44px,44px"></x-import>
+                </span>
+              </div>
+
+              <x-import component-from-global-scope="DesignSystem_d7c4f4.FacetGroup" title="Наявність" hint-size="100%,60px">
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Checkbox" label="Тільки в наявності" count="{{ countInStock }}" checked="{{ inStockOnly }}" onChange="{{ toggleInStockOnly }}" hint-size="100%,28px"></x-import>
+              </x-import>
+
+              <x-import component-from-global-scope="DesignSystem_d7c4f4.FacetGroup" title="Тип" hint-size="100%,90px">
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Checkbox" label="Оригінал" count="{{ countOem }}" checked="{{ oemOnly }}" onChange="{{ toggleOemOnly }}" hint-size="100%,28px"></x-import>
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Checkbox" label="Замінник" count="{{ countAnalog }}" checked="{{ analogOnly }}" onChange="{{ toggleAnalogOnly }}" hint-size="100%,28px"></x-import>
+              </x-import>
+
+              <x-import component-from-global-scope="DesignSystem_d7c4f4.FacetGroup" title="Бренд" more-count="{{ brandMoreCount }}" hint-size="100%,200px">
+                <div style="position:relative;margin-bottom:var(--space-2)">
+                  <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);display:inline-flex;color:var(--text-faint);pointer-events:none">
+                    <x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="search" size="15" hint-size="15px,15px"></x-import>
+                  </span>
+                  <input type="search" placeholder="Пошук бренду" aria-label="Пошук бренду" value="{{ brandQuery }}" onChange="{{ onBrandQuery }}" style="width:100%;box-sizing:border-box;height:36px;padding:0 10px 0 30px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);font:inherit;font-size:var(--text-sm);color:var(--text-strong)">
+                </div>
+                <sc-for list="{{ brandFacets }}" as="b" hint-placeholder-count="5">
+                  <x-import component-from-global-scope="DesignSystem_d7c4f4.Checkbox" label="{{ b.name }}" count="{{ b.count }}" checked="{{ b.checked }}" onChange="{{ b.toggle }}" hint-size="100%,28px"></x-import>
+                </sc-for>
+                <sc-if value="{{ noBrandMatch }}" hint-placeholder-val="{{ false }}">
+                  <p style="margin:0;font-size:var(--text-sm);color:var(--text-muted)">Такого бренду тут немає</p>
+                </sc-if>
+              </x-import>
+
+              <x-import component-from-global-scope="DesignSystem_d7c4f4.FacetGroup" title="Ціна, ₴" hint-size="100%,150px">
+                <div style="display:grid;gap:var(--space-3)">
+                  <div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--space-2)">
+                    <input type="text" inputMode="numeric" aria-label="Ціна від" value="{{ draftMinText }}" onChange="{{ onDraftMinText }}" style="min-width:0;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);font:inherit;font-size:var(--text-sm);color:var(--text-strong)">
+                    <span style="color:var(--text-faint)">—</span>
+                    <input type="text" inputMode="numeric" aria-label="Ціна до" value="{{ draftMaxText }}" onChange="{{ onDraftMaxText }}" style="min-width:0;height:40px;padding:0 10px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);font:inherit;font-size:var(--text-sm);color:var(--text-strong)">
+                  </div>
+
+                  <div class="ds-range" data-range>
+                    <span style="left:0;right:0;background:var(--line)"></span>
+                    <span style="left:{{ fillLeft }};width:{{ fillWidth }};background:var(--ink-800)"></span>
+                    <input type="range" aria-label="Ціна від" min="{{ priceFloor }}" max="{{ priceCeil }}" value="{{ draftMin }}" onChange="{{ onDraftMin }}">
+                    <input type="range" aria-label="Ціна до" min="{{ priceFloor }}" max="{{ priceCeil }}" value="{{ draftMax }}" onChange="{{ onDraftMax }}">
+                  </div>
+
+                  <div onClick="{{ applyPrice }}">
+                    <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="secondary" size="sm" block="{{ true }}" hint-size="100%,34px">Застосувати</x-import>
+                  </div>
+                </div>
+              </x-import>
+
+              <x-import component-from-global-scope="DesignSystem_d7c4f4.FacetGroup" title="Відправка" hint-size="100%,140px">
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Radio" name="ship-search" label="Будь-коли" checked="{{ shipAny }}" onChange="{{ setShipAny }}" hint-size="100%,28px"></x-import>
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Radio" name="ship-search" label="Сьогодні" count="{{ countShipToday }}" checked="{{ shipToday }}" onChange="{{ setShipToday }}" hint-size="100%,28px"></x-import>
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Radio" name="ship-search" label="Завтра" count="{{ countShipTomorrow }}" checked="{{ shipTomorrow }}" onChange="{{ setShipTomorrow }}" hint-size="100%,28px"></x-import>
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Radio" name="ship-search" label="До 3 днів" count="{{ countShipWeek }}" checked="{{ shipWeek }}" onChange="{{ setShipWeek }}" hint-size="100%,28px"></x-import>
+              </x-import>
+
+              <x-import component-from-global-scope="DesignSystem_d7c4f4.FacetGroup" title="Кількість зубців" more-count="4" hint-size="100%,140px">
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Checkbox" label="137" count="4" hint-size="100%,28px"></x-import>
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Checkbox" label="141" count="3" hint-size="100%,28px"></x-import>
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Checkbox" label="153" count="2" hint-size="100%,28px"></x-import>
+              </x-import>
+
+              <x-import component-from-global-scope="DesignSystem_d7c4f4.FacetGroup" title="Ширина ременя, мм" hint-size="100%,110px">
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Checkbox" label="25" count="9" hint-size="100%,28px"></x-import>
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Checkbox" label="27" count="2" hint-size="100%,28px"></x-import>
+              </x-import>
+
+              <div data-sheet-apply style="display:none;margin-top:var(--space-5)" onClick="{{ toggleFacets }}">
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="dark" size="lg" block="{{ true }}" hint-size="100%,48px">Показати результати</x-import>
+              </div>
+            </div>
+          </aside>
+        </sc-if>
+
+      </div>
+    </sc-if>
+
+  </main>
+
+  <x-import component-from-global-scope="DesignSystem_d7c4f4.SiteFooter" hint-size="100%,260px"></x-import>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:1150},&quot;context&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;search&quot;,&quot;analogs&quot;],&quot;default&quot;:&quot;search&quot;,&quot;tsType&quot;:&quot;'search' | 'analogs'&quot;,&quot;section&quot;:&quot;Де стоїть список&quot;},&quot;state&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;crossref&quot;,&quot;results&quot;,&quot;fuzzy&quot;,&quot;empty&quot;],&quot;default&quot;:&quot;crossref&quot;,&quot;tsType&quot;:&quot;'crossref' | 'results' | 'fuzzy' | 'empty'&quot;,&quot;section&quot;:&quot;Де стоїть список&quot;},&quot;staffView&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Де стоїть список&quot;},&quot;showFacets&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Де стоїть список&quot;},&quot;ownStock&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Власний склад&quot;},&quot;pager&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;more&quot;,&quot;numbers&quot;],&quot;default&quot;:&quot;more&quot;,&quot;tsType&quot;:&quot;'more' | 'numbers'&quot;,&quot;section&quot;:&quot;Пагінація&quot;}}">
+/*
+ * Дві вибірки, бо це два різні стани сервера:
+ * EXACT  — артикул знайдено в кількох виробників (аналогів тут немає, вони на картці деталі);
+ * ANALOG — артикул не знайдено або збіг нечіткий, і список складається з аналогів.
+ * `isOem` — ознака (оригінал), `kind` — вид аналога. Це дві незалежні речі, тому дві мітки.
+ */
+const EXACT = [
+  {
+    id: 'bosch', brand: 'BOSCH', article: '1 987 946 573', name: 'Комплект ГРМ з водяним насосом', isOem: true, kind: null, inStock: true,
+    offers: [
+      { key: 'b1', price: 17240, qty: 10, qtyCapped: true, day: 0, cutoff: '21:00' },
+      { key: 'b2', price: 16900, qty: 4, day: 0 },
+      { key: 'b3', price: 18460, qty: 10, qtyCapped: true, day: 1 },
+      { key: 'b4', price: 17720, qty: 2, day: 3, date: '4 вер, пт' },
+      { key: 'b5', price: 18900, qty: 6, day: 3, date: '4 вер, пт' },
+      { key: 'b6', price: 19480, qty: 1, day: 5, date: '8 вер, вт' },
+      { key: 'b7', price: 20250, qty: 12, qtyCapped: true, day: 5, date: '8 вер, вт' }
+    ]
+  },
+  {
+    id: 'automega', brand: 'AUTOMEGA PREMIUM QUALITY PARTS', article: '1 987 946 573', name: 'Комплект ГРМ з водяним насосом, ременем, натяжним і обвідним роликами, болтами кріплення та прокладкою помпи', isOem: false, kind: null, inStock: true,
+    offers: [
+      { key: 'a1', price: 18640, qty: 10, qtyCapped: true, day: 1 },
+      { key: 'a2', price: 19120, qty: 5, day: 0, cutoff: '18:00' }
+    ]
+  }
+]
+
+const ANALOG = [
+  {
+    id: 'ina', brand: 'INA SCHAEFFLER AUTOMOTIVE AFTERMARKET', article: '530 0201 32-WP-KIT-EU', name: 'Комплект ГРМ з водяним насосом Hyundai Accent / Getz / Kia Rio 1.4–1.6 (05-), посилений ремінь, оригінальні ролики', isOem: true, kind: 'oe', inStock: true,
+    offers: [
+      { key: 'm1', price: 10480, qty: 10, qtyCapped: true, day: 0, cutoff: '21:00' },
+      { key: 'm2', price: 10920, qty: 7, day: 0 },
+      { key: 'm3', price: 11250, qty: 3, day: 1 },
+      { key: 'm4', price: 11640, qty: 9, day: 4, date: '5 вер, сб' },
+      { key: 'm5', price: 12310, qty: 2, day: 6, date: '9 вер, ср' }
+    ]
+  },
+  {
+    id: 'skf', brand: 'SKF VEHICLE AFTERMARKET SERVICES', article: 'VKMC 01250-2-REINFORCED', name: 'Комплект ГРМ з водяним насосом', isOem: false, kind: 'cross', inStock: true,
+    offers: [
+      { key: 'f1', price: 19340, qty: 6, day: 1 },
+      { key: 'f2', price: 19880, qty: 10, qtyCapped: true, day: 0, cutoff: '18:00' },
+      { key: 'f3', price: 10460, qty: 1, day: 0 }
+    ]
+  },
+  {
+    id: 'dayco', brand: 'DAYCO', article: 'KTBWP3390', name: 'Комплект ГРМ з водяним насосом', isOem: false, kind: 'oe', inStock: true,
+    offers: [
+      { key: 'h1', price: 17620, qty: 3, day: 0, cutoff: '21:00' },
+      { key: 'h2', price: 18190, qty: 10, qtyCapped: true, day: 3, date: '4 вер, пт' }
+    ]
+  },
+  {
+    id: 'gates', brand: 'GATES', article: 'KP15577XS', name: 'Комплект ГРМ з водяним насосом', isOem: false, kind: 'oe', inStock: true,
+    offers: [
+      { key: 'w1', price: 18950, qty: 8, minQty: 4, day: 1 },
+      { key: 'w2', price: 19470, qty: 10, qtyCapped: true, day: 2, date: '3 вер, чт' }
+    ]
+  },
+  {
+    id: 'contitech', brand: 'CONTITECH', article: 'CT1028WP2', name: 'Комплект ГРМ з водяним насосом', isOem: false, kind: 'cross', inStock: false,
+    /* Ціни немає, бо немає пропозицій; остання відома — довідково, як і на картці деталі. */
+    lastKnown: 8760,
+    offers: []
+  },
+  {
+    id: 'ruville', brand: 'RUVILLE', article: '55787712', name: 'Комплект ГРМ з водяним насосом', isOem: false, kind: 'cross', inStock: true,
+    offers: [{ key: 'p1', price: 17480, qty: 2, day: 2, date: '3 вер, чт' }]
+  },
+  {
+    id: 'bando', brand: 'BANDO', article: '6PK2000', isOem: false, kind: 'cross', inStock: true,
+    name: 'Ремень поликліновий Tucson (09-)/IX35/Sportage (G6BA-G) (6PK2000) (25212-37182) Bando',
+    offers: [
+      { key: 'n1', price: 486, qty: 4, day: 0, cutoff: '18:00' },
+      { key: 'n2', price: 512, qty: 10, day: 2, date: '3 вер, чт' }
+    ]
+  }
+]
+
+const KIND_LABEL = { cross: 'Аналог (кроси)', oe: 'Аналог (OE номер)' }
+
+/* Рядок складу переписаний під читання: спершу те, що персонал упізнає — код постачальника
+ * і склад, після тире логістика — строк доставки, час відсічення в будні та (в дужках) у суботу. */
+const WAREHOUSES = ['АЛ ОДЕСА1 — 2д, до 10:00 (18:00)']
+
+function plural(n) {
+  const ten = n % 10
+  const hundred = n % 100
+  if (ten === 1 && hundred !== 11) return 'позиція'
+  if (ten >= 2 && ten <= 4 && (hundred < 12 || hundred > 14)) return 'позиції'
+  return 'позицій'
+}
+
+function offersPlural(n) {
+  const ten = n % 10
+  const hundred = n % 100
+  if (ten === 1 && hundred !== 11) return 'пропозиція'
+  if (ten >= 2 && ten <= 4 && (hundred < 12 || hundred > 14)) return 'пропозиції'
+  return 'пропозицій'
+}
+
+/* Той самий формат, що й у PriceTag, — щоб службові ціни мали розділювач тисяч. */
+const UAH = new Intl.NumberFormat('uk-UA')
+
+/* Драбина кешбеку: 1–10% від ціни позиції, чим дорожче — тим менший відсоток. */
+const CASHBACK = (price) =>
+  price >= 10000 ? 1 : price >= 4000 ? 2 : price >= 1500 ? 3 : price >= 700 ? 5 : price >= 300 ? 7 : 10
+const CASHBACK_BONUS = (price) => Math.round((price * CASHBACK(price)) / 100)
+
+/* Своя полиця магазину для кількох позицій. DAYCO — не дорожча за постачальників, тому вона
+ * головна; GATES — дорожча, тому стоїть другою, але завжди серед перших трьох і не ховається
+ * під «ще N». BOSCH — для списку точних збігів. */
+const OWN = {
+  dayco: { key: 'own', own: true, price: 17490, qty: 2, day: 0 },
+  gates: { key: 'own', own: true, price: 19240, qty: 1, day: 0 },
+  bosch: { key: 'own', own: true, price: 16780, qty: 1, day: 0 }
+}
+function withOwn(row) {
+  const own = OWN[row.id]
+  if (!own || row.offers.length === 0) return { ...row, hasOwn: false }
+  const cheapest = Math.min(...row.offers.map((o) => o.price))
+  const offers = own.price <= cheapest ? [own, ...row.offers] : [row.offers[0], own, ...row.offers.slice(1)]
+  return { ...row, offers, hasOwn: true }
+}
+
+function minPrice(row) {
+  return row.offers.length === 0 ? Infinity : Math.min(...row.offers.map((o) => o.price))
+}
+
+function minDay(row) {
+  return row.offers.length === 0 ? Infinity : Math.min(...row.offers.map((o) => o.day))
+}
+
+/* Скільки товарів на сторінці. Рядок тут високий (до трьох пропозицій), тому крок
+   невеликий — інакше «сторінка» не читається як одна порція. */
+const PER_PAGE = 3
+
+/* Скільки рядків уже віддано — читаємо з адреси, щоб надісланий лінк відкривався
+   тим самим екраном, а не першою порцією. */
+function shownFromUrl() {
+  try {
+    const asked = Number(new URLSearchParams(window.location.search).get('rows'))
+    return Number.isFinite(asked) && asked > PER_PAGE ? Math.ceil(asked / PER_PAGE) * PER_PAGE : PER_PAGE
+  } catch (e) {
+    return PER_PAGE
+  }
+}
+
+const SORTS = [
+  { id: 'popularity', label: 'За популярністю' },
+  { id: 'price_asc', label: 'Спочатку дешевші' },
+  { id: 'price_desc', label: 'Спочатку дорожчі' },
+  { id: 'ship_date', label: 'За датою відправлення' }
+]
+
+class Component extends DCLogic {
+  state = {
+    sort: 'popularity',
+    kind: null,
+    brands: [],
+    isOem: null,
+    brandQuery: '',
+    /* draft* — положення повзунків, price* — застосований діапазон */
+    draftMin: null,
+    draftMax: null,
+    priceMin: null,
+    priceMax: null,
+    /* Максимальна кількість днів до відправки; null — без обмеження */
+    shipMax: null,
+    inStockOnly: false,
+    expanded: {},
+    facetsOpen: false,
+    page: 1,
+    shown: shownFromUrl(),
+    cart: 2,
+    cartUnits: 0
+  }
+
+  /* Адреса лишається тим, що можна надіслати: кожна порція дописує ?rows=, і саме
+     replaceState — «назад» веде туди, звідки прийшли, а не на попередню порцію. */
+  syncRows = (shown) => {
+    try {
+      const url = new URL(window.location.href)
+      if (shown <= PER_PAGE) url.searchParams.delete('rows')
+      else url.searchParams.set('rows', String(shown))
+      window.history.replaceState(null, '', url)
+    } catch (e) {}
+  }
+
+  /* Будь-яка зміна умов повертає на першу сторінку: «сторінка 3» після зміни фільтра
+     вказувала б на зріз списку, якого вже немає. */
+  get first() {
+    /* Читається як дані, але й прибирає ?rows= — інакше адреса обіцяла б порцію,
+       якої після зміни фільтра вже немає. */
+    this.syncRows(PER_PAGE)
+    return { page: 1, shown: PER_PAGE }
+  }
+
+  setSort = (sort) => () => this.setState({ sort, ...this.first })
+  toggleSort = () => this.setState((s) => ({ sortOpen: !s.sortOpen }))
+  setKind = (kind) => () => this.setState((s) => ({ kind: s.kind === kind ? null : kind, ...this.first }))
+
+  toggleBrand = (name) => () =>
+    this.setState((s) => ({
+      brands: s.brands.includes(name) ? s.brands.filter((b) => b !== name) : [...s.brands, name],
+      ...this.first
+    }))
+
+  /* Ознака — взаємовиключна пара: оригінал або аналог. Повторний клік знімає фільтр. */
+  toggleOem = (value) => () => this.setState((s) => ({ isOem: s.isOem === value ? null : value, ...this.first }))
+
+  setShip = (value) => () => this.setState({ shipMax: value, ...this.first })
+
+  toggleInStockOnly = () => this.setState((s) => ({ inStockOnly: !s.inStockOnly, ...this.first }))
+
+  clear = () =>
+    this.setState({
+      brands: [], isOem: null, kind: null, brandQuery: '', inStockOnly: false,
+      draftMin: null, draftMax: null, priceMin: null, priceMax: null, shipMax: null,
+      ...this.first
+    })
+
+  goTo = (page) => (event) => {
+    if (event) event.preventDefault()
+    this.setState({ page })
+    /* Список замінюється цілком, тому повертаємось до його початку — але не до верху
+       документа: фільтри й запит мають лишитись на екрані. */
+    const list = document.querySelector('[data-list="results"]')
+    if (list) window.scrollTo({ top: list.getBoundingClientRect().top + window.scrollY - 96 })
+  }
+
+  showMore = () => {
+    const shown = this.state.shown + PER_PAGE
+    this.setState({ shown })
+    this.syncRows(shown)
+  }
+
+  expand = (id) => () => this.setState((s) => ({ expanded: { ...s.expanded, [id]: true } }))
+
+  /* Лічильник у шапці читає той самий кошик, що й кнопки в пропозиціях. */
+  componentDidMount() { this.bindCart() }
+
+  bindCart = () => {
+    if (!window.DriveCart) { this.cartRetry = setTimeout(this.bindCart, 60); return }
+    /* cartUnits — лише привід перерахувати рендер; число читаємо зі сховища на місці. */
+    const sync = () => this.setState({ cartUnits: window.DriveCart.units() })
+    this.unsubCart = window.DriveCart.subscribe(sync)
+    sync()
+  }
+
+  /* Копіювання артикула — лише у вигляді продавця. */
+  copyArticle = (key, value) => (event) => {
+    if (event) { event.preventDefault(); event.stopPropagation() }
+    if (navigator.clipboard) navigator.clipboard.writeText(value).catch(() => {})
+    this.setState({ copiedArticle: key })
+    clearTimeout(this.articleTimer)
+    this.articleTimer = setTimeout(() => this.setState({ copiedArticle: null }), 1600)
+  }
+
+  articleCopyVals = (key, value) => {
+    const done = this.state.copiedArticle === key
+    return {
+      copyArticle: this.copyArticle(key, value),
+      copyArticleIcon: done ? 'check' : 'copy',
+      copyArticleLabel: done ? 'Скопійовано' : 'Скопіювати номер ' + value
+    }
+  }
+
+  componentWillUnmount() {
+    clearTimeout(this.articleTimer)
+    clearTimeout(this.cartRetry)
+    if (this.unsubCart) this.unsubCart()
+  }
+
+  renderVals() {
+    const { sort, kind, brands, isOem, expanded, facetsOpen, cart, brandQuery, priceMin, priceMax, shipMax } = this.state
+    const context = this.props.context ?? 'search'
+    const view = this.props.state ?? 'crossref'
+    const staffView = this.props.staffView ?? false
+    const showFacets = this.props.showFacets ?? true
+    const isAnalogs = context === 'analogs'
+    const showKindFilter = isAnalogs || view === 'crossref'
+
+    const rawBase = isAnalogs || view !== 'results' ? ANALOG : EXACT
+    const ownOn = this.props.ownStock ?? true
+    const base = ownOn ? rawBase.map(withOwn) : rawBase
+
+    let rows = base
+    if (showKindFilter && kind !== null) rows = rows.filter((r) => r.kind === kind)
+    if (brands.length > 0) rows = rows.filter((r) => brands.includes(r.brand))
+    if (isOem !== null) rows = rows.filter((r) => r.isOem === isOem)
+    /* Ціна й відправка — властивості пропозиції, тому фільтруємо самі пропозиції,
+       а рядок лишається лише якщо в ньому щось уціліло. */
+    const offerFilters = priceMin !== null || shipMax !== null
+    if (offerFilters) {
+      rows = rows
+        .map((r) => ({
+          ...r,
+          offers: r.offers.filter(
+            (o) =>
+              (priceMin === null || (o.price >= priceMin && o.price <= priceMax)) &&
+              (shipMax === null || o.day <= shipMax)
+          )
+        }))
+        .filter((r) => r.offers.length > 0)
+    }
+
+    if (this.state.inStockOnly) rows = rows.filter((r) => r.offers.length > 0)
+
+    /* Сортування діє всередині наявності, а не поверх неї: позиція без жодної
+       пропозиції ніколи не стоїть першою — ні в «спочатку дешевші», ні в
+       «спочатку дорожчі». Відправка під замовлення з відомою датою — це наявність,
+       тому в нижній ярус ідуть лише рядки без пропозицій узагалі. */
+    const compare =
+      sort === 'price_asc' ? (a, b) => minPrice(a) - minPrice(b)
+      : sort === 'price_desc' ? (a, b) => minPrice(b) - minPrice(a)
+      : sort === 'ship_date' ? (a, b) => minDay(a) - minDay(b)
+      /* «За популярністю»: позиції з власної полиці — першими. */
+      : (a, b) => (b.hasOwn === true) - (a.hasOwn === true)
+    const tier = (r) => (r.offers.length > 0 ? 0 : 1)
+    const ordered = [...rows].sort((a, b) => tier(a) - tier(b) || compare(a, b))
+
+    const drawn = ordered.map((row) => {
+      const all = row.offers
+      const best = minPrice(row)
+      const soonest = minDay(row)
+      /* Мітки незалежні: якщо найдешевша пропозиція водночас найшвидша, вона отримує обидві.
+         Єдина пропозиція теж отримує обидві — вона і найдешевша, і найшвидша. */
+      const bestPriceKey = (all.find((o) => o.price === best) || {}).key
+      const bestDateKey = (all.find((o) => o.day === soonest) || {}).key
+      const isOpen = expanded[row.id] === true
+
+      /* Сортування впорядковує лише товари. Пропозиції всередині рядка завжди
+         лишаються в порядку сервера. */
+      const orderedOffers = [...all]
+
+      const sorted = isOpen ? orderedOffers : orderedOffers.slice(0, 3)
+      const rest = orderedOffers.slice(3)
+
+      const restCount = isOpen ? 0 : rest.length
+      const restFrom = rest.length > 0 ? Math.min(...rest.map((o) => o.price)) : 0
+
+      return {
+        ...row,
+        ...this.articleCopyVals(row.id, row.article),
+        /* Нечіткий збіг — це все ще пошук за номером, тому вид аналога тут не показуємо. */
+        kind: view === 'fuzzy' && !isAnalogs ? null : row.kind,
+        kindLabel: KIND_LABEL[row.kind],
+        outOfStock: row.inStock === false,
+        noOffers: all.length === 0,
+        lastKnownPrice: all.length === 0 ? row.lastKnown ?? 0 : 0,
+        hasRest: restCount > 0,
+        restLabel: 'ще ' + restCount + ' ' + offersPlural(restCount) + ' від ' + UAH.format(restFrom) + ' ₴',
+        expand: this.expand(row.id),
+        offers: sorted.map((offer, index) => {
+          /* Рекомендація сервера прив'язана до пропозиції, а не до позиції: при зміні сортування вона їде разом із рядком. */
+          const primary = offer.key === all[0].key
+          /* Закріплений (рекомендований) набір — перші три пропозиції сервера; розкриті
+             кнопкою «ще N» лишаються на білому. */
+          const pinned = orderedOffers.slice(0, 3).some((o) => o.key === offer.key)
+          return {
+            pinnedAttr: pinned ? 'true' : 'false',
+            key: offer.key,
+            own: offer.own === true,
+            notOwn: offer.own !== true,
+            price: offer.price,
+            shipDate: offer.date || '',
+            shipRelative: offer.day === 0 ? 'today' : offer.day === 1 ? 'tomorrow' : 'later',
+            /* У вигляді продавця час відсічення не дублюємо — він у назві складу. */
+            shipCutoff: !staffView && offer.cutoff ? offer.cutoff : '',
+            /* Кількість показуємо максимум 10 шт — рішення власника, без «більше». */
+            qtyLabel: offer.qty + ' шт',
+            minQtyLabel: offer.minQty > 1 ? 'від ' + offer.minQty + ' шт' : '',
+            cbPercent: CASHBACK(offer.price),
+            cbBonus: CASHBACK_BONUS(offer.price),
+            bestPrice: offer.key === bestPriceKey,
+            bestDate: offer.key === bestDateKey,
+            primaryAttr: primary ? 'true' : 'false',
+            /* Рядок кошика — артикул плюс пропозиція: стан кнопки переживає перехід між сторінками. */
+            lineId: row.brand + ' ' + row.article + ':' + offer.key,
+            minQty: offer.minQty || 1,
+            /* Стеля завжди дорівнює числу, яке бачить покупець у колонці залишку. */
+            maxQty: offer.qty,
+            /* Дані персоналу стоять у тих самих колонках: склад під відправленням, ціни під ціною.
+             * Рядок складу вже містить час відсічення, тому нічого не додаємо. */
+            warehouse: staffView ? (offer.own ? 'Магазин, Драйв' : WAREHOUSES[index % WAREHOUSES.length]) : '',
+            /* Три ціни, але два рядки: чорна онлайн-ціна зверху, під нею одним рядком
+             * бурштинова офлайн і сіра закупівельна — символ гривні лишаємо один. */
+            sellerPrice: staffView ? UAH.format(Math.round(offer.price * 0.74)) : '',
+            purchasePrice: staffView ? UAH.format(Math.round(offer.price * 0.61)) + ' ₴' : ''
+          }
+        })
+      }
+    })
+
+    /* ── Пагінація ──────────────────────────────────────────────────────────
+       Сторінки, а не накопичення: адресу зі сторінкою можна надіслати іншій людині,
+       а перелік під вузлом дерева буває в тисячі рядків. */
+    const pagerMode = this.props.pager ?? 'more'
+    const total = drawn.length
+    const pages = Math.max(Math.ceil(total / PER_PAGE), 1)
+    const page = Math.min(this.state.page, pages)
+    const shown = Math.min(this.state.shown, total)
+    const visible = pagerMode === 'more' ? drawn.slice(0, shown) : drawn.slice((page - 1) * PER_PAGE, page * PER_PAGE)
+    /* Ярус без наявності починається з розділювача — інакше рядок без ціни посеред
+       списку читається як помилка сортування. */
+    const firstOutOnPage = visible.findIndex((r) => r.noOffers)
+    const nOut = drawn.filter((r) => r.noOffers).length
+    const paged = visible.map((r, i) => ({ ...r, startsOutOfStock: firstOutOnPage !== -1 && i === firstOutOnPage }))
+    const from = total === 0 ? 0 : (page - 1) * PER_PAGE + 1
+    const to = Math.min(page * PER_PAGE, total)
+
+    /* Номери зі згортанням: перша, сусідні до поточної, остання. До семи сторінок
+       згортати нічого — усі номери влазять у рядок. */
+    const nums = []
+    if (pages <= 7) {
+      for (let i = 1; i <= pages; i++) nums.push(i)
+    } else {
+      const near = [1, page - 1, page, page + 1, pages].filter((n) => n >= 1 && n <= pages)
+      const uniq = [...new Set(near)].sort((a, b) => a - b)
+      uniq.forEach((n, i) => {
+        if (i > 0 && n - uniq[i - 1] > 1) nums.push(0)
+        nums.push(n)
+      })
+    }
+    const pageItems = nums.map((n) =>
+      n === 0
+        ? { isGap: true, isPage: false }
+        : { isGap: false, isPage: true, label: String(n), currentAttr: n === page ? 'true' : 'false', go: this.goTo(n) }
+    )
+
+    const allBrands = [...new Set(base.map((r) => r.brand))]
+    const matchedBrands = allBrands.filter((name) => name.toLowerCase().includes(brandQuery.trim().toLowerCase()))
+    const brandFacets = matchedBrands.slice(0, 5).map((name) => ({
+      name,
+      count: base.filter((r) => r.brand === name).length,
+      checked: brands.includes(name),
+      toggle: this.toggleBrand(name)
+    }))
+
+    const prices = base.flatMap((r) => r.offers.map((o) => o.price))
+    const priceFloor = prices.length > 0 ? Math.min(...prices) : 0
+    const priceCeil = prices.length > 0 ? Math.max(...prices) : 0
+    const draftMin = this.state.draftMin ?? priceFloor
+    const draftMax = this.state.draftMax ?? priceCeil
+    const span = Math.max(priceCeil - priceFloor, 1)
+    const pct = (v) => Math.round(((v - priceFloor) / span) * 100)
+
+    const filterCount =
+      brands.length + (isOem === null ? 0 : 1) + (priceMin === null ? 0 : 1) + (shipMax === null ? 0 : 1) +
+      (this.state.inStockOnly ? 1 : 0)
+
+    /* Запит з адреси — те саме джерело, що й поле в шапці (`app/search/page.tsx`).
+       Порожня адреса лишає демонстраційний артикул, інакше сторінка була б без предмета. */
+    const DEMO_QUERY = '1987946573'
+    let asked = null
+    try {
+      asked = new URLSearchParams(window.location.search).get('q')
+    } catch (e) { asked = null }
+    const q = (asked ?? '').trim()
+    const askedQuery = asked !== null
+    /* MIN/MAX_QUERY_LENGTH з `lib/search.ts`. Обмеження тримається на цьому боці, бо саме
+       ця сторінка друкує запит із адреси — задовгий запит не друкується ніде. */
+    const isNoQuery = askedQuery && q.length < 3
+    const isTooLong = askedQuery && q.length > 100
+    const queryEcho = askedQuery && !isNoQuery && !isTooLong ? q : DEMO_QUERY
+
+    return {
+      cartCount: cart + (window.DriveCart ? window.DriveCart.units() : this.state.cartUnits),
+      thumbSize: 64,
+      staffAttr: staffView ? 'true' : 'false',
+      staffCart: staffView,
+      staffCopy: staffView,
+      headCopy: this.articleCopyVals('head', '1 987 946 573'),
+      isAnalogs,
+      isSearch: !isAnalogs && !isNoQuery && !isTooLong,
+      isNoQuery: !isAnalogs && isNoQuery,
+      isTooLong: !isAnalogs && isTooLong,
+      queryEcho,
+      emptyTitle: 'За запитом «' + queryEcho + '» нічого не знайдено',
+      isEmpty: view === 'empty' && !isNoQuery && !isTooLong,
+      hasList: view !== 'empty' && !isNoQuery && !isTooLong,
+      showKindFilter,
+      noticeResults: !isAnalogs && view === 'results',
+      noticeCross: !isAnalogs && view === 'crossref',
+      noticeFuzzy: !isAnalogs && view === 'fuzzy',
+      countLabel: drawn.length + ' ' + plural(drawn.length),
+      partTabs: [
+        { key: 'analogs', label: 'Аналоги', count: ANALOG.length },
+        { key: 'specs', label: 'Характеристики' },
+        { key: 'oe', label: 'Оригінальні номери' },
+        { key: 'vehicles', label: 'Застосовність' }
+      ],
+      rows: paged,
+      outLabel: nOut + ' ' + plural(nOut),
+      hasRows: visible.length > 0,
+      noRows: drawn.length === 0,
+      pagerNumbers: pagerMode === 'numbers' && pages > 1,
+      pagerMore: pagerMode === 'more' && total > PER_PAGE,
+      pageItems,
+      shownRange: from + '–' + to,
+      shownTo: shown,
+      totalLabel: total + ' ' + plural(total),
+      prevDisabledAttr: page <= 1 ? 'true' : 'false',
+      nextDisabledAttr: page >= pages ? 'true' : 'false',
+      goPrev: this.goTo(Math.max(page - 1, 1)),
+      goNext: this.goTo(Math.min(page + 1, pages)),
+      hasMore: shown < total,
+      /* Одна поділка — одне натискання. Довгі переліки (сотні рядків під вузлом
+         дерева) обрізаємо до десяти поділок: далі поділка перестає читатись як
+         натискання й стає просто смугою, тому показуємо частку, а не кроки. */
+      segments: (() => {
+        const portions = Math.ceil(total / PER_PAGE)
+        const count = Math.min(portions, 10)
+        const done = portions <= 10 ? Math.ceil(shown / PER_PAGE) : Math.round((shown / total) * count)
+        return Array.from({ length: count }, (_, i) => ({ filled: i < done ? 'true' : 'false' }))
+      })(),
+      allShown: shown >= total,
+      moreLabel: 'Показати ще ' + Math.min(PER_PAGE, total - shown),
+      showMore: this.showMore,
+      showFacets,
+      facetsAttr: showFacets ? 'true' : 'false',
+      facetsOpenAttr: facetsOpen ? 'true' : 'false',
+      toggleFacets: () => this.setState((s) => ({ facetsOpen: !s.facetsOpen })),
+      /* У режимі шторки (< 900 px) сама aside — це затемнення: клік по ньому закриває панель. */
+      closeSheetOnScrim: (event) => {
+        if (event.target === event.currentTarget) this.setState({ facetsOpen: false })
+      },
+      activeFilterLabel: filterCount > 0 ? String(filterCount) : '',
+      hasFilters: filterCount > 0 || kind !== null || brandQuery !== '',
+      clearFilters: this.clear,
+      brandFacets,
+      brandMoreCount: Math.max(matchedBrands.length - 5, 0),
+      noBrandMatch: matchedBrands.length === 0,
+      brandQuery,
+      onBrandQuery: (e) => this.setState({ brandQuery: e.target.value }),
+      priceFloor,
+      priceCeil,
+      draftMin,
+      draftMax,
+      /* Повзунки читають числа, поля — той самий формат, що й ціни в списку.
+         Розділювач знімається на вводі: onDraft*Text викидає все, крім цифр. */
+      draftMinText: UAH.format(draftMin),
+      draftMaxText: UAH.format(draftMax),
+      fillLeft: pct(draftMin) + '%',
+      fillWidth: Math.max(pct(draftMax) - pct(draftMin), 0) + '%',
+      onDraftMin: (e) => this.setState({ draftMin: Math.min(Number(e.target.value), draftMax) }),
+      onDraftMax: (e) => this.setState({ draftMax: Math.max(Number(e.target.value), draftMin) }),
+      onDraftMinText: (e) => this.setState({ draftMin: Number(e.target.value.replace(/\D/g, '')) || priceFloor }),
+      onDraftMaxText: (e) => this.setState({ draftMax: Number(e.target.value.replace(/\D/g, '')) || priceCeil }),
+      applyPrice: () => this.setState({ priceMin: draftMin, priceMax: draftMax, ...this.first }),
+      inStockOnly: this.state.inStockOnly,
+      toggleInStockOnly: this.toggleInStockOnly,
+      countInStock: base.filter((r) => r.offers.length > 0).length,
+      shipToday: shipMax === 0,
+      shipTomorrow: shipMax === 1,
+      shipWeek: shipMax === 3,
+      shipAny: shipMax === null,
+      setShipAny: this.setShip(null),
+      setShipToday: this.setShip(0),
+      setShipTomorrow: this.setShip(1),
+      setShipWeek: this.setShip(3),
+      countShipToday: base.filter((r) => minDay(r) === 0).length,
+      countShipTomorrow: base.filter((r) => minDay(r) <= 1).length,
+      countShipWeek: base.filter((r) => minDay(r) <= 3).length,
+      oemOnly: isOem === true,
+      analogOnly: isOem === false,
+      toggleOemOnly: this.toggleOem(true),
+      toggleAnalogOnly: this.toggleOem(false),
+      countOem: base.filter((r) => r.isOem).length,
+      countAnalog: base.filter((r) => !r.isOem).length,
+      sortOpen: this.state.sortOpen === true,
+      sortOpenAttr: this.state.sortOpen === true ? 'true' : 'false',
+      toggleSort: this.toggleSort,
+      sortLabel: (SORTS.find((o) => o.id === sort) || SORTS[0]).label,
+      sortOptions: SORTS.map((o) => ({
+        label: o.label,
+        selectedAttr: sort === o.id ? 'true' : 'false',
+        pick: () => this.setState({ sort: o.id, sortOpen: false })
+      })),
+      sortPopularity: sort === 'popularity',
+      sortPriceAsc: sort === 'price_asc',
+      sortPriceDesc: sort === 'price_desc',
+      sortShip: sort === 'ship_date',
+      setSortPopularity: this.setSort('popularity'),
+      setSortPriceAsc: this.setSort('price_asc'),
+      setSortPriceDesc: this.setSort('price_desc'),
+      setSortShip: this.setSort('ship_date'),
+      kindAll: kind === null,
+      kindCross: kind === 'cross',
+      kindOe: kind === 'oe',
+      countCross: base.filter((r) => r.kind === 'cross').length,
+      countOe: base.filter((r) => r.kind === 'oe').length,
+      setKindAll: () => this.setState({ kind: null }),
+      setKindCross: this.setKind('cross'),
+      setKindOe: this.setKind('oe'),
+      clearAction: React.createElement(
+        window.DesignSystem_d7c4f4.Button,
+        { variant: 'secondary', onClick: this.clear },
+        'Скинути фільтри'
+      )
+    }
+  }
+}
+
+</script>
+</body>
+</html>
