@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><script src="./_runtime/open-from-disk.js" data-key="86d39a0c-d95f-4046-b816-a5c03b6afa03"></script>
+<head><script src="./_runtime/open-from-disk.js" data-key="81afc2fe-d2ce-492d-9248-f6c122477ce0"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
@@ -377,6 +377,45 @@
     [data-repl] .ds-offerline > [data-cell='btn'] { margin-left: 4px; }
   }
 
+
+  /* Групи товарів у «Залишках»: дерево поруч із таблицею, на вузькому полі — кнопка «Група» і лист знизу. */
+  [data-stock] { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  [data-gtree-side] { display: none; }
+  @container main (min-width: 1020px) {
+    [data-stock][data-tree="open"] { grid-template-columns: 248px minmax(0, 1fr); }
+    [data-stock][data-tree="open"] > [data-gtree-side] { display: grid; gap: var(--space-2); align-content: start; position: sticky; top: var(--space-4); max-height: calc(100vh - 32px); overflow-y: auto; }
+    [data-stock][data-tree="open"] [data-gbtn] { display: none; }
+  }
+  [data-gbtn] { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; max-width: 100%; padding: 0 var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); font: inherit; font-size: var(--text-sm); font-weight: 500; color: var(--text-strong); cursor: pointer; transition: var(--transition-colors); }
+  [data-gbtn]:hover { border-color: var(--ink-300); background: var(--surface-sunken); }
+  [data-gtree] { display: grid; gap: 1px; font-size: var(--text-sm); }
+  [data-grow] { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; }
+  [data-gchev] { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 32px; padding: 0; border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-muted); cursor: pointer; }
+  [data-gchev]:hover { color: var(--text-strong); background: var(--surface-sunken); }
+  [data-gnode] { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-width: 0; min-height: 34px; padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm); background: none; font: inherit; color: var(--text-body); text-align: left; cursor: pointer; transition: var(--transition-colors); }
+  [data-gnode]:hover { background: var(--surface-sunken); color: var(--text-strong); }
+  [data-gnode][data-active="true"] { background: var(--surface-sunken); color: var(--text-strong); font-weight: 600; box-shadow: var(--keyline-red); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+  [data-gnode] > [data-n] { flex: none; margin-left: auto; font-size: var(--text-2xs); font-weight: 400; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  [data-gnode][data-gsub] { padding-left: 36px; min-height: 30px; font-size: var(--text-xs); }
+  [data-gnode]:focus-visible, [data-gchev]:focus-visible, [data-gbtn]:focus-visible { outline: 2px solid var(--red-500); outline-offset: -2px; }
+  [data-gname] { display: grid; gap: 2px; justify-items: start; width: 100%; min-width: 0; min-height: 40px; align-content: center; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  [data-gname] small { color: var(--text-muted); font-size: var(--text-xs); }
+  [data-gacts] { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--space-4); }
+  [data-gedit] { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-2) var(--space-4); padding: var(--space-3) var(--space-5); background: var(--surface); box-shadow: inset 3px 0 0 var(--ink-800); }
+  [data-gline] { display: block; margin-top: 2px; font-size: var(--text-2xs); color: var(--text-muted); }
+  [data-cbx] { width: 18px; height: 18px; margin: 0; accent-color: var(--ink-800); cursor: pointer; vertical-align: middle; }
+  [data-lt] tr[data-sel="true"] td { background: var(--surface-sunken); }
+  [data-bulk] { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); padding: var(--space-2) var(--space-4); border: 1px solid var(--ink-800); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-md); }
+  [data-gsheet] { align-items: end; padding: var(--space-6) 0 0; }
+  [data-gsheet] [data-dlg-box] { width: min(560px, 100%); max-height: 85vh; overflow-y: auto; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  /* Степер кількості — той самий .ds-qty, що в кошику; у щільних таблицях — розмір кнопки «В кошик». */
+  .ds-qty[data-qty="sm"] { width: 105px; height: 34px; }
+  .ds-qty[data-qty="sm"] button { width: 30px; }
+  .ds-qty[data-qty="sm"] input { flex: 1 1 0; width: auto; min-width: 0; min-height: 0; font-size: var(--text-sm); }
+  .ds-qty button { display: inline-flex; align-items: center; justify-content: center; }
+  .ds-qty input:focus-visible { box-shadow: inset 0 0 0 2px var(--red-500); }
+  [data-qhint] { display: block; margin-top: 4px; font-size: var(--text-2xs); font-weight: 500; color: var(--text-muted); white-space: nowrap; }
+  [data-qhint="bad"] { color: var(--danger); }
   /* Облік: таблиці складу, позначки цін, діалоги, аркуш A4. */
   [data-lt] th, [data-lt] td { white-space: nowrap; }
   [data-lt] td[data-wrap] { white-space: normal; min-width: 160px; }
@@ -1989,7 +2028,41 @@
 
           <!-- ═══ Залишки ═══ -->
           <sc-if value="{{ lg.isStock }}" hint-placeholder-val="{{ true }}">
-            <div style="display:grid;gap:var(--space-4)">
+            <div data-stock="" data-tree="{{ lg.st.treeAttr }}">
+              <aside data-gtree-side="" aria-label="Групи товарів">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);padding:0 0 0 var(--space-2)">
+                  <span class="t-eyebrow">Групи</span>
+                  <button type="button" data-tbtn="muted" onClick="{{ lg.st.hideTree }}" style="font-size:var(--text-xs)">Сховати</button>
+                </div>
+                <div data-gtree="">
+                    <button type="button" data-gnode="" data-active="{{ lg.st.allOn }}" onClick="{{ lg.st.pickAll }}"><span data-trunc="">Усі групи</span><span data-n="">{{ lg.st.allN }}</span></button>
+                    <sc-for list="{{ lg.st.tree }}" as="g" hint-placeholder-count="8">
+                      <div data-grow="">
+                        <button type="button" data-gchev="" aria-label="{{ g.toggleLabel }}" aria-expanded="{{ g.expanded }}" onClick="{{ g.toggle }}"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="{{ g.icon }}" size="14" hint-size="14px,14px"></x-import></button>
+                        <button type="button" data-gnode="" data-active="{{ g.on }}" onClick="{{ g.pick }}"><span data-trunc="">{{ g.name }}</span><span data-n="">{{ g.n }}</span></button>
+                      </div>
+                      <sc-if value="{{ g.open }}" hint-placeholder-val="{{ false }}">
+                        <sc-for list="{{ g.subs }}" as="x" hint-placeholder-count="4">
+                          <button type="button" data-gnode="" data-gsub="" data-active="{{ x.on }}" onClick="{{ x.pick }}"><span data-trunc="">{{ x.name }}</span><span data-n="">{{ x.n }}</span></button>
+                        </sc-for>
+                      </sc-if>
+                    </sc-for>
+                  </div>
+              </aside>
+            <div style="display:grid;gap:var(--space-4);min-width:0">
+              <sc-if value="{{ lg.st.hasOk }}" hint-placeholder-val="{{ false }}">
+                <p data-ok-line="">
+                  <span><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="circle-check" size="16" hint-size="16px,16px"></x-import></span>
+                  <span>{{ lg.st.ok }}</span>
+                </p>
+              </sc-if>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3)">
+                <button type="button" data-gbtn="" onClick="{{ lg.st.openTree }}" aria-haspopup="dialog">
+                  <x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="folder-tree" size="16" hint-size="16px,16px"></x-import>
+                  <span style="color:var(--text-muted);font-weight:400">Група:</span>
+                  <span data-trunc="">{{ lg.st.nodeLabel }}</span>
+                </button>
+                              </div>
               <div data-controls="">
                 <div data-search="">
                   <x-import component-from-global-scope="DesignSystem_d7c4f4.TextField" type="search" aria-label="Пошук позиції" placeholder="Код, виробник або назва" value="{{ lg.st.q }}" onChange="{{ lg.st.onQ }}" hint-size="100%,44px"></x-import>
@@ -2011,13 +2084,24 @@
                 </label>
               </div>
 
+              <sc-if value="{{ lg.st.hasSel }}" hint-placeholder-val="{{ false }}">
+                <div data-bulk="" role="region" aria-label="Дії з вибраними позиціями">
+                  <span style="font-size:var(--text-sm);font-weight:600;color:var(--text-strong)">{{ lg.st.selText }}</span>
+                  <div data-actions="">
+                    <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="dark" size="sm" icon="folder-input" onClick="{{ lg.st.openMove }}" hint-size="auto,34px">Змінити групу</x-import>
+                    <button type="button" data-tbtn="muted" onClick="{{ lg.st.clearSel }}">Зняти вибір</button>
+                  </div>
+                </div>
+              </sc-if>
+
               <sc-if value="{{ lg.st.loading }}" hint-placeholder-val="{{ false }}">
                 <div data-tw="" aria-busy="true" aria-label="Завантаження позицій">
                   <table data-lt="" style="min-width:860px">
-                    <thead><tr><th>Код</th><th>Виробник</th><th>Назва</th><th data-r="">К-сть</th><th data-r="">Резерв</th><th data-r="">Вхідна</th><th data-r="">Ціна продавця</th><th data-r="">Роздрібна</th><th>На сайті</th></tr></thead>
+                    <thead><tr><th style="width:20px"></th><th>Код</th><th>Виробник</th><th>Назва</th><th data-r="">К-сть</th><th data-r="">Резерв</th><th data-r="">Вхідна</th><th data-r="">Ціна продавця</th><th data-r="">Роздрібна</th><th>На сайті</th></tr></thead>
                     <tbody>
                       <sc-for list="{{ lg.st.sk }}" as="k" hint-placeholder-count="8">
                         <tr>
+                          <td></td>
                           <td><x-import component-from-global-scope="DesignSystem_d7c4f4.Skeleton" width="104px" height="14px" hint-size="104px,14px"></x-import></td>
                           <td><x-import component-from-global-scope="DesignSystem_d7c4f4.Skeleton" width="56px" height="14px" hint-size="56px,14px"></x-import></td>
                           <td><x-import component-from-global-scope="DesignSystem_d7c4f4.Skeleton" width="200px" height="14px" hint-size="200px,14px"></x-import></td>
@@ -2037,13 +2121,14 @@
               <sc-if value="{{ lg.st.has }}" hint-placeholder-val="{{ true }}">
                 <div data-tw="">
                   <table data-lt="" style="min-width:860px">
-                    <thead><tr><th>Код</th><th>Виробник</th><th>Назва</th><th data-r="">К-сть</th><th data-r="">Резерв</th><th data-r="">Вхідна</th><th data-r="">Ціна продавця</th><th data-r="">Роздрібна</th><th>На сайті</th></tr></thead>
+                    <thead><tr><th style="width:20px"><input type="checkbox" data-cbx="" aria-label="{{ lg.st.selAllLabel }}" checked="{{ lg.st.allShownSel }}" onChange="{{ lg.st.onSelAll }}"></th><th>Код</th><th>Виробник</th><th>Назва</th><th data-r="">К-сть</th><th data-r="">Резерв</th><th data-r="">Вхідна</th><th data-r="">Ціна продавця</th><th data-r="">Роздрібна</th><th>На сайті</th></tr></thead>
                     <tbody>
                       <sc-for list="{{ lg.st.rows }}" as="r" hint-placeholder-count="10">
-                        <tr data-click="" onClick="{{ r.open }}">
+                        <tr data-click="" data-sel="{{ r.sel }}" onClick="{{ r.open }}">
+                          <td><input type="checkbox" data-cbx="" aria-label="{{ r.selLabel }}" checked="{{ r.sel }}" onChange="{{ r.onSel }}"></td>
                           <td><a href="{{ r.href }}" class="t-mono" style="font-size:var(--text-xs);color:var(--text-strong)">{{ r.code }}</a></td>
                           <td>{{ r.brand }}</td>
-                          <td data-wrap="" style="color:var(--text-strong)">{{ r.name }}</td>
+                          <td data-wrap="" style="color:var(--text-strong)">{{ r.name }}<sc-if value="{{ r.group }}" hint-placeholder-val="{{ false }}"><span data-gline="">{{ r.group }}</span></sc-if></td>
                           <td data-r=""><span style="{{ r.qtyStyle }}">{{ r.qty }}</span></td>
                           <td data-r="" style="color:var(--text-muted)">{{ r.res }}</td>
                           <td data-r="">{{ r.buy }}<span data-eur="">{{ r.buyE }}</span></td>
@@ -2100,6 +2185,12 @@
                   <button type="button" data-tbtn="" onClick="{{ lg.st.reset }}">Скинути пошук і фільтр</button>
                 </div>
               </sc-if>
+              <sc-if value="{{ lg.st.emptyInNode }}" hint-placeholder-val="{{ false }}">
+                <div style="display:grid;gap:var(--space-3);justify-items:start">
+                  <p data-empty-line="" style="width:100%;box-sizing:border-box">У цій групі нічого не знайдено. {{ lg.st.anywhereText }}</p>
+                  <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="secondary" icon="search" onClick="{{ lg.st.searchAll }}" hint-size="auto,44px">Шукати в усіх групах</x-import>
+                </div>
+              </sc-if>
               <sc-if value="{{ lg.st.empty }}" hint-placeholder-val="{{ false }}">
                 <div style="display:grid;gap:var(--space-4);justify-items:start;max-width:560px;padding:var(--space-6) 0">
                   <span style="display:inline-flex;color:var(--text-muted)"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="boxes" size="24" hint-size="24px,24px"></x-import></span>
@@ -2109,6 +2200,32 @@
                 </div>
               </sc-if>
             </div>
+            </div>
+            <sc-if value="{{ lg.st.sheet }}" hint-placeholder-val="{{ false }}">
+              <div data-dlg="" data-gsheet="" onKeyDown="{{ lg.st.sheetKey }}">
+                <button type="button" data-dlg-scrim="" aria-label="Закрити" onClick="{{ lg.st.closeSheet }}"></button>
+                <div data-dlg-box="" role="dialog" aria-modal="true" aria-labelledby="gsheet-t">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-2)">
+                    <h2 id="gsheet-t" class="ds-section-title" style="margin:0;font-size:var(--display-xs)">Група</h2>
+                    <x-import component-from-global-scope="DesignSystem_d7c4f4.IconButton" icon="x" label="Закрити" onClick="{{ lg.st.closeSheet }}" hint-size="44px,44px"></x-import>
+                  </div>
+                  <div data-gtree="">
+                    <button type="button" data-gnode="" data-active="{{ lg.st.allOn }}" onClick="{{ lg.st.pickAll }}"><span data-trunc="">Усі групи</span><span data-n="">{{ lg.st.allN }}</span></button>
+                    <sc-for list="{{ lg.st.tree }}" as="g" hint-placeholder-count="8">
+                      <div data-grow="">
+                        <button type="button" data-gchev="" aria-label="{{ g.toggleLabel }}" aria-expanded="{{ g.expanded }}" onClick="{{ g.toggle }}"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="{{ g.icon }}" size="14" hint-size="14px,14px"></x-import></button>
+                        <button type="button" data-gnode="" data-active="{{ g.on }}" onClick="{{ g.pick }}"><span data-trunc="">{{ g.name }}</span><span data-n="">{{ g.n }}</span></button>
+                      </div>
+                      <sc-if value="{{ g.open }}" hint-placeholder-val="{{ false }}">
+                        <sc-for list="{{ g.subs }}" as="x" hint-placeholder-count="4">
+                          <button type="button" data-gnode="" data-gsub="" data-active="{{ x.on }}" onClick="{{ x.pick }}"><span data-trunc="">{{ x.name }}</span><span data-n="">{{ x.n }}</span></button>
+                        </sc-for>
+                      </sc-if>
+                    </sc-for>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
           </sc-if>
 
           <!-- ═══ Картка позиції ═══ -->
@@ -2139,6 +2256,25 @@
                         <x-import component-from-global-scope="DesignSystem_d7c4f4.TextField" label="Виробник, як у магазині" value="{{ lg.it.f.brand }}" onChange="{{ lg.it.onBrand }}" hint-size="100%,72px"></x-import>
                       </div>
                       <x-import component-from-global-scope="DesignSystem_d7c4f4.TextField" label="Назва" value="{{ lg.it.f.name }}" onChange="{{ lg.it.onName }}" error="{{ lg.it.e.name }}" hint-size="100%,72px"></x-import>
+                      <div data-combo="">
+                        <label class="ds-field__label" for="it-group">Група</label>
+                        <div style="position:relative">
+                          <input id="it-group" class="ds-input" data-settled="{{ lg.it.gSettled }}" value="{{ lg.it.gValue }}" placeholder="Почніть вводити групу або підгрупу" autoComplete="off" role="combobox" aria-expanded="{{ lg.it.gOpen }}" onChange="{{ lg.it.onGq }}" onFocus="{{ lg.it.onGFocus }}" onBlur="{{ lg.it.onGBlur }}">
+                          <sc-if value="{{ lg.it.gOpen }}" hint-placeholder-val="{{ false }}">
+                            <ul data-pop="" role="listbox">
+                              <sc-for list="{{ lg.it.gOpts }}" as="o" hint-placeholder-count="0">
+                                <li data-opt="" role="option" onMouseDown="{{ o.pick }}" style="justify-content:flex-start;gap:6px">
+                                  <span style="color:var(--text-muted)">{{ o.g }} ›</span>
+                                  <span style="font-weight:500;color:var(--text-strong)">{{ o.sg }}</span>
+                                </li>
+                              </sc-for>
+                              <sc-if value="{{ lg.it.gNone }}" hint-placeholder-val="{{ false }}">
+                                <li style="padding:10px 14px;font-size:var(--text-sm);color:var(--text-muted)">Такої групи чи підгрупи немає. Її можна додати в «Довідниках».</li>
+                              </sc-if>
+                            </ul>
+                          </sc-if>
+                        </div>
+                      </div>
                       <x-import component-from-global-scope="DesignSystem_d7c4f4.TextField" label="Примітка" value="{{ lg.it.f.note }}" onChange="{{ lg.it.onNote }}" hint="Бачить лише персонал" hint-size="100%,92px"></x-import>
                     </div>
                   </section>
@@ -2502,6 +2638,20 @@
                                       <input class="ds-input" aria-label="Виробник нової позиції" placeholder="Виробник" value="{{ l.brand }}" onChange="{{ l.onBrand }}">
                                     </div>
                                     <input class="ds-input" aria-label="Назва нової позиції" placeholder="Назва" value="{{ l.name }}" onChange="{{ l.onName }}">
+                                    <div data-combo="">
+                                      <div style="position:relative">
+                                        <input class="ds-input" aria-label="Група нової позиції" placeholder="Група: почніть вводити" data-settled="{{ l.gSettled }}" value="{{ l.gValue }}" autoComplete="off" role="combobox" aria-expanded="{{ l.gOpen }}" onChange="{{ l.onGq }}" onFocus="{{ l.onGFocus }}" onBlur="{{ l.onGBlur }}">
+                                        <sc-if value="{{ l.gOpen }}" hint-placeholder-val="{{ false }}">
+                                          <ul data-pop="" role="listbox">
+                                            <sc-for list="{{ l.gOpts }}" as="o" hint-placeholder-count="0">
+                                              <li data-opt="" role="option" onMouseDown="{{ o.pick }}" style="justify-content:flex-start;gap:6px"><span style="color:var(--text-muted)">{{ o.g }} ›</span><span style="font-weight:500;color:var(--text-strong)">{{ o.sg }}</span></li>
+                                            </sc-for>
+                                          </ul>
+                                        </sc-if>
+                                      </div>
+                                      <sc-if value="{{ l.gGuess }}" hint-placeholder-val="{{ false }}"><span style="font-size:var(--text-2xs);color:var(--text-muted)">як у позицій з такою самою назвою</span></sc-if>
+                                      <sc-if value="{{ l.eGroup }}" hint-placeholder-val="{{ false }}"><p data-err-line="" role="alert" style="margin-top:4px">{{ l.eGroup }}</p></sc-if>
+                                    </div>
                                     <sc-if value="{{ l.eNew }}" hint-placeholder-val="{{ false }}"><p data-err-line="">Заповніть: {{ l.eNew }}</p></sc-if>
                                     <sc-if value="{{ l.noPrice }}" hint-placeholder-val="{{ false }}">
                                       <span><x-import component-from-global-scope="DesignSystem_d7c4f4.Badge" tone="staff" icon="eye-off" hint-size="auto,22px">не на сайті — немає ціни</x-import></span>
@@ -2510,7 +2660,11 @@
                                 </sc-if>
                               </td>
                               <td data-r="" style="vertical-align:top">
-                                <input class="ds-input" data-cin="" aria-label="Кількість" inputMode="numeric" value="{{ l.qty }}" onChange="{{ l.onQty }}">
+                                <div class="ds-qty" data-qty="sm">
+                                  <button type="button" tabIndex="-1" aria-label="Зменшити кількість" disabled="{{ l.qs.decOff }}" onClick="{{ l.qs.dec }}"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="minus" size="14" hint-size="14px,14px"></x-import></button>
+                                  <input type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off" aria-label="{{ l.qs.label }}" value="{{ l.qs.v }}" onChange="{{ l.qs.on }}" onKeyDown="{{ l.qs.key }}">
+                                  <button type="button" tabIndex="-1" aria-label="Збільшити кількість" disabled="{{ l.qs.incOff }}" onClick="{{ l.qs.inc }}"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="plus" size="14" hint-size="14px,14px"></x-import></button>
+                                </div>
                                 <sc-if value="{{ l.eQty }}" hint-placeholder-val="{{ false }}"><p data-err-line="" style="white-space:normal">{{ l.eQty }}</p></sc-if>
                               </td>
                               <td data-r="" style="vertical-align:top">
@@ -2655,14 +2809,19 @@
                                 </span>
                               </td>
                               <td data-r="">
-                                <input class="ds-input" data-cin="" aria-label="{{ l.qtyLabel }}" inputMode="numeric" value="{{ l.qty }}" onChange="{{ l.onQty }}">
+                                <div class="ds-qty" data-qty="sm">
+                                  <button type="button" tabIndex="-1" aria-label="Зменшити кількість" disabled="{{ l.qs.decOff }}" onClick="{{ l.qs.dec }}"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="minus" size="14" hint-size="14px,14px"></x-import></button>
+                                  <input type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off" aria-label="{{ l.qs.label }}" value="{{ l.qs.v }}" onChange="{{ l.qs.on }}" onKeyDown="{{ l.qs.key }}">
+                                  <button type="button" tabIndex="-1" aria-label="Збільшити кількість" disabled="{{ l.qs.incOff }}" onClick="{{ l.qs.inc }}"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="plus" size="14" hint-size="14px,14px"></x-import></button>
+                                </div>
+                                <sc-if value="{{ l.qHint }}" hint-placeholder-val="{{ false }}"><span data-qhint="{{ l.qTone }}" role="status">{{ l.qHint }}</span></sc-if>
                               </td>
                               <td data-r=""><input class="ds-input" data-num="" aria-label="{{ l.priceLabel }}" inputMode="decimal" value="{{ l.price }}" onChange="{{ l.onPrice }}" style="width:104px;text-align:right"></td>
                               <td data-r=""><span data-strong="">{{ l.sum }}</span></td>
                               <td><x-import component-from-global-scope="DesignSystem_d7c4f4.IconButton" icon="trash-2" label="Прибрати з кошика" onClick="{{ l.remove }}" hint-size="44px,44px"></x-import></td>
                             </tr>
                             <sc-if value="{{ l.bad }}" hint-placeholder-val="{{ false }}">
-                              <tr data-bad="true"><td colSpan="5" style="padding-top:0"><p data-err-line="" role="alert" style="text-align:right">{{ l.err }}</p></td></tr>
+                              <sc-if value="{{ l.otherErr }}" hint-placeholder-val="{{ false }}"><tr data-bad="true"><td colSpan="5" style="padding-top:0"><p data-err-line="" role="alert" style="text-align:right">{{ l.otherErr }}</p></td></tr></sc-if>
                             </sc-if>
                           </sc-for>
                         </tbody>
@@ -2953,9 +3112,21 @@
                                 <sc-if value="{{ l.err }}" hint-placeholder-val="{{ false }}"><span data-err-line="" role="alert">{{ l.err }}</span></sc-if>
                               </span>
                             </td>
-                            <td data-r=""><input class="ds-input" data-cin="" aria-label="Кількість" inputMode="decimal" value="{{ l.qty }}" onChange="{{ l.onQty }}" disabled="{{ lg.dc.ro }}"></td>
+                            <td data-r="">
+                              <sc-if value="{{ lg.dc.editable }}" hint-placeholder-val="{{ true }}">
+                                <div class="ds-qty" data-qty="sm">
+                                  <button type="button" tabIndex="-1" aria-label="Зменшити кількість" disabled="{{ l.qs.decOff }}" onClick="{{ l.qs.dec }}"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="minus" size="14" hint-size="14px,14px"></x-import></button>
+                                  <input type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off" aria-label="{{ l.qs.label }}" value="{{ l.qs.v }}" onChange="{{ l.qs.on }}" onKeyDown="{{ l.qs.key }}">
+                                  <button type="button" tabIndex="-1" aria-label="Збільшити кількість" disabled="{{ l.qs.incOff }}" onClick="{{ l.qs.inc }}"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="plus" size="14" hint-size="14px,14px"></x-import></button>
+                                </div>
+                              </sc-if>
+                              <sc-if value="{{ lg.dc.ro }}" hint-placeholder-val="{{ false }}"><span data-num="">{{ l.qtyText }}</span></sc-if>
+                            </td>
                             <td>{{ l.unit }}</td>
-                            <td data-r=""><input class="ds-input" data-num="" aria-label="Ціна" inputMode="decimal" value="{{ l.price }}" onChange="{{ l.onPrice }}" disabled="{{ lg.dc.ro }}" style="width:104px;text-align:right"></td>
+                            <td data-r="">
+                              <sc-if value="{{ lg.dc.editable }}" hint-placeholder-val="{{ true }}"><input class="ds-input" data-num="" aria-label="Ціна" inputMode="decimal" value="{{ l.price }}" onChange="{{ l.onPrice }}" style="width:104px;text-align:right"></sc-if>
+                              <sc-if value="{{ lg.dc.ro }}" hint-placeholder-val="{{ false }}"><span data-num="">{{ l.priceText }}</span></sc-if>
+                            </td>
                             <td data-r=""><span data-strong="">{{ l.sum }}</span></td>
                             <td>
                               <sc-if value="{{ lg.dc.editable }}" hint-placeholder-val="{{ true }}">
@@ -3043,12 +3214,6 @@
                 </sc-if>
                 <sc-if value="{{ lg.dc.canDelete }}" hint-placeholder-val="{{ false }}">
                   <button type="button" data-tbtn="muted" onClick="{{ lg.dc.del }}" style="margin-left:auto">Видалити документ</button>
-                </sc-if>
-                <sc-if value="{{ lg.dc.lockDelete }}" hint-placeholder-val="{{ false }}">
-                  <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:var(--text-xs);color:var(--text-muted)">
-                    <x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="lock" size="14" hint-size="14px,14px"></x-import>
-                    <span>Видалити документ може лише власник</span>
-                  </span>
                 </sc-if>
               </div>
 
@@ -3261,15 +3426,73 @@
                 </div>
               </sc-if>
 
+              <sc-if value="{{ lg.rf.isGroups }}" hint-placeholder-val="{{ false }}">
+                <div style="display:grid;gap:var(--space-4)">
+                  <div data-ph="">
+                    <div data-ph-t="">
+                      <p data-sub="">Два рівні: група → підгрупа. Кожна позиція складу — в одній підгрупі. Порядок — за абеткою. На сайті групи не показуються.</p>
+                      <p data-sub="" style="font-size:var(--text-xs)">{{ lg.rf.gSummary }} · <button type="button" data-tbtn="muted" onClick="{{ lg.rf.expandAll }}" style="min-height:0">розгорнути всі</button> · <button type="button" data-tbtn="muted" onClick="{{ lg.rf.collapseAll }}" style="min-height:0">згорнути всі</button></p>
+                    </div>
+                    <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="secondary" icon="plus" onClick="{{ lg.rf.addGroup }}" hint-size="auto,44px">Додати групу</x-import>
+                  </div>
+                  <div data-t="">
+                    <sc-for list="{{ lg.rf.gRows }}" as="r" hint-placeholder-count="10">
+                      <sc-if value="{{ r.isG }}" hint-placeholder-val="{{ true }}">
+                        <div data-tr="" data-grow-row="" style="grid-template-columns:28px minmax(0,1fr) auto;padding-left:var(--space-3)">
+                          <button type="button" data-gchev="" aria-label="{{ r.toggleLabel }}" aria-expanded="{{ r.expanded }}" onClick="{{ r.toggle }}"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="{{ r.icon }}" size="15" hint-size="15px,15px"></x-import></button>
+                          <button type="button" data-gname="" aria-expanded="{{ r.expanded }}" onClick="{{ r.toggle }}"><span data-strong="">{{ r.name }}</span><small>{{ r.meta }}</small></button>
+                          <span data-gacts="">
+                            <button type="button" data-tbtn="" onClick="{{ r.addSub }}">Додати підгрупу</button>
+                            <button type="button" data-tbtn="" onClick="{{ r.rename }}">Перейменувати</button>
+                            <button type="button" data-tbtn="muted" onClick="{{ r.del }}">Видалити</button>
+                          </span>
+                        </div>
+                      </sc-if>
+                      <sc-if value="{{ r.isS }}" hint-placeholder-val="{{ false }}">
+                        <div data-tr="" data-grow-row="" style="grid-template-columns:minmax(0,1fr) auto;padding-left:52px;background:var(--surface-sunken)">
+                          <span data-cell=""><span style="color:var(--text-strong)">{{ r.name }}</span><small>{{ r.meta }}</small></span>
+                          <span data-gacts="">
+                            <button type="button" data-tbtn="" onClick="{{ r.rename }}">Перейменувати</button>
+                            <button type="button" data-tbtn="" onClick="{{ r.move }}">Перенести в іншу групу</button>
+                            <button type="button" data-tbtn="muted" onClick="{{ r.del }}">Видалити</button>
+                          </span>
+                        </div>
+                      </sc-if>
+                      <sc-if value="{{ r.isE }}" hint-placeholder-val="{{ false }}">
+                        <div data-gedit="" style="{{ r.pad }}">
+                          <label style="display:grid;gap:6px;min-width:0;flex:1 1 260px">
+                            <span class="ds-field__label">{{ r.label }}</span>
+                            <sc-if value="{{ r.notMove }}" hint-placeholder-val="{{ true }}">
+                              <input class="ds-input" autoFocus="{{ true }}" value="{{ r.v }}" onChange="{{ r.on }}">
+                            </sc-if>
+                            <sc-if value="{{ r.isMove }}" hint-placeholder-val="{{ false }}">
+                              <select class="ds-select" value="{{ r.v }}" onChange="{{ r.on }}">
+                                <option value="">Оберіть групу</option>
+                                <sc-for list="{{ r.opts }}" as="o" hint-placeholder-count="5"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+                              </select>
+                            </sc-if>
+                          </label>
+                          <div data-actions="" style="align-self:end;min-height:44px">
+                            <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="dark" size="sm" onClick="{{ r.save }}" hint-size="auto,34px">Зберегти</x-import>
+                            <button type="button" data-tbtn="muted" onClick="{{ r.cancel }}">Скасувати</button>
+                          </div>
+                          <sc-if value="{{ r.err }}" hint-placeholder-val="{{ false }}"><p data-err-line="" role="alert" style="flex:1 1 100%">{{ r.err }}</p></sc-if>
+                        </div>
+                      </sc-if>
+                      <sc-if value="{{ r.isR }}" hint-placeholder-val="{{ false }}">
+                        <div data-gedit="" style="padding-left:52px">
+                          <p data-err-line="" role="alert" style="flex:1 1 auto;font-size:var(--text-sm)">{{ r.text }}</p>
+                          <button type="button" data-tbtn="muted" onClick="{{ r.close }}">Зрозуміло</button>
+                        </div>
+                      </sc-if>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+
               <sc-if value="{{ lg.rf.showSellers }}" hint-placeholder-val="{{ false }}">
                 <div style="display:grid;gap:var(--space-5)">
                   <p data-sub="">Три набори реквізитів. Друкуються в документі в рядку «Постачальник».</p>
-                  <sc-if value="{{ lg.rf.notOwner }}" hint-placeholder-val="{{ false }}">
-                    <p style="display:inline-flex;align-items:center;gap:6px;margin:0;font-size:var(--text-xs);color:var(--text-muted)">
-                      <x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="lock" size="14" hint-size="14px,14px"></x-import>
-                      <span>Лише для перегляду: реквізити змінює власник.</span>
-                    </p>
-                  </sc-if>
                   <sc-for list="{{ lg.rf.sellers }}" as="x" hint-placeholder-count="3">
                     <div data-set-sec="">
                       <div data-sec-h="">
@@ -3286,17 +3509,6 @@
                         <x-import component-from-global-scope="DesignSystem_d7c4f4.TextField" label="ЄДРПОУ/ІПН" mono="{{ true }}" inputMode="numeric" value="{{ x.code }}" onChange="{{ x.on.code }}" error="{{ x.e.code }}" hint-size="100%,72px"></x-import>
                         <x-import component-from-global-scope="DesignSystem_d7c4f4.TextField" label="МФО" mono="{{ true }}" inputMode="numeric" value="{{ x.mfo }}" onChange="{{ x.on.mfo }}" error="{{ x.e.mfo }}" hint="Необовʼязково" hint-size="100%,92px"></x-import>
                       </div>
-                      </sc-if>
-                      <sc-if value="{{ lg.rf.notOwner }}" hint-placeholder-val="{{ false }}">
-                        <dl data-kvs="" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))">
-                          <div style="grid-column:1/-1"><dt>Назва</dt><dd data-strong="">{{ x.name }}</dd></div>
-                          <div><dt>Адреса</dt><dd>{{ x.addr }}</dd></div>
-                          <div><dt>Телефон</dt><dd>{{ x.phone }}</dd></div>
-                          <div><dt>Банк</dt><dd>{{ x.bank }}</dd></div>
-                          <div><dt>IBAN</dt><dd class="t-mono">{{ x.ibanShow }}</dd></div>
-                          <div><dt>ЄДРПОУ/ІПН</dt><dd class="t-mono">{{ x.code }}</dd></div>
-                          <div><dt>МФО</dt><dd class="t-mono">{{ x.mfoShow }}</dd></div>
-                        </dl>
                       </sc-if>
                     </div>
                   </sc-for>
@@ -3349,12 +3561,6 @@
                             </sc-if>
                           </div>
                         </sc-if>
-                        <sc-if value="{{ lg.rt.notOwner }}" hint-placeholder-val="{{ false }}">
-                          <p style="display:inline-flex;align-items:center;gap:6px;margin:0;font-size:var(--text-xs);color:var(--text-muted)">
-                            <x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="lock" size="14" hint-size="14px,14px"></x-import>
-                            <span>Лише для перегляду: курс змінює власник.</span>
-                          </p>
-                        </sc-if>
                       </div>
                   <div style="display:grid;gap:var(--space-4);min-width:0">
                     <sc-if value="{{ lg.rt.rate.stale }}" hint-placeholder-val="{{ false }}">
@@ -3369,9 +3575,6 @@
                         <span style="font-size:var(--text-sm)">{{ lg.rt.rate.heldSub }}</span>
                         <sc-if value="{{ lg.rt.owner }}" hint-placeholder-val="{{ true }}">
                           <div><x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="dark" size="sm" onClick="{{ lg.rt.rate.apply }}" hint-size="auto,34px">Застосувати</x-import></div>
-                        </sc-if>
-                        <sc-if value="{{ lg.rt.notOwner }}" hint-placeholder-val="{{ false }}">
-                          <span style="font-size:var(--text-xs)">{{ lg.rt.heldNote }}</span>
                         </sc-if>
                       </div>
                     </sc-if>
@@ -3392,6 +3595,59 @@
           </sc-if>
 
           <!-- ═══ Діалоги ═══ -->
+          <sc-if value="{{ lg.gd.on }}" hint-placeholder-val="{{ false }}">
+            <div data-dlg="" onKeyDown="{{ lg.gd.onKey }}">
+              <button type="button" data-dlg-scrim="" aria-label="Закрити" onClick="{{ lg.gd.close }}"></button>
+              <div data-dlg-box="" role="alertdialog" aria-modal="true" aria-labelledby="dlg-gdel-t">
+                <h2 id="dlg-gdel-t" class="ds-section-title" style="margin:0;font-size:var(--display-xs)">{{ lg.gd.title }}</h2>
+                <p data-sub="" style="font-size:var(--text-md)">{{ lg.gd.text }}</p>
+                <sc-if value="{{ lg.gd.move }}" hint-placeholder-val="{{ false }}">
+                  <div class="ds-field">
+                    <label class="ds-field__label" for="dlg-gdel-to">Перенести позиції в підгрупу</label>
+                    <select id="dlg-gdel-to" class="ds-select" value="{{ lg.gd.target }}" onChange="{{ lg.gd.onTarget }}">
+                      <option value="">Оберіть підгрупу</option>
+                      <sc-for list="{{ lg.gd.groups }}" as="g" hint-placeholder-count="4">
+                        <optgroup label="{{ g.name }}">
+                          <sc-for list="{{ g.subs }}" as="o" hint-placeholder-count="3"><option value="{{ o.value }}">{{ o.label }}</option></sc-for>
+                        </optgroup>
+                      </sc-for>
+                    </select>
+                  </div>
+                </sc-if>
+                <div data-actions="" style="justify-content:flex-end">
+                  <button type="button" data-tbtn="muted" onClick="{{ lg.gd.close }}">Не видаляти</button>
+                  <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="primary" icon="trash-2" disabled="{{ lg.gd.notReady }}" onClick="{{ lg.gd.confirm }}" hint-size="auto,44px">{{ lg.gd.label }}</x-import>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ lg.md.on }}" hint-placeholder-val="{{ false }}">
+            <div data-dlg="" onKeyDown="{{ lg.md.onKey }}">
+              <button type="button" data-dlg-scrim="" aria-label="Закрити" onClick="{{ lg.md.close }}"></button>
+              <div data-dlg-box="" role="dialog" aria-modal="true" aria-labelledby="dlg-move-t">
+                <div style="display:grid;gap:4px">
+                  <h2 id="dlg-move-t" class="ds-section-title" style="margin:0;font-size:var(--display-xs)">{{ lg.md.title }}</h2>
+                  <p data-sub="">Оберіть підгрупу — усі вибрані позиції перейдуть у неї.</p>
+                </div>
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.TextField" type="search" label="Підгрупа" placeholder="Напр., колод" autoFocus="{{ true }}" value="{{ lg.md.q }}" onChange="{{ lg.md.onQ }}" hint-size="100%,72px"></x-import>
+                <div data-choices="" role="radiogroup" aria-label="Підгрупа" style="max-height:300px;overflow-y:auto">
+                  <sc-for list="{{ lg.md.opts }}" as="o" hint-placeholder-count="6">
+                    <label data-choice="" data-on="{{ o.on }}" style="grid-template-columns:18px minmax(0,1fr);padding:8px var(--space-4)">
+                      <input type="radio" name="move-sub" checked="{{ o.on }}" onChange="{{ o.pick }}">
+                      <span data-choice-b=""><span style="color:var(--text-strong)">{{ o.label }}</span></span>
+                    </label>
+                  </sc-for>
+                </div>
+                <sc-if value="{{ lg.md.none }}" hint-placeholder-val="{{ false }}"><p data-empty-line="">Такої підгрупи немає.</p></sc-if>
+                <div data-actions="" style="justify-content:flex-end">
+                  <button type="button" data-tbtn="muted" onClick="{{ lg.md.close }}">Скасувати</button>
+                  <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="dark" disabled="{{ lg.md.noPick }}" onClick="{{ lg.md.save }}" hint-size="auto,44px">Перенести</x-import>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
           <sc-if value="{{ lg.qd.on }}" hint-placeholder-val="{{ false }}">
             <div data-dlg="" onKeyDown="{{ lg.qd.onKey }}">
               <button type="button" data-dlg-scrim="" aria-label="Закрити" onClick="{{ lg.qd.close }}"></button>
@@ -3403,7 +3659,15 @@
                 </div>
                 <div style="display:flex;align-items:flex-end;gap:var(--space-3)">
                   <div style="width:160px">
-                    <x-import component-from-global-scope="DesignSystem_d7c4f4.TextField" label="Нова кількість, шт" inputMode="numeric" autoFocus="{{ true }}" value="{{ lg.qd.qty }}" onChange="{{ lg.qd.onQty }}" error="{{ lg.qd.eQty }}" hint-size="100%,72px"></x-import>
+                    <div class="ds-field" style="display:grid;gap:6px">
+                      <span class="ds-field__label" id="dlg-qty-l">Нова кількість, шт</span>
+                      <div class="ds-qty">
+                                  <button type="button" tabIndex="-1" aria-label="Зменшити кількість" disabled="{{ lg.qd.qs.decOff }}" onClick="{{ lg.qd.qs.dec }}"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="minus" size="14" hint-size="14px,14px"></x-import></button>
+                                  <input type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off" aria-labelledby="dlg-qty-l" autoFocus="{{ true }}" value="{{ lg.qd.qs.v }}" onChange="{{ lg.qd.qs.on }}" onKeyDown="{{ lg.qd.qs.key }}">
+                                  <button type="button" tabIndex="-1" aria-label="Збільшити кількість" disabled="{{ lg.qd.qs.incOff }}" onClick="{{ lg.qd.qs.inc }}"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="plus" size="14" hint-size="14px,14px"></x-import></button>
+                                </div>
+                      <sc-if value="{{ lg.qd.eQty }}" hint-placeholder-val="{{ false }}"><p class="ds-field__error" role="alert" style="margin:0">{{ lg.qd.eQty }}</p></sc-if>
+                    </div>
                   </div>
                   <span data-num="" style="padding-bottom:12px;font-weight:600;color:var(--text-strong)">{{ lg.qd.diffText }}</span>
                 </div>
@@ -4397,30 +4661,44 @@ const L_ITEMS = [
   { id: 12, code: 'DR-BRT2108', brand: 'БРТ', name: 'Пильовик ШРУСа 2108', qty: 14, res: 0, cur: 'UAH', buy: 48, shelf: 85, manual: null, part: null, sup: null, note: '' },
   { id: 13, code: 'DR-W712/75', brand: 'Mann', name: 'Фільтр масляний W712/75', qty: 5, res: 0, cur: 'UAH', buy: 140, shelf: 196, manual: 180, part: P(4), sup: 205, note: '' }
 ]
-const L_TOTAL = 4213
-/* Решта складу, перенесеного зі старої програми: 4 200 позицій поруч із 13 прописаними вище.
-   Генерується детерміновано, щоб список, лічильники фільтрів і «Показати ще» мали реальний обсяг. */
+const L_TOTAL = 4989
+/* Групи товарів зі старої програми (файл від 12.12.2026): 33 групи, 206 підгруп, кожна позиція — в одній підгрупі.
+   n — скільки позицій у підгрупі; stem — з чого починається назва згенерованої позиції. */
+const L_GROUPS_SRC = [{"id":1,"name":"Фільтри","subs":[{"id":1,"name":"Повітряні","n":288,"stem":"Фільтр повітряний"},{"id":2,"name":"Масляні","n":244,"stem":"Фільтр масляний"},{"id":3,"name":"Паливні","n":196,"stem":"Фільтр паливний"},{"id":4,"name":"Салону","n":149,"stem":"Фільтр салону"},{"id":5,"name":"Різні","n":3,"stem":"Фільтр"}]},{"id":2,"name":"Охолодження","subs":[{"id":6,"name":"Помпи","n":74,"stem":"Помпа водяна"},{"id":7,"name":"Термостати","n":61,"stem":"Термостат"},{"id":8,"name":"Патрубки","n":52,"stem":"Патрубок радіатора"},{"id":9,"name":"Радіатори","n":48,"stem":"Радіатор охолодження"},{"id":10,"name":"Датчики температури","n":34,"stem":"Датчик температури"},{"id":11,"name":"Вентилятори","n":23,"stem":"Вентилятор радіатора"},{"id":12,"name":"Кришки бачка","n":21,"stem":"Кришка розширювального бачка"},{"id":13,"name":"Різні","n":34,"stem":"Деталь системи охолодження"}]},{"id":3,"name":"Гальмівна система","subs":[{"id":14,"name":"Гальмівні колодки","n":201,"stem":"Колодки гальмівні"},{"id":15,"name":"Шланги","n":33,"stem":"Шланг гальмівний"},{"id":16,"name":"Барабанні колодки","n":19,"stem":"Колодки барабанні"},{"id":17,"name":"Циліндри","n":15,"stem":"Циліндр гальмівний"},{"id":18,"name":"Датчики","n":15,"stem":"Датчик зносу колодок"},{"id":19,"name":"Тросики ручника","n":12,"stem":"Трос ручного гальма"},{"id":20,"name":"Різні","n":22,"stem":"Ремкомплект супорта"}]},{"id":4,"name":"Електрика","subs":[{"id":21,"name":"Лампи","n":71,"stem":"Лампа"},{"id":22,"name":"Свічки запалювання","n":64,"stem":"Свічка запалювання"},{"id":23,"name":"Датчики","n":46,"stem":"Датчик"},{"id":24,"name":"Котушки запалювання","n":27,"stem":"Котушка запалювання"},{"id":25,"name":"Проводка","n":26,"stem":"Дроти запалювання"},{"id":26,"name":"Реле","n":22,"stem":"Реле"},{"id":27,"name":"Генератори й стартери","n":19,"stem":"Щітки генератора"},{"id":28,"name":"Запобіжники","n":18,"stem":"Запобіжник"}]},{"id":5,"name":"Сальники","subs":[{"id":29,"name":"Колінвала","n":61,"stem":"Сальник колінвала"},{"id":30,"name":"Клапанів","n":57,"stem":"Сальник клапана"},{"id":31,"name":"Розподілвала","n":48,"stem":"Сальник розподілвала"},{"id":32,"name":"КПП","n":39,"stem":"Сальник КПП"},{"id":33,"name":"Привода","n":31,"stem":"Сальник привода"},{"id":34,"name":"Різні","n":17,"stem":"Сальник"}]},{"id":6,"name":"Масла","subs":[{"id":35,"name":"Castrol","n":28,"stem":"Олива Castrol"},{"id":36,"name":"Mobil","n":26,"stem":"Олива Mobil"},{"id":37,"name":"Kroon Oil","n":23,"stem":"Олива Kroon Oil"},{"id":38,"name":"Shell","n":19,"stem":"Олива Shell"},{"id":39,"name":"Антифриз","n":16,"stem":"Антифриз"},{"id":40,"name":"Трансмісійні","n":16,"stem":"Олива трансмісійна"},{"id":41,"name":"Гальмівна рідина","n":14,"stem":"Рідина гальмівна"},{"id":42,"name":"Різні","n":18,"stem":"Олива"}]},{"id":7,"name":"Підвіска","subs":[{"id":43,"name":"Амортизатори передні","n":4,"stem":"Амортизатор передній"},{"id":44,"name":"Амортизатори задні","n":13,"stem":"Амортизатор задній"},{"id":45,"name":"Пружини","n":13,"stem":"Пружина підвіски"},{"id":46,"name":"Стійки стабілізатора","n":2,"stem":"Стійка стабілізатора"},{"id":47,"name":"Втулки стабілізатора","n":9,"stem":"Втулка стабілізатора"},{"id":48,"name":"Кульові опори","n":13,"stem":"Кульова опора"},{"id":49,"name":"Сайлентблоки","n":4,"stem":"Сайлентблок важеля"},{"id":50,"name":"Важелі","n":7,"stem":"Важіль підвіски"},{"id":51,"name":"Опори амортизаторів","n":19,"stem":"Опора амортизатора"},{"id":52,"name":"Відбійники","n":25,"stem":"Відбійник амортизатора"},{"id":53,"name":"Пильовики амортизаторів","n":15,"stem":"Пильовик амортизатора"},{"id":54,"name":"Підшипники маточин","n":40,"stem":"Підшипник маточини"},{"id":55,"name":"Маточини","n":18,"stem":"Маточина"},{"id":56,"name":"Цапфи","n":3,"stem":"Цапфа"},{"id":57,"name":"Тяги","n":9,"stem":"Тяга поперечна"},{"id":58,"name":"Шарніри","n":5,"stem":"Шарнір"},{"id":59,"name":"Ресори","n":9,"stem":"Ресора"},{"id":60,"name":"Стабілізатори","n":15,"stem":"Стабілізатор"},{"id":61,"name":"Різні","n":13,"stem":"Деталь підвіски"}]},{"id":8,"name":"Різне","subs":[{"id":62,"name":"Різне","n":41,"stem":"Товар"}]},{"id":9,"name":"Рульове керування","subs":[{"id":63,"name":"Наконечники","n":6,"stem":"Наконечник рульової тяги"},{"id":64,"name":"Рульові тяги","n":19,"stem":"Тяга рульова"},{"id":65,"name":"Рейки","n":76,"stem":"Рейка рульова"},{"id":66,"name":"Насоси ГПК","n":5,"stem":"Насос гідропідсилювача"},{"id":67,"name":"Пильовики рейки","n":12,"stem":"Пильовик рульової рейки"},{"id":68,"name":"Різні","n":68,"stem":"Деталь рульового"}]},{"id":10,"name":"Двигун","subs":[{"id":69,"name":"Поршні","n":11,"stem":"Поршень"},{"id":70,"name":"Кільця","n":16,"stem":"Кільця поршневі"},{"id":71,"name":"Вкладиші","n":6,"stem":"Вкладиші корінні"},{"id":72,"name":"Клапани","n":1,"stem":"Клапан"},{"id":73,"name":"Гідрокомпенсатори","n":12,"stem":"Гідрокомпенсатор"},{"id":74,"name":"Різні","n":8,"stem":"Деталь двигуна"}]},{"id":11,"name":"ГРМ","subs":[{"id":75,"name":"Комплекти ГРМ","n":16,"stem":"Комплект ГРМ"},{"id":76,"name":"Ремені ГРМ","n":2,"stem":"Ремінь ГРМ"},{"id":77,"name":"Ролики","n":3,"stem":"Ролик ГРМ"},{"id":78,"name":"Ланцюги","n":2,"stem":"Ланцюг ГРМ"},{"id":79,"name":"Натяжники","n":26,"stem":"Натяжник ланцюга"},{"id":80,"name":"Різні","n":3,"stem":"Деталь ГРМ"}]},{"id":12,"name":"Ремені й ролики","subs":[{"id":81,"name":"Поліклинові","n":14,"stem":"Ремінь поліклиновий"},{"id":82,"name":"Клинові","n":6,"stem":"Ремінь клиновий"},{"id":83,"name":"Натяжники","n":9,"stem":"Натяжник ременя"},{"id":84,"name":"Обвідні ролики","n":19,"stem":"Ролик обвідний"},{"id":85,"name":"Різні","n":28,"stem":"Ролик"}]},{"id":13,"name":"Зчеплення","subs":[{"id":86,"name":"Комплекти","n":49,"stem":"Комплект зчеплення"},{"id":87,"name":"Диски","n":12,"stem":"Диск зчеплення"},{"id":88,"name":"Кошики","n":21,"stem":"Кошик зчеплення"},{"id":89,"name":"Вижимні підшипники","n":13,"stem":"Підшипник вижимний"},{"id":90,"name":"Циліндри","n":39,"stem":"Циліндр зчеплення"},{"id":91,"name":"Троси","n":36,"stem":"Трос зчеплення"}]},{"id":14,"name":"Трансмісія","subs":[{"id":92,"name":"ШРУСи","n":23,"stem":"ШРУС"},{"id":93,"name":"Півосі","n":21,"stem":"Піввісь"},{"id":94,"name":"Підвісні підшипники","n":28,"stem":"Підшипник підвісний"},{"id":95,"name":"Куліси","n":19,"stem":"Куліса КПП"},{"id":96,"name":"Опори КПП","n":3,"stem":"Опора КПП"},{"id":97,"name":"Різні","n":9,"stem":"Деталь трансмісії"}]},{"id":15,"name":"Вихлопна система","subs":[{"id":98,"name":"Глушники","n":3,"stem":"Глушник"},{"id":99,"name":"Резонатори","n":35,"stem":"Резонатор"},{"id":100,"name":"Гофри","n":19,"stem":"Гофра глушника"},{"id":101,"name":"Прокладки вихлопу","n":15,"stem":"Прокладка вихлопної труби"},{"id":102,"name":"Хомути","n":6,"stem":"Хомут глушника"},{"id":103,"name":"Кріплення","n":32,"stem":"Подушка глушника"}]},{"id":16,"name":"Паливна система","subs":[{"id":104,"name":"Бензонасоси","n":4,"stem":"Бензонасос"},{"id":105,"name":"Форсунки","n":2,"stem":"Форсунка"},{"id":106,"name":"Регулятори тиску","n":14,"stem":"Регулятор тиску палива"},{"id":107,"name":"Датчики рівня","n":14,"stem":"Датчик рівня палива"},{"id":108,"name":"Кришки бака","n":20,"stem":"Кришка паливного бака"},{"id":109,"name":"Різні","n":6,"stem":"Деталь паливної системи"}]},{"id":17,"name":"Кузовні деталі","subs":[{"id":110,"name":"Дзеркала","n":42,"stem":"Дзеркало бокове"},{"id":111,"name":"Ручки дверей","n":3,"stem":"Ручка дверей"},{"id":112,"name":"Замки","n":6,"stem":"Замок дверей"},{"id":113,"name":"Упори капота","n":17,"stem":"Амортизатор капота"},{"id":114,"name":"Склопідйомники","n":4,"stem":"Склопідйомник"},{"id":115,"name":"Різні","n":9,"stem":"Деталь кузова"}]},{"id":18,"name":"Оптика","subs":[{"id":116,"name":"Фари","n":12,"stem":"Фара"},{"id":117,"name":"Ліхтарі","n":64,"stem":"Ліхтар задній"},{"id":118,"name":"Протитуманки","n":54,"stem":"Фара протитуманна"},{"id":119,"name":"Поворотники","n":38,"stem":"Покажчик повороту"},{"id":120,"name":"Скла фар","n":7,"stem":"Скло фари"},{"id":121,"name":"Різні","n":40,"stem":"Деталь оптики"}]},{"id":19,"name":"Склоочисники","subs":[{"id":122,"name":"Щітки","n":1,"stem":"Щітка склоочисника"},{"id":123,"name":"Мотори","n":9,"stem":"Мотор склоочисника"},{"id":124,"name":"Трапеції","n":1,"stem":"Трапеція склоочисника"},{"id":125,"name":"Бачки омивача","n":5,"stem":"Бачок омивача"},{"id":126,"name":"Насоси омивача","n":4,"stem":"Насос омивача"},{"id":127,"name":"Різні","n":1,"stem":"Деталь склоочисника"}]},{"id":20,"name":"Кондиціонер","subs":[{"id":128,"name":"Компресори","n":14,"stem":"Компресор кондиціонера"},{"id":129,"name":"Радіатори","n":24,"stem":"Радіатор кондиціонера"},{"id":130,"name":"Осушувачі","n":16,"stem":"Осушувач кондиціонера"},{"id":131,"name":"Датчики тиску","n":19,"stem":"Датчик тиску кондиціонера"},{"id":132,"name":"Різні","n":3,"stem":"Деталь кондиціонера"}]},{"id":21,"name":"Прокладки","subs":[{"id":133,"name":"Головки блока","n":11,"stem":"Прокладка ГБЦ"},{"id":134,"name":"Клапанної кришки","n":19,"stem":"Прокладка клапанної кришки"},{"id":135,"name":"Піддону","n":5,"stem":"Прокладка піддону"},{"id":136,"name":"Колектора","n":13,"stem":"Прокладка колектора"},{"id":137,"name":"Комплекти","n":14,"stem":"Комплект прокладок"},{"id":138,"name":"Різні","n":2,"stem":"Прокладка"}]},{"id":22,"name":"Підшипники","subs":[{"id":139,"name":"Маточин","n":15,"stem":"Підшипник маточини"},{"id":140,"name":"Генератора","n":70,"stem":"Підшипник генератора"},{"id":141,"name":"КПП","n":9,"stem":"Підшипник КПП"},{"id":142,"name":"Різні","n":56,"stem":"Підшипник"},{"id":143,"name":"Опорні","n":29,"stem":"Підшипник опорний"},{"id":144,"name":"Голчасті","n":19,"stem":"Підшипник голчастий"}]},{"id":23,"name":"Опори двигуна","subs":[{"id":145,"name":"Передні","n":44,"stem":"Опора двигуна передня"},{"id":146,"name":"Задні","n":7,"stem":"Опора двигуна задня"},{"id":147,"name":"Бокові","n":30,"stem":"Опора двигуна бокова"},{"id":148,"name":"Гідроопори","n":6,"stem":"Гідроопора двигуна"},{"id":149,"name":"Різні","n":28,"stem":"Подушка двигуна"}]},{"id":24,"name":"Автохімія","subs":[{"id":150,"name":"Очищувачі","n":39,"stem":"Очищувач"},{"id":151,"name":"Герметики","n":21,"stem":"Герметик"},{"id":152,"name":"Мастила","n":25,"stem":"Мастило"},{"id":153,"name":"Присадки","n":88,"stem":"Присадка"},{"id":154,"name":"Рідини омивача","n":49,"stem":"Рідина омивача"},{"id":155,"name":"Різні","n":40,"stem":"Автохімія"}]},{"id":25,"name":"Аксесуари","subs":[{"id":156,"name":"Килимки","n":4,"stem":"Килимки салону"},{"id":157,"name":"Чохли","n":4,"stem":"Чохол"},{"id":158,"name":"Ароматизатори","n":4,"stem":"Ароматизатор"},{"id":159,"name":"Буксирні троси","n":3,"stem":"Трос буксирувальний"},{"id":160,"name":"Аптечки","n":8,"stem":"Аптечка"},{"id":161,"name":"Різні","n":4,"stem":"Аксесуар"}]},{"id":26,"name":"Інструмент","subs":[{"id":162,"name":"Ключі","n":14,"stem":"Ключ"},{"id":163,"name":"Знімачі","n":25,"stem":"Знімач"},{"id":164,"name":"Домкрати","n":50,"stem":"Домкрат"},{"id":165,"name":"Набори","n":30,"stem":"Набір інструментів"},{"id":166,"name":"Різні","n":15,"stem":"Інструмент"},{"id":167,"name":"Вимірювальний","n":10,"stem":"Щуп"}]},{"id":27,"name":"Кріплення","subs":[{"id":168,"name":"Болти","n":1,"stem":"Болт"},{"id":169,"name":"Гайки","n":8,"stem":"Гайка"},{"id":170,"name":"Кліпси","n":1,"stem":"Кліпса"},{"id":171,"name":"Шпильки","n":2,"stem":"Шпилька"},{"id":172,"name":"Хомути","n":4,"stem":"Хомут"},{"id":173,"name":"Різні","n":5,"stem":"Кріплення"}]},{"id":28,"name":"Акумулятори","subs":[{"id":174,"name":"60 А·год","n":3,"stem":"Акумулятор 60 А·год"},{"id":175,"name":"74 А·год","n":7,"stem":"Акумулятор 74 А·год"},{"id":176,"name":"95 А·год","n":20,"stem":"Акумулятор 95 А·год"},{"id":177,"name":"Клеми","n":9,"stem":"Клема акумулятора"},{"id":178,"name":"Зарядні","n":23,"stem":"Зарядний пристрій"}]},{"id":29,"name":"Шланги й патрубки","subs":[{"id":179,"name":"Паливні","n":11,"stem":"Шланг паливний"},{"id":180,"name":"Вакуумні","n":19,"stem":"Шланг вакуумний"},{"id":181,"name":"Інтеркулера","n":6,"stem":"Патрубок інтеркулера"},{"id":182,"name":"Сапуна","n":37,"stem":"Шланг сапуна"},{"id":183,"name":"Різні","n":8,"stem":"Патрубок"},{"id":184,"name":"Опалювача","n":7,"stem":"Шланг опалювача"}]},{"id":30,"name":"Пильовики","subs":[{"id":185,"name":"ШРУСа","n":17,"stem":"Пильовик ШРУСа"},{"id":186,"name":"Рульової рейки","n":8,"stem":"Пильовик рейки"},{"id":187,"name":"Амортизаторів","n":30,"stem":"Пильовик амортизатора"},{"id":188,"name":"Різні","n":29,"stem":"Пильовик"},{"id":189,"name":"Кульових опор","n":44,"stem":"Пильовик кульової опори"}]},{"id":31,"name":"Тросики","subs":[{"id":190,"name":"Газу","n":9,"stem":"Трос газу"},{"id":191,"name":"Капота","n":4,"stem":"Трос капота"},{"id":192,"name":"Спідометра","n":1,"stem":"Трос спідометра"},{"id":193,"name":"Різні","n":1,"stem":"Трос"},{"id":194,"name":"Кулісні","n":4,"stem":"Трос куліси"},{"id":195,"name":"Багажника","n":2,"stem":"Трос багажника"}]},{"id":32,"name":"Ремкомплекти","subs":[{"id":196,"name":"Супортів","n":4,"stem":"Ремкомплект супорта"},{"id":197,"name":"Карбюраторів","n":3,"stem":"Ремкомплект карбюратора"},{"id":198,"name":"Рейок","n":10,"stem":"Ремкомплект рейки"},{"id":199,"name":"Різні","n":4,"stem":"Ремкомплект"},{"id":200,"name":"Важелів","n":3,"stem":"Ремкомплект важеля"},{"id":201,"name":"Циліндрів","n":3,"stem":"Ремкомплект циліндра"}]},{"id":33,"name":"Карданні вали","subs":[{"id":202,"name":"Хрестовини","n":7,"stem":"Хрестовина кардана"},{"id":203,"name":"Підвісні підшипники","n":24,"stem":"Підшипник кардана"},{"id":204,"name":"Еластичні муфти","n":23,"stem":"Муфта кардана"},{"id":205,"name":"Різні","n":31,"stem":"Деталь кардана"},{"id":206,"name":"Вали","n":16,"stem":"Вал карданний"}]}]
+const L_SUB_ID = (g, sg) => { const G = L_GROUPS_SRC.find((x) => x.name === g); const S = G && G.subs.find((x) => x.name === sg); return S ? S.id : null }
+const L_ITEM_SUB = {
+  1: ['Ремені й ролики', 'Поліклинові'], 2: ['Фільтри', 'Масляні'], 3: ['Масла', 'Castrol'], 4: ['Фільтри', 'Масляні'], 5: ['Електрика', 'Свічки запалювання'],
+  6: ['Гальмівна система', 'Гальмівні колодки'], 7: ['Ремені й ролики', 'Натяжники'], 8: ['Масла', 'Гальмівна рідина'], 9: ['ГРМ', 'Комплекти ГРМ'],
+  10: ['Охолодження', 'Помпи'], 11: ['Фільтри', 'Паливні'], 12: ['Пильовики', 'ШРУСа'], 13: ['Фільтри', 'Масляні']
+}
+/* Решта складу, перенесеного зі старої програми, поруч із 13 прописаними вище: стільки позицій у кожній підгрупі,
+   скільки в програмі. Генерується детерміновано, щоб дерево груп, лічильники й «Показати ще» мали реальний обсяг. */
 const L_GEN = (() => {
   let a = 20261210
   const rnd = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
-  const NAMES = ['Фільтр масляний', 'Фільтр повітряний', 'Фільтр салону', 'Фільтр паливний', 'Колодки передні', 'Колодки задні', 'Диск гальмівний', 'Свічка запалювання', 'Ремінь поліклиновий', 'Ремінь ГРМ', 'Ролик натяжний', 'Помпа водяна', 'Амортизатор передній', 'Стійка стабілізатора', 'Наконечник рульової тяги', 'Кульова опора', 'Сайлентблок важеля', 'Підшипник маточини', 'Термостат', 'Датчик ABS', 'Прокладка клапанної кришки', 'Щітка склоочисника', 'Пильовик ШРУСа', 'Опора двигуна']
   const BR = [['Mann', 'MANN-FILTER'], ['Bosch', 'BOSCH'], ['Gates', 'GATES'], ['Febi', 'FEBI BILSTEIN'], ['TRW', 'TRW'], ['NGK', 'NGK'], ['SKF', 'SKF'], ['Sachs', 'SACHS'], ['Lemforder', 'LEMFÖRDER'], ['Valeo', 'VALEO'], ['Filtron', 'FILTRON'], ['Kamoka', 'KAMOKA'], ['Dayco', 'DAYCO'], ['INA', 'INA'], ['Brembo', 'BREMBO'], ['БРТ', null], ['Renault', null]]
+  const taken = {}
+  Object.values(L_ITEM_SUB).forEach(([g, sg]) => { const id = L_SUB_ID(g, sg); taken[id] = (taken[id] || 0) + 1 })
   const out = []
-  for (let i = 0; i < L_TOTAL - 13; i += 1) {
-    const b = BR[Math.floor(rnd() * BR.length)], n = NAMES[Math.floor(rnd() * NAMES.length)], art = String(100000 + Math.floor(rnd() * 900000))
-    const eur = rnd() < 0.12, buyU = Math.round(60 + rnd() * rnd() * 4000)
-    const buy = eur ? Math.round((buyU / 52) * 100) / 100 : buyU
-    let shelfU = rnd() < 0.012 ? null : Math.round(buyU * (rnd() < 0.006 ? 0.94 : 1.2 + rnd() * 0.35))
-    const shelf = shelfU == null ? null : eur ? Math.round((shelfU / 52) * 100) / 100 : shelfU
-    const hasPart = !!b[1] && rnd() < 0.9
-    const sup = hasPart && shelfU && rnd() < 0.7 ? Math.round(shelfU * (0.9 + rnd() * 0.3)) : null
-    const manual = shelfU && rnd() < 0.01 ? Math.round(shelfU * 1.05) : null
-    const qty = rnd() < 0.03 ? 0 : 1 + Math.floor(rnd() * rnd() * 20)
-    const res = qty && rnd() < 0.04 ? 1 : 0
-    out.push({ id: 1000 + i, code: L_PREFIX + art, brand: b[0], name: n + ' ' + art, qty, res, resRef: res ? 'замовлення № ' + (1030 + (i % 18)) : '', cur: eur ? 'EUR' : 'UAH', buy, shelf, manual, part: hasPart ? { brand: b[1], art, name: n } : null, sup, note: '' })
-  }
+  let i = 0
+  L_GROUPS_SRC.forEach((grp) => grp.subs.forEach((sg) => {
+    for (let k = 0; k < sg.n - (taken[sg.id] || 0); k += 1, i += 1) {
+      const b = BR[Math.floor(rnd() * BR.length)], n = sg.stem, art = String(100000 + Math.floor(rnd() * 900000))
+      const eur = rnd() < 0.12, buyU = Math.round(60 + rnd() * rnd() * 4000)
+      const buy = eur ? Math.round((buyU / 52) * 100) / 100 : buyU
+      const shelfU = rnd() < 0.012 ? null : Math.round(buyU * (rnd() < 0.006 ? 0.94 : 1.2 + rnd() * 0.35))
+      const shelf = shelfU == null ? null : eur ? Math.round((shelfU / 52) * 100) / 100 : shelfU
+      const hasPart = !!b[1] && rnd() < 0.9
+      const sup = hasPart && shelfU && rnd() < 0.7 ? Math.round(shelfU * (0.9 + rnd() * 0.3)) : null
+      const manual = shelfU && rnd() < 0.01 ? Math.round(shelfU * 1.05) : null
+      const qty = rnd() < 0.03 ? 0 : 1 + Math.floor(rnd() * rnd() * 20)
+      const res = qty && rnd() < 0.04 ? 1 : 0
+      out.push({ id: 1000 + i, code: L_PREFIX + art, brand: b[0], name: n + ' ' + art, qty, res, resRef: res ? 'замовлення № ' + (1030 + (i % 18)) : '', cur: eur ? 'EUR' : 'UAH', buy, shelf, manual, part: hasPart ? { brand: b[1], art, name: n } : null, sup, note: '', sub: sg.id })
+    }
+  }))
   return out
 })()
+const byUk = (a, b) => a.name.localeCompare(b.name, 'uk')
 const L_PAGE = 50
 
 const L_SORTS = [['attn', 'Спершу ті, що потребують уваги'], ['code', 'За кодом'], ['qty', 'За кількістю'], ['retail', 'За роздрібною']]
@@ -5617,16 +5895,17 @@ class Component extends DCLogic {
     const moves = clone(L_MOVES)
     L_ITEMS.forEach((it) => { if (!moves[it.id]) moves[it.id] = [{ at: '01.12.2026', kind: 'Перенесено з програми', d: it.qty, after: it.qty, who: 'Система', ref: '' }] })
     return {
-      lItems: empty ? [] : [...clone(L_ITEMS), ...L_GEN].map(toEuroItem), lMoves: moves, lReceipts: empty ? [] : [...clone(L_RECEIPTS), ...L_HIST.receipts].map(rcNorm), lSales: empty ? [] : [...clone(L_SALES), ...L_HIST.sales], lDocs: empty ? [] : [...clone(L_DOCS), ...L_HIST.docs],
+      lItems: empty ? [] : [...clone(L_ITEMS).map((it) => ({ ...it, sub: L_SUB_ID(...L_ITEM_SUB[it.id]) })), ...L_GEN].map(toEuroItem),
+      lGroups: L_GROUPS_SRC.map((g) => ({ id: g.id, name: g.name, subs: g.subs.map((x) => ({ id: x.id, name: x.name })) })), lNode: 'all', lGOpen: [], lSel: [], lTreeOpen: true, lMoves: moves, lReceipts: empty ? [] : [...clone(L_RECEIPTS), ...L_HIST.receipts].map(rcNorm), lSales: empty ? [] : [...clone(L_SALES), ...L_HIST.sales], lDocs: empty ? [] : [...clone(L_DOCS), ...L_HIST.docs],
       lBuyers: clone(L_BUYERS), lSups: clone(L_SUPS), lNom: [...clone(L_NOM), ...L_HIST.nom], lSellers: clone(L_SELLERS), lRate: this.rateInit(p),
-      lSeq: { item: 100, receipt: 35, sale: 122, inv: 546, bill: 98, nom: 1061, buyer: 10, sup: 10, doc: 20 },
-      lq: '', lf: 'all', lSort: 'attn', lShown: L_PAGE, lBasket: empty ? [] : [{ k: 1, id: 1, qty: '2', price: '486' }, { k: 2, id: 7, qty: '2', price: '1180' }],
+      lSeq: { item: 100, receipt: 35, sale: 122, inv: 546, bill: 98, nom: 1061, buyer: 10, sup: 10, doc: 20, group: 100, sub: 1000 },
+      lq: '', lf: 'all', lSort: 'attn', lShown: L_PAGE, lBasket: empty ? [] : [{ k: 1, id: 1, qty: '3', price: '486' }, { k: 2, id: 7, qty: '2', price: '1180' }],
       lPg: {}, lDays: 3, lPay: 'cash', lSaleOk: '', lOpenSale: 120, lDq: '', lDt: 'all', lDy: '2026', lNoDate: false,
       lRefTab: 'buyers', lRefQ: '', lSellDraft: null, lSellOk: false
     }
   }
   lCardBlank() {
-    return { lDraft: null, lItemOk: '', lLink: null, lLinkQ: '', lNew: null, lQtyDlg: null, lRc: null, lRcOk: '', lRcRefuse: null, lSq: '', lSqHi: 0, lDoc: null, lDocTry: false, lDocOk: '', lAdd: null, lAddQ: '', lNomNew: null, lBuyerNew: null, lDel: null, lRefForm: null, lRateDlg: null }
+    return { lDraft: null, lItemOk: '', lLink: null, lLinkQ: '', lNew: null, lQtyDlg: null, lRc: null, lRcOk: '', lRcRefuse: null, lSq: '', lSqHi: 0, lDoc: null, lDocTry: false, lDocOk: '', lAdd: null, lAddQ: '', lNomNew: null, lBuyerNew: null, lDel: null, lRefForm: null, lRateDlg: null, lGq: null, lMoveDlg: null, lGEdit: null, lGDel: null, lGRefuse: null, lSheet: false, lStockOk: '' }
   }
   rateInit(p) {
     const k = p.eurState ?? 'Автоматичний'
@@ -5638,6 +5917,36 @@ class Component extends DCLogic {
   }
   kNext() { this.kSeq = (this.kSeq || 1000) + 1; return this.kSeq }
   lFree(it) { return it ? Math.max(0, it.qty - it.res) : 0 }
+  /* Групи: підгрупа → група, кількість позицій у підгрупі й групі. Алфавітний порядок на обох рівнях. */
+  lGIndex() {
+    const s = this.state
+    if (this._gi && this._gi.items === s.lItems && this._gi.groups === s.lGroups) return this._gi
+    const bySub = new Map(), subN = new Map(), grpN = new Map()
+    s.lGroups.forEach((g) => g.subs.forEach((x) => bySub.set(x.id, { gid: g.id, gname: g.name, sname: x.name, label: g.name + ' › ' + x.name })))
+    s.lItems.forEach((it) => { subN.set(it.sub, (subN.get(it.sub) || 0) + 1); const b = bySub.get(it.sub); if (b) grpN.set(b.gid, (grpN.get(b.gid) || 0) + 1) })
+    const sorted = s.lGroups.slice().sort(byUk).map((g) => ({ ...g, subs: g.subs.slice().sort(byUk) }))
+    const flat = []
+    sorted.forEach((g) => g.subs.forEach((x) => flat.push({ id: x.id, gid: g.id, label: g.name + ' › ' + x.name })))
+    this._gi = { items: s.lItems, groups: s.lGroups, bySub, subN, grpN, sorted, flat }
+    return this._gi
+  }
+  lGLabel(subId) { const b = this.lGIndex().bySub.get(subId); return b ? b.label : '' }
+  /* Пошук підгрупи за частиною назви: «колод» знаходить «Гальмівна система › Гальмівні колодки». */
+  lGFind(q, limit = 12, except = null) {
+    const t = String(q || '').trim().toLowerCase()
+    return this.lGIndex().flat.filter((x) => x.id !== except && (!t || x.label.toLowerCase().includes(t))).slice(0, limit)
+  }
+  /* Кількість — завжди ціле число, крок 1. ↑ і ↓ змінюють на одиницю; «−» і «+» Tab пропускає. */
+  lStep(v, { min = 1, max = null, label = 'Кількість', set }) {
+    const n = String(v).trim() === '' ? null : Number(v)
+    const up = (d) => { const base = n == null ? min : n; if (d > 0 && max != null && base >= max) return; let x = Math.max(min, base + d); if (d > 0 && max != null) x = Math.min(x, max); set(String(x)) }
+    return {
+      v: String(v), label, decOff: n == null || n <= min, incOff: max != null && n != null && n >= max,
+      on: (e) => set(String(e.target.value).replace(/\D/g, '')),
+      key: (e) => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); up(e.key === 'ArrowUp' ? 1 : -1) } },
+      dec: () => up(-1), inc: () => up(1)
+    }
+  }
   lPrice(it) {
     const r = this.state.lRate.cur
     const buy = it.buyE == null ? null : it.buyE * r, shelf = it.shelfE == null ? null : it.shelfE * r
@@ -5698,15 +6007,18 @@ class Component extends DCLogic {
     if (lg.isPrint) lg.pr = this.lvPrint()
     if (lg.isRefs) lg.rf = this.lvRefs()
     if (lg.isRate) lg.rt = this.lvRate()
-    lg.qd = this.lvQtyDlg(); lg.dd = this.lvDelDlg(); lg.rd = this.lvRateDlg()
+    lg.qd = this.lvQtyDlg(); lg.dd = this.lvDelDlg(); lg.rd = this.lvRateDlg(); lg.md = this.lvMoveDlg(); lg.gd = this.lvGDelDlg()
     return { lg }
   }
 
   /* Залишки */
   lvStock() {
-    const s = this.state, q = s.lq.trim().toLowerCase()
-    const all = s.lItems.map((it) => ({ it, f: this.lFlags(it) }))
-    const searched = all.filter((x) => !q || [x.it.code, x.it.brand, x.it.name, x.it.part ? x.it.part.brand + ' ' + x.it.part.art : ''].join(' ').toLowerCase().includes(q))
+    const s = this.state, q = s.lq.trim().toLowerCase(), gi = this.lGIndex()
+    const node = s.lNode, nodeG = node.startsWith('g:') ? Number(node.slice(2)) : null, nodeS = node.startsWith('s:') ? Number(node.slice(2)) : null
+    const inNode = (it) => (nodeG != null ? (gi.bySub.get(it.sub) || {}).gid === nodeG : nodeS != null ? it.sub === nodeS : true)
+    const match = (it) => !q || [it.code, it.brand, it.name, it.part ? it.part.brand + ' ' + it.part.art : ''].join(' ').toLowerCase().includes(q)
+    const all = s.lItems.filter(inNode).map((it) => ({ it, f: this.lFlags(it) }))
+    const searched = all.filter((x) => match(x.it))
     const CH = [['all', 'Усі', () => true], ['site', 'На сайті', (x) => x.f.onSite], ['nopart', 'Без деталі', (x) => x.f.noPart], ['noprice', 'Без ціни', (x) => x.f.noPrice],
       ['cheaper', 'Дешевше в постачальника', (x) => x.f.cheaper], ['manual', 'Ручна роздрібна', (x) => x.f.manual], ['below', 'Нижче вхідної', (x) => x.f.below], ['zero', 'Нуль', (x) => x.f.zero]]
     const pick = CH.find((c) => c[0] === s.lf) || CH[0]
@@ -5718,16 +6030,39 @@ class Component extends DCLogic {
     const total = matched.length, shown = Math.min(s.lShown, total)
     const portions = Math.ceil(total / L_PAGE), segN = Math.min(portions, 10)
     const done = portions <= 10 ? Math.ceil(shown / L_PAGE) : Math.max(shown ? 1 : 0, Math.round((shown / Math.max(total, 1)) * segN))
+    const sel = new Set(s.lSel)
+    const toggleSel = (id) => this.setState((x) => ({ lSel: x.lSel.includes(id) ? x.lSel.filter((y) => y !== id) : [...x.lSel, id], lStockOk: '' }))
+    const showGroup = nodeS == null
     const rows = matched.slice(0, shown).map(({ it, f }) => ({
       id: it.id, code: it.code, brand: it.brand, name: it.name, href: '#item/' + it.id,
+      group: showGroup ? gi.bySub.get(it.sub) ? (nodeG != null ? gi.bySub.get(it.sub).sname : gi.bySub.get(it.sub).label) : '' : '',
+      sel: sel.has(it.id), selLabel: 'Вибрати ' + it.code, onSel: () => toggleSel(it.id),
       qty: num(it.qty), qtyStyle: it.qty === 0 ? 'color:var(--text-faint)' : 'color:var(--text-strong);font-weight:600', res: it.res ? num(it.res) : '—',
       buy: uah2(f.p.buy), buyE: eur2(it.buyE), shelf: uah2(f.p.shelf), shelfE: eur2(it.shelfE),
       retail: uah2(f.p.v), retailE: f.p.v == null ? '' : eur2(f.p.v / s.lRate.cur),
       flags: [f.manual && ['ручна', 'muted'], f.cheaper && ['дешевше в постачальника', 'warn'], f.below && ['нижче вхідної', 'bad']].filter(Boolean).map(([t, tone]) => ({ t, tone })),
       onSite: f.onSite, siteLabel: it.part ? it.part.brand + ' ' + it.part.art : '', noPart: f.noPart, noPrice: f.noPrice,
-      open: (e) => { if (e && e.target && e.target.closest && e.target.closest('a')) return; this.go('item', it.id) }
+      open: (e) => { if (e && e.target && e.target.closest && e.target.closest('a, input, label')) return; this.go('item', it.id) }
     }))
+    const shownIds = rows.map((r) => r.id), allShownSel = shownIds.length > 0 && shownIds.every((id) => sel.has(id))
+    /* Дерево груп: «Усі групи», далі групи за абеткою, кожна розгортається в підгрупи. */
+    const pickNode = (k, gid) => this.setState((x) => ({ lNode: k, lShown: L_PAGE, lSheet: false, lGOpen: gid != null && !x.lGOpen.includes(gid) ? [...x.lGOpen, gid] : x.lGOpen }))
+    const openG = new Set(s.lGOpen)
+    if (nodeS != null) { const b = gi.bySub.get(nodeS); if (b) openG.add(b.gid) }
+    const tree = gi.sorted.map((g) => {
+      const open = openG.has(g.id)
+      return {
+        name: g.name, n: num(gi.grpN.get(g.id) || 0), on: nodeG === g.id, open, expanded: open ? 'true' : 'false', icon: open ? 'chevron-down' : 'chevron-right',
+        toggleLabel: (open ? 'Згорнути групу ' : 'Розгорнути групу ') + g.name,
+        toggle: () => this.setState((x) => ({ lGOpen: x.lGOpen.includes(g.id) ? x.lGOpen.filter((y) => y !== g.id) : [...x.lGOpen, g.id] })),
+        pick: () => (nodeG === g.id && open ? this.setState((x) => ({ lGOpen: x.lGOpen.filter((y) => y !== g.id) })) : pickNode('g:' + g.id, g.id)),
+        subs: g.subs.map((x) => ({ name: x.name, n: num(gi.subN.get(x.id) || 0), on: nodeS === x.id, pick: () => pickNode('s:' + x.id, g.id) }))
+      }
+    })
+    const nodeLabel = nodeG != null ? (gi.sorted.find((g) => g.id === nodeG) || {}).name : nodeS != null ? gi.bySub.get(nodeS).label : 'Усі групи'
+    const anywhere = q && nodeS == null && nodeG == null ? 0 : q ? s.lItems.filter(match).length : 0
     const loading = this.props.ledgerLoad === true
+    const emptyInNode = !loading && node !== 'all' && !!q && searched.length === 0
     return {
       countText: loading ? '' : num(s.lItems.length), rateText: s.lRate.cur + ' ₴ за 1 €', rateMode: s.lRate.mode === 'auto' ? 'автоматичний' : 'ручний з ' + s.lRate.since, q: s.lq, onQ: (e) => this.setState({ lq: e.target.value, lShown: L_PAGE }),
       chips: CH.map(([k, label, fn]) => ({ label, on: s.lf === k, n: num(searched.filter(fn).length), pick: () => this.setState({ lf: k, lShown: L_PAGE }) })),
@@ -5736,14 +6071,46 @@ class Component extends DCLogic {
       hasMore: shown < total, allShown: total > 0 && shown >= total && total > L_PAGE, moreLabel: 'Показати ще ' + num(Math.min(L_PAGE, total - shown)),
       more: () => this.setState({ lShown: shown + L_PAGE }), showPager: !loading && total > 0,
       rows, loading, sk: [1, 2, 3, 4, 5, 6, 7, 8], has: !loading && rows.length > 0,
-      empty: !loading && s.lItems.length === 0, none: !loading && s.lItems.length > 0 && rows.length === 0,
-      reset: () => this.setState({ lq: '', lf: 'all', lShown: L_PAGE }), newReceipt: () => this.go('receipt', 'new')
+      empty: !loading && s.lItems.length === 0, none: !loading && s.lItems.length > 0 && rows.length === 0 && !emptyInNode,
+      emptyInNode, anywhereText: anywhere ? 'В усіх групах знайдено ' + pl(anywhere, ['позицію', 'позиції', 'позицій']) + '.' : '',
+      searchAll: () => this.setState({ lNode: 'all', lShown: L_PAGE }),
+      reset: () => this.setState({ lq: '', lf: 'all', lShown: L_PAGE }), newReceipt: () => this.go('receipt', 'new'),
+      /* дерево */
+      treeAttr: s.lTreeOpen ? 'open' : 'closed', allOn: node === 'all', allN: num(s.lItems.length), pickAll: () => pickNode('all', null), tree,
+      nodeLabel, nodeIsAll: node === 'all', nodeIsSub: nodeS != null,
+      hideTree: () => this.setState({ lTreeOpen: false }),
+      openTree: () => { let wide = false; try { const m = document.querySelector('[data-main]'); wide = !!m && m.clientWidth >= 1020 } catch (e) {} this.setState(wide ? { lTreeOpen: true } : { lSheet: true }) },
+      sheet: s.lSheet, closeSheet: () => this.setState({ lSheet: false }), sheetKey: (e) => { if (e.key === 'Escape') this.setState({ lSheet: false }) },
+      /* вибір рядків і «Змінити групу» */
+      selN: s.lSel.length, hasSel: s.lSel.length > 0, selText: 'Вибрано ' + pl(s.lSel.length, ['позицію', 'позиції', 'позицій']),
+      allShownSel, selAllLabel: allShownSel ? 'Зняти вибір з показаних рядків' : 'Вибрати всі показані рядки',
+      onSelAll: () => this.setState((x) => ({ lSel: allShownSel ? x.lSel.filter((id) => !shownIds.includes(id)) : [...new Set([...x.lSel, ...shownIds])], lStockOk: '' })),
+      clearSel: () => this.setState({ lSel: [] }),
+      openMove: () => this.setState({ lMoveDlg: { q: '', pick: null } }),
+      ok: s.lStockOk, hasOk: !!s.lStockOk
+    }
+  }
+
+  lvMoveDlg() {
+    const s = this.state, d = s.lMoveDlg
+    if (!d) return { on: false }
+    const opts = this.lGFind(d.q, 40).map((x) => ({ label: x.label, on: d.pick === x.id, pick: () => this.setState({ lMoveDlg: { ...d, pick: x.id } }) }))
+    const n = s.lSel.length
+    return {
+      on: true, title: 'Змінити групу: ' + pl(n, ['позиція', 'позиції', 'позицій']), q: d.q, onQ: (e) => this.setState({ lMoveDlg: { ...d, q: e.target.value } }),
+      opts, none: opts.length === 0, picked: d.pick ? this.lGLabel(d.pick) : '', hasPick: !!d.pick, noPick: !d.pick,
+      close: () => this.setState({ lMoveDlg: null }), onKey: (e) => { if (e.key === 'Escape') this.setState({ lMoveDlg: null }) },
+      save: () => {
+        if (!d.pick) return
+        const ids = new Set(s.lSel), label = this.lGLabel(d.pick)
+        this.setState({ lItems: s.lItems.map((it) => (ids.has(it.id) ? { ...it, sub: d.pick } : it)), lSel: [], lMoveDlg: null, lStockOk: pl(n, ['позицію', 'позиції', 'позицій']) + ' перенесено в «' + label + '».' })
+      }
     }
   }
 
   lDraftOf(it) {
     const r = this.state.lRate.cur
-    return { id: it.id, code: it.code, brand: it.brand, name: it.name, note: it.note || '', buy: inp2(it.buyE == null ? null : it.buyE * r), shelf: inp2(it.shelfE == null ? null : it.shelfE * r), manual: inp2(it.manualE == null ? null : it.manualE * r), buyU: 'UAH', shelfU: 'UAH', manualU: 'UAH' }
+    return { id: it.id, code: it.code, brand: it.brand, name: it.name, note: it.note || '', buy: inp2(it.buyE == null ? null : it.buyE * r), shelf: inp2(it.shelfE == null ? null : it.shelfE * r), manual: inp2(it.manualE == null ? null : it.manualE * r), buyU: 'UAH', shelfU: 'UAH', manualU: 'UAH', sub: it.sub }
   }
 
   /* Картка позиції */
@@ -5755,7 +6122,7 @@ class Component extends DCLogic {
     /* Значення поля в євро: те, що зберігається. Порожнє поле — null. */
     const eOf = (d, k) => { const v = toNum(d[k]); return !String(d[k]).trim() || v == null ? null : r4(d[k + 'U'] === 'EUR' ? v : v / rate) }
     const PF = ['buy', 'shelf', 'manual']
-    const dirty = ['code', 'brand', 'name', 'note'].some((k) => f[k] !== base[k]) || PF.some((k) => eOf(f, k) !== eOf(base, k))
+    const dirty = ['code', 'brand', 'name', 'note', 'sub'].some((k) => f[k] !== base[k]) || PF.some((k) => eOf(f, k) !== eOf(base, k))
     const set = (k) => (e) => { const v = e && e.target ? e.target.value : e; this.setState((x) => ({ lDraft: { ...(x.lDraft && x.lDraft.id === it.id ? x.lDraft : this.lDraftOf(it)), [k]: v }, lItemOk: '' })) }
     /* Перемикач ₴ / € переводить уже введене число, щоб сума не змінилася. */
     const setUnit = (k, u) => this.setState((x) => {
@@ -5827,6 +6194,11 @@ class Component extends DCLogic {
     return {
       code: it.code, title: it.name, brand: it.brand, back: () => this.go('stock'),
       f, onCode: set('code'), onBrand: set('brand'), onName: set('name'), onNote: set('note'), onBuy: set('buy'), onShelf: set('shelf'), onManual: set('manual'),
+      /* Група: один пошуковий вибір по «Група › Підгрупа». */
+      gValue: s.lGq != null ? s.lGq : this.lGLabel(f.sub), gSettled: s.lGq == null && !!f.sub, gOpen: s.lGq != null,
+      gOpts: s.lGq != null ? this.lGFind(s.lGq, 12).map((x) => { const [g, sg] = x.label.split(' › '); return { g, sg, pick: () => this.setState((st) => ({ lGq: null, lDraft: { ...(st.lDraft && st.lDraft.id === it.id ? st.lDraft : this.lDraftOf(it)), sub: x.id }, lItemOk: '' })) } }) : [],
+      gNone: s.lGq != null && this.lGFind(s.lGq, 1).length === 0,
+      onGq: (e) => this.setState({ lGq: e.target.value }), onGFocus: () => this.setState({ lGq: '' }), onGBlur: () => setTimeout(() => this.setState({ lGq: null }), 150),
       e: err, prices, rateText: rate + ' ₴', rateMode: s.lRate.mode === 'auto' ? 'автоматичний' : 'ручний з ' + s.lRate.since,
       manualOn: !!f.manual.trim(), manualOff: !f.manual.trim(), autoText,
       retailNow: p.v == null ? '—' : uah2(p.v), restoreAuto: () => set('manual')(''),
@@ -5834,7 +6206,7 @@ class Component extends DCLogic {
       dirty, hasErr: Object.keys(err).length > 0, ok: s.lItemOk, hasOk: !!s.lItemOk && !dirty,
       save: () => {
         if (Object.keys(err).length) return
-        this.setState((st) => ({ lItems: st.lItems.map((y) => (y.id === it.id ? { ...y, code: f.code.trim(), brand: f.brand.trim(), name: f.name.trim(), note: f.note, buyE: tmp.buyE, shelfE: tmp.shelfE, manualE: tmp.manualE } : y)), lDraft: null, lItemOk: 'Збережено. Ціна на сайті оновиться протягом кількох хвилин.' }))
+        this.setState((st) => ({ lItems: st.lItems.map((y) => (y.id === it.id ? { ...y, code: f.code.trim(), brand: f.brand.trim(), name: f.name.trim(), note: f.note, sub: f.sub, buyE: tmp.buyE, shelfE: tmp.shelfE, manualE: tmp.manualE } : y)), lDraft: null, lItemOk: 'Збережено. Ціна на сайті оновиться протягом кількох хвилин.' }))
       },
       reset: () => this.setState({ lDraft: null }),
       /* кількість */
@@ -5867,7 +6239,7 @@ class Component extends DCLogic {
     const diff = n != null ? n - it.qty : 0
     return {
       on: true, title: it.code + ' · ' + it.name, now: 'Зараз ' + pl(it.qty, ['штука', 'штуки', 'штук']) + (it.res ? ', з них ' + it.res + ' у резерві' : ''),
-      qty: d.qty, onQty: set('qty'), eQty: d.tried ? e.qty : '', diffText: n != null && diff !== 0 && Number.isInteger(n) ? (diff > 0 ? '+' : '−') + Math.abs(diff) + ' шт' : '',
+      qty: d.qty, onQty: set('qty'), eQty: d.tried ? e.qty : '', qs: this.lStep(d.qty, { min: 0, label: 'Нова кількість, шт', set: (v) => this.setState((x) => ({ lQtyDlg: { ...x.lQtyDlg, qty: v } })) }), diffText: n != null && diff !== 0 && Number.isInteger(n) ? (diff > 0 ? '+' : '−') + Math.abs(diff) + ' шт' : '',
       reasons: QTY_REASONS.map((r) => ({ label: r, on: d.reason === r, pick: () => set('reason')(r) })), eReason: d.tried ? e.reason : '',
       isOther: d.reason === 'Інше', comment: d.comment, onComment: set('comment'), eComment: d.tried ? e.comment : '',
       close: () => this.setState({ lQtyDlg: null }),
@@ -5895,7 +6267,7 @@ class Component extends DCLogic {
     return { rows, pg, has: rows.length > 0, none: rows.length === 0, add: () => this.go('receipt', 'new') }
   }
   lRcBlank() { return { sup: '', inv: '', date: '10.12.2026', unit: 'UAH', addSup: false, supName: '', lines: [{ ...this.lRcLine(), k: 1 }], tried: false, focus: null } }
-  lRcLine() { return { k: this.kNext(), id: null, q: '', isNew: false, code: '', brand: '', name: '', qty: '1', buy: '', shelf: '' } }
+  lRcLine() { return { k: this.kNext(), id: null, q: '', isNew: false, code: '', brand: '', name: '', qty: '1', buy: '', shelf: '', sub: null, gq: null } }
   lvReceipt() {
     const s = this.state
     if (s.param === 'new') return this.lvReceiptNew()
@@ -5934,7 +6306,12 @@ class Component extends DCLogic {
     const lines = rc.lines.map((l, i) => {
       const it = l.id ? s.lItems.find((x) => x.id === l.id) : null
       const q = toNum(l.qty), b = toNum(l.buy), sh = l.shelf.trim() ? toNum(l.shelf) : null
+      /* Нова позиція: група — як у наявних позицій з такою самою назвою; немає таких — обирають самі. */
+      const nm = l.name.trim().toLowerCase()
+      const guess = l.isNew && nm ? (s.lItems.find((x) => x.name.trim().toLowerCase() === nm) || {}).sub || null : null
+      const eff = l.sub || guess
       const e = {
+        group: l.isNew && !eff ? 'Оберіть групу' : '',
         item: !it && !l.isNew ? 'Оберіть позицію або додайте нову' : '',
         code: l.isNew && !l.code.trim() ? 'Код' : l.isNew && s.lItems.some((x) => x.code.toLowerCase() === l.code.trim().toLowerCase()) ? 'Код уже є' : '',
         brand: l.isNew && !l.brand.trim() ? 'Виробник' : '', name: l.isNew && !l.name.trim() ? 'Назва' : '',
@@ -5960,6 +6337,11 @@ class Component extends DCLogic {
         noPrice: l.isNew && !l.shelf.trim(),
         eItem: showT ? e.item : '', eNew: showT ? [e.code, e.brand, e.name].filter(Boolean).join(', ') : '', eQty: showT ? e.qty : '', eBuy: showT ? e.buy : '', eShelf: showT ? e.shelf : '',
         bad: showT && lineBad, sum: q > 0 && b > 0 ? inUnit(q * b) : '—',
+        qs: this.lStep(l.qty, { min: 1, label: 'Кількість', set: (v) => setLine(l.k, { qty: v }) }),
+        gValue: l.gq != null ? l.gq : eff ? this.lGLabel(eff) : '', gSettled: l.gq == null && !!eff, gOpen: l.gq != null, gGuess: l.gq == null && !l.sub && !!guess,
+        gOpts: l.gq != null ? this.lGFind(l.gq, 10).map((x) => { const [g, sg] = x.label.split(' › '); return { g, sg, pick: () => setLine(l.k, { sub: x.id, gq: null }) } }) : [],
+        onGq: (e2) => setLine(l.k, { gq: e2.target.value }), onGFocus: () => setLine(l.k, { gq: '' }), onGBlur: () => setTimeout(() => setLine(l.k, { gq: null }), 150),
+        eGroup: showT ? e.group : '',
         remove: () => upd((r) => ({ ...r, lines: r.lines.length > 1 ? r.lines.filter((z) => z.k !== l.k) : [this.lRcLine()] }))
       }
     })
@@ -5990,7 +6372,8 @@ class Component extends DCLogic {
           const q = toNum(l.qty), b = toNum(l.buy), sh = l.shelf.trim() ? toNum(l.shelf) : null
           if (l.isNew) {
             const nid = seqItem++
-            items.push({ id: nid, code: l.code.trim(), brand: l.brand.trim(), name: l.name.trim(), qty: q, res: 0, buyE: toE(b), shelfE: toE(sh), manualE: null, part: null, sup: null, note: '' })
+            const nm2 = l.name.trim().toLowerCase(), sub = l.sub || (items.find((x) => x.name.trim().toLowerCase() === nm2) || {}).sub
+            items.push({ id: nid, code: l.code.trim(), brand: l.brand.trim(), name: l.name.trim(), qty: q, res: 0, buyE: toE(b), shelfE: toE(sh), manualE: null, part: null, sup: null, note: '', sub })
             rlines.push({ id: nid, qty: q, buy: toU(b) }); movesList.push([nid, 'Прихід', q, 'Прихід № ' + id])
           } else {
             items = items.map((x) => (x.id === l.id ? { ...x, qty: x.qty + q, buyE: toE(b), shelfE: sh != null ? toE(sh) : x.shelfE } : x))
@@ -6021,10 +6404,14 @@ class Component extends DCLogic {
     const lines = s.lBasket.map((b) => {
       const it = s.lItems.find((x) => x.id === b.id)
       const n = toNum(b.qty), pr = toNum(b.price), free = this.lFree(it)
-      const err = !(n > 0) || !Number.isInteger(n) ? 'Вкажіть кількість' : n > free ? 'Вільно лише ' + free + ' шт.' : !(pr > 0) ? 'Вкажіть ціну' : ''
+      const over = n > free, atMax = n === free
+      const err = !(n > 0) || !Number.isInteger(n) ? 'Вкажіть кількість' : over ? 'Вільно лише ' + free + ' шт.' : !(pr > 0) ? 'Вкажіть ціну' : ''
       const setB = (k) => (e) => { const v = e.target.value; this.setState((x) => ({ lBasket: x.lBasket.map((z) => (z.k === b.k ? { ...z, [k]: v } : z)), lSaleOk: '' })) }
       return { k: b.k, code: it.code, name: it.brand + ' · ' + it.name, free: 'вільно ' + free + ' шт', qty: b.qty, price: b.price, onQty: setB('qty'), onPrice: setB('price'),
         sum: n > 0 && pr > 0 ? uah(n * pr) : '—', err, bad: !!err, qtyLabel: 'Кількість: ' + it.code, priceLabel: 'Ціна: ' + it.code,
+        /* Верхня межа рядка продажу — вільний залишок: на ній «+» вимкнено, вище — помилка тим самим текстом. */
+        qs: this.lStep(b.qty, { min: 1, max: free, label: 'Кількість: ' + it.code, set: (v) => this.setState((x) => ({ lBasket: x.lBasket.map((z) => (z.k === b.k ? { ...z, qty: v } : z)), lSaleOk: '' })) }),
+        qHint: over || atMax ? 'Вільно лише ' + free + ' шт.' : '', qTone: over ? 'bad' : 'at', otherErr: err && !over ? err : '',
         remove: () => this.setState((x) => ({ lBasket: x.lBasket.filter((z) => z.k !== b.k) })) }
     })
     const total = s.lBasket.reduce((a, b) => a + (toNum(b.qty) > 0 && toNum(b.price) > 0 ? toNum(b.qty) * toNum(b.price) : 0), 0)
@@ -6131,11 +6518,13 @@ class Component extends DCLogic {
       return { n: i + 1, isStock: !!it, isNom: !!nm, src: it ? 'Зі складу' : 'З номенклатури', srcTone: it ? 'staff' : 'neutral', code: it ? it.code : nm ? nm.code : '', name: it ? it.brand + ' ' + it.name : nm ? nm.name : '', unit: it ? 'шт' : nm ? nm.unit : '',
         hint: it ? 'вільно ' + free + ' шт' : nm ? (nm.kind === 'service' ? 'послуга' : 'товар, склад не змінюється') : '',
         qty: l.qty, price: l.price, onQty: setL('qty'), onPrice: setL('price'), sum: n > 0 && pr >= 0 && pr != null ? grn(n * pr) : '—',
-        err: (try_ || over) && over ? 'Вільно лише ' + free + ' шт.' : try_ && !(n > 0) ? 'Вкажіть кількість' : try_ && !(pr > 0) ? 'Вкажіть ціну' : '', over,
+        qs: this.lStep(l.qty, { min: 1, label: 'Кількість', set: (v) => upd((z) => ({ ...z, lines: z.lines.map((y, j) => (j === i ? { ...y, qty: v } : y)) })) }),
+        qtyText: num(n || 0), priceText: pr == null ? '—' : grn(pr),
+        err: (try_ || over) && over ? 'Вільно лише ' + free + ' шт.' : try_ && (!(n > 0) || !Number.isInteger(n)) ? 'Вкажіть кількість' : try_ && !(pr > 0) ? 'Вкажіть ціну' : '', over,
         remove: () => upd((z) => ({ ...z, lines: z.lines.filter((y, j) => j !== i) })) }
     })
     const anyOver = lines.some((l) => l.over)
-    const lineErr = lines.some((l) => !(toNum(l.qty) > 0) || !(toNum(l.price) > 0))
+    const lineErr = lines.some((l) => !(toNum(l.qty) > 0) || !Number.isInteger(toNum(l.qty)) || !(toNum(l.price) > 0))
     const hErr = { buyer: !d.buyer ? 'Оберіть покупця' : '', no: !(toNum(d.no) > 0) ? 'Номер' : '' }
     const invalid = !!(hErr.buyer || hErr.no) || lineErr || d.lines.length === 0
     /* додавання рядків */
@@ -6217,7 +6606,7 @@ class Component extends DCLogic {
         this.go('doc', id, { lDocOk: 'Накладну № ' + no + ' створено з рахунку № ' + saved.no + '. Перевірте й проведіть.' })
       },
       print: () => this.go('print', d.id), canPrint: !isNewDoc,
-      owner, canDelete: owner && !isNewDoc, lockDelete: !owner && !isNewDoc,
+      owner, canDelete: !isNewDoc,
       del: () => this.setState({ lDel: d.id })
     }
   }
@@ -6267,11 +6656,11 @@ class Component extends DCLogic {
 
   /* Довідники */
   lvRefs() {
-    const s = this.state, owner = this.isOwner(), t = s.lRefTab
-    const tabs = [['buyers', 'Покупці'], ['sups', 'Постачальники магазину'], ['nom', 'Номенклатура документів'], ['sellers', 'Продавці'], ['rate', 'Курс євро']].map(([k, label]) => ({ label, on: t === k, pick: () => (k === 'rate' ? this.go('rate') : this.setState({ lRefTab: k, lRefForm: null, lRefQ: '' })) }))
+    const s = this.state, owner = true, t = s.lRefTab
+    const tabs = [['buyers', 'Покупці'], ['sups', 'Постачальники магазину'], ['nom', 'Номенклатура документів'], ['groups', 'Групи товарів'], ['sellers', 'Продавці'], ['rate', 'Курс євро']].map(([k, label]) => ({ label, on: t === k, pick: () => (k === 'rate' ? this.go('rate') : this.setState({ lRefTab: k, lRefForm: null, lRefQ: '' })) }))
     const fm = s.lRefForm
     const setF = (k) => (e) => { const v = e && e.target ? e.target.value : e; this.setState((x) => ({ lRefForm: { ...x.lRefForm, [k]: v } })) }
-    const out = { tabs, isBuyers: t === 'buyers', isSups: t === 'sups', isNom: t === 'nom', isSellers: t === 'sellers', isRate: t === 'rate', owner, notOwner: !owner, showSellers: t === 'sellers' }
+    const out = { tabs, isBuyers: t === 'buyers', isSups: t === 'sups', isNom: t === 'nom', isGroups: t === 'groups', isSellers: t === 'sellers', isRate: t === 'rate', owner, showSellers: t === 'sellers' }
     out.form = fm || {}
     out.formOn = !!fm
     out.cancelForm = () => this.setState({ lRefForm: null })
@@ -6317,6 +6706,65 @@ class Component extends DCLogic {
         this.setState((x) => ({ lNom: [{ id, code: fm.code.trim(), name: fm.name.trim(), unit: fm.unit.trim(), kind: fm.nk }, ...x.lNom], lSeq: { ...x.lSeq, nom: id + 1 }, lRefForm: null }))
       }
     }
+    if (t === 'groups') {
+      const gi = this.lGIndex(), ed = s.lGEdit, norm = (x) => String(x).trim().toLowerCase()
+      const gErr = (v, except) => (s.lGroups.some((g) => g.id !== except && norm(g.name) === norm(v)) ? 'Така група вже є' : '')
+      const sErr = (gid, v, except) => { const g = s.lGroups.find((x) => x.id === gid); return g && g.subs.some((x) => x.id !== except && norm(x.name) === norm(v)) ? 'У цій групі вже є така підгрупа' : '' }
+      const setEd = (patch) => this.setState((x) => ({ lGEdit: { ...x.lGEdit, ...patch } }))
+      const start = (e) => this.setState({ lGEdit: { v: '', tried: false, ...e }, lGRefuse: null })
+      const cancel = () => this.setState({ lGEdit: null })
+      const upG = (fn) => this.setState((x) => ({ lGroups: fn(x.lGroups), lGEdit: null }))
+      const editRow = (label, err, save, indent) => ({ isE: true, label, v: ed.v, on: (e) => setEd({ v: e.target.value }), err, save, cancel, pad: indent ? 'padding-left:52px' : '', isMove: false, notMove: true })
+      const valid = (err) => { if (!ed.v.trim()) { setEd({ tried: true }); return false } return !err }
+      const rows = []
+      if (ed && ed.kind === 'addGroup') {
+        const err = (ed.tried && !ed.v.trim() ? 'Вкажіть назву' : '') || gErr(ed.v, null)
+        rows.push(editRow('Нова група', err, () => { if (!valid(err)) return; const id = s.lSeq.group; this.setState((x) => ({ lGroups: [...x.lGroups, { id, name: ed.v.trim(), subs: [] }], lSeq: { ...x.lSeq, group: id + 1 }, lGEdit: null, lGOpen: [...x.lGOpen, id] })) }, false))
+      }
+      const openG = new Set(s.lGOpen)
+      gi.sorted.forEach((g) => {
+        const open = openG.has(g.id) || (ed && ed.gid === g.id && ed.kind === 'addSub')
+        const n = gi.grpN.get(g.id) || 0
+        rows.push({ isG: true, name: g.name, meta: pl(n, ['позиція', 'позиції', 'позицій']) + ' · ' + pl(g.subs.length, ['підгрупа', 'підгрупи', 'підгруп']), icon: open ? 'chevron-down' : 'chevron-right', expanded: open ? 'true' : 'false', toggleLabel: (open ? 'Згорнути ' : 'Розгорнути ') + g.name,
+          toggle: () => this.setState((x) => ({ lGOpen: x.lGOpen.includes(g.id) ? x.lGOpen.filter((y) => y !== g.id) : [...x.lGOpen, g.id] })),
+          addSub: () => { start({ kind: 'addSub', gid: g.id }); this.setState((x) => ({ lGOpen: x.lGOpen.includes(g.id) ? x.lGOpen : [...x.lGOpen, g.id] })) },
+          rename: () => start({ kind: 'renameGroup', gid: g.id, v: g.name }),
+          del: () => (g.subs.length ? this.setState({ lGRefuse: g.id, lGEdit: null }) : this.setState({ lGDel: { kind: 'group', id: g.id }, lGRefuse: null })) })
+        if (ed && ed.kind === 'renameGroup' && ed.gid === g.id) {
+          const err = (ed.tried && !ed.v.trim() ? 'Вкажіть назву' : '') || gErr(ed.v, g.id)
+          rows.push(editRow('Нова назва групи', err, () => { if (!valid(err)) return; upG((gs) => gs.map((x) => (x.id === g.id ? { ...x, name: ed.v.trim() } : x))) }, false))
+        }
+        if (s.lGRefuse === g.id) rows.push({ isR: true, text: 'Спершу видаліть або перенесіть підгрупи: у групі «' + g.name + '» їх ' + g.subs.length + '.', close: () => this.setState({ lGRefuse: null }) })
+        if (!open) return
+        g.subs.forEach((x) => {
+          const sn = gi.subN.get(x.id) || 0
+          rows.push({ isS: true, name: x.name, meta: pl(sn, ['позиція', 'позиції', 'позицій']),
+            rename: () => start({ kind: 'renameSub', gid: g.id, sid: x.id, v: x.name }),
+            move: () => start({ kind: 'moveSub', gid: g.id, sid: x.id, v: '' }),
+            del: () => this.setState({ lGDel: { kind: 'sub', id: x.id, target: '' }, lGRefuse: null, lGEdit: null }) })
+          if (ed && ed.kind === 'renameSub' && ed.sid === x.id) {
+            const err = (ed.tried && !ed.v.trim() ? 'Вкажіть назву' : '') || sErr(g.id, ed.v, x.id)
+            rows.push(editRow('Нова назва підгрупи', err, () => { if (!valid(err)) return; upG((gs) => gs.map((y) => (y.id === g.id ? { ...y, subs: y.subs.map((z) => (z.id === x.id ? { ...z, name: ed.v.trim() } : z)) } : y))) }, true))
+          }
+          if (ed && ed.kind === 'moveSub' && ed.sid === x.id) {
+            const to = Number(ed.v) || null
+            const err = (ed.tried && !to ? 'Оберіть групу' : '') || (to ? sErr(to, x.name, null) : '')
+            rows.push({ isE: true, isMove: true, notMove: false, label: 'Перенести «' + x.name + '» в групу', pad: 'padding-left:52px', v: ed.v, on: (e) => setEd({ v: e.target.value }), err, cancel,
+              opts: gi.sorted.filter((y) => y.id !== g.id).map((y) => ({ value: String(y.id), label: y.name })),
+              save: () => { if (!to) { setEd({ tried: true }); return } if (err) return; upG((gs) => gs.map((y) => (y.id === g.id ? { ...y, subs: y.subs.filter((z) => z.id !== x.id) } : y.id === to ? { ...y, subs: [...y.subs, { id: x.id, name: x.name }] } : y))); this.setState((st) => ({ lGOpen: st.lGOpen.includes(to) ? st.lGOpen : [...st.lGOpen, to] })) } })
+          }
+        })
+        if (ed && ed.kind === 'addSub' && ed.gid === g.id) {
+          const err = (ed.tried && !ed.v.trim() ? 'Вкажіть назву' : '') || sErr(g.id, ed.v, null)
+          rows.push(editRow('Нова підгрупа в «' + g.name + '»', err, () => { if (!valid(err)) return; const id = s.lSeq.sub; this.setState((x) => ({ lGroups: x.lGroups.map((y) => (y.id === g.id ? { ...y, subs: [...y.subs, { id, name: ed.v.trim() }] } : y)), lSeq: { ...x.lSeq, sub: id + 1 }, lGEdit: null })) }, true))
+        }
+      })
+      out.gRows = rows
+      out.gSummary = pl(s.lGroups.length, ['група', 'групи', 'груп']) + ', ' + pl(s.lGroups.reduce((a, g) => a + g.subs.length, 0), ['підгрупа', 'підгрупи', 'підгруп']) + ', ' + pl(s.lItems.length, ['позиція', 'позиції', 'позицій'])
+      out.addGroup = () => start({ kind: 'addGroup' })
+      out.expandAll = () => this.setState({ lGOpen: s.lGroups.map((g) => g.id) })
+      out.collapseAll = () => this.setState({ lGOpen: [] })
+    }
     if (t === 'sellers') {
       const draft = s.lSellDraft || s.lSellers
       const dirty = JSON.stringify(draft) !== JSON.stringify(s.lSellers)
@@ -6336,7 +6784,7 @@ class Component extends DCLogic {
     return out
   }
   lvRate() {
-    const s = this.state, owner = this.isOwner()
+    const s = this.state, owner = true
       const r = s.lRate
       const fx = (v) => String(v).replace('.', ',')
       const rate = {
@@ -6350,7 +6798,29 @@ class Component extends DCLogic {
         edit: () => this.setState({ lRateDlg: { v: String(s.lRate.cur), tried: false, confirm: false } }),
         hist: r.hist.map((h) => ({ date: h.date, rate: num(h.rate) + ' ₴', src: h.src, who: h.who || '' }))
       }
-        return { rate, owner, notOwner: !owner, back: () => this.go('refs'), heldNote: owner ? '' : 'Застосувати нове значення може лише власник.' }
+        return { rate, owner, back: () => this.go('refs') }
+  }
+  lvGDelDlg() {
+    const s = this.state, d = s.lGDel
+    if (!d) return { on: false }
+    const gi = this.lGIndex(), close = () => this.setState({ lGDel: null })
+    if (d.kind === 'group') {
+      const g = s.lGroups.find((x) => x.id === d.id) || {}
+      return { on: true, title: 'Видалити групу «' + g.name + '»?', text: 'Підгруп і позицій у ній немає.', move: false, simple: true, label: 'Видалити', ready: true, notReady: false, close, onKey: (e) => { if (e.key === 'Escape') close() },
+        confirm: () => this.setState((x) => ({ lGroups: x.lGroups.filter((y) => y.id !== d.id), lGDel: null, lNode: x.lNode === 'g:' + d.id ? 'all' : x.lNode })) }
+    }
+    const b = gi.bySub.get(d.id) || {}, n = gi.subN.get(d.id) || 0
+    const target = Number(d.target) || null
+    const drop = (st, moveTo) => ({ lGroups: st.lGroups.map((y) => ({ ...y, subs: y.subs.filter((z) => z.id !== d.id) })), lItems: moveTo ? st.lItems.map((it) => (it.sub === d.id ? { ...it, sub: moveTo } : it)) : st.lItems, lGDel: null, lNode: st.lNode === 's:' + d.id ? 'all' : st.lNode })
+    return {
+      on: true, close, onKey: (e) => { if (e.key === 'Escape') close() },
+      title: (n ? 'Видалити підгрупу «' : 'Видалити підгрупу «') + b.sname + '»' + (n ? '' : '?'),
+      text: n ? 'У підгрупі ' + pl(n, ['позиція', 'позиції', 'позицій']) + '. Куди їх перенести?' : 'У підгрупі «' + b.label + '» позицій немає.',
+      move: n > 0, simple: n === 0, label: n ? 'Перенести й видалити' : 'Видалити', ready: n === 0 || !!target, notReady: n > 0 && !target,
+      target: d.target, onTarget: (e) => this.setState({ lGDel: { ...d, target: e.target.value } }),
+      groups: gi.sorted.map((g) => ({ name: g.name, subs: g.subs.filter((x) => x.id !== d.id).map((x) => ({ value: String(x.id), label: x.name })) })).filter((g) => g.subs.length),
+      confirm: () => { if (n && !target) return; this.setState((st) => drop(st, target)) }
+    }
   }
   lvRateDlg() {
     const s = this.state, d = s.lRateDlg
