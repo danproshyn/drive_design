@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><script src="./_runtime/open-from-disk.js" data-key="20fa8d5f-fa7b-4083-9659-8ce975febac9"></script>
+<head><script src="./_runtime/open-from-disk.js" data-key="ee9f9218-41c4-4835-afa4-474774be73aa"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
@@ -418,6 +418,10 @@
   [data-archtag] { display: inline-flex; align-items: center; padding: 0 6px; border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: var(--text-2xs); font-weight: 500; line-height: 18px; color: var(--text-muted); background: var(--surface); }
   [data-archline] { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-xs); font-weight: 500; color: var(--stock-in); }
   [data-repl] { min-height: 44px; resize: vertical; field-sizing: content; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.45; padding-top: 10px; padding-bottom: 10px; }
+  [data-codecell] { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+  [data-codecell] [data-copy] { width: 28px; height: 28px; }
+  /* «висяк» — позначка, не проблема: ні бурштину, ні червоного, ні сірої заливки «без деталі». */
+  [data-stuck] { display: flex; align-items: center; gap: 3px; width: max-content; margin-top: 3px; padding: 0 6px 0 5px; border: 1px solid var(--ink-700); border-radius: var(--radius-sm); background: var(--surface); font-size: var(--text-2xs); font-weight: 600; line-height: 18px; letter-spacing: .01em; color: var(--ink-800); white-space: nowrap; }
   [data-gline] { display: block; margin-top: 2px; font-size: var(--text-2xs); color: var(--text-muted); }
   [data-cbx] { width: 18px; height: 18px; margin: 0; accent-color: var(--ink-800); cursor: pointer; vertical-align: middle; }
   [data-lt] tr[data-sel="true"] td { background: var(--surface-sunken); }
@@ -2110,8 +2114,7 @@
                 </sc-if>
               </div>
 
-              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4)">
-                <span style="font-size:var(--text-sm);color:var(--text-muted)"><sc-if value="{{ lg.st.notArch }}" hint-placeholder-val="{{ true }}">Усього на складі магазину <b data-num="" style="color:var(--text-strong)">{{ lg.st.countText }}</b> позицій · </sc-if>ціни в гривні за курсом <a href="#rate" data-num="" style="font-weight:600">{{ lg.st.rateText }}</a> ({{ lg.st.rateMode }})</span>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--space-2) var(--space-4)">
                 <label style="display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-sm);color:var(--text-muted)">
                   <span>Сортування</span>
                   <select class="ds-select" value="{{ lg.st.sort }}" onChange="{{ lg.st.onSort }}" style="width:auto;min-width:240px">
@@ -2126,6 +2129,7 @@
                   <div data-actions="">
                     <sc-if value="{{ lg.st.notArch }}" hint-placeholder-val="{{ true }}">
                       <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="dark" size="sm" icon="folder-input" onClick="{{ lg.st.openMove }}" hint-size="auto,34px">Змінити групу</x-import>
+                      <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="secondary" size="sm" icon="hourglass" onClick="{{ lg.st.toggleStuck }}" hint-size="auto,34px">{{ lg.st.stuckLabel }}</x-import>
                       <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="secondary" size="sm" icon="archive" disabled="{{ lg.st.archOff }}" onClick="{{ lg.st.openArch }}" hint-size="auto,34px">В архів</x-import>
                     </sc-if>
                     <sc-if value="{{ lg.st.isArch }}" hint-placeholder-val="{{ false }}">
@@ -2173,7 +2177,10 @@
                       <sc-for list="{{ lg.st.rows }}" as="r" hint-placeholder-count="10">
                         <tr data-click="" data-sel="{{ r.sel }}" onClick="{{ r.open }}">
                           <td><input type="checkbox" data-cbx="" aria-label="{{ r.selLabel }}" checked="{{ r.sel }}" onChange="{{ r.onSel }}"></td>
-                          <td><a href="{{ r.href }}" class="t-mono" style="font-size:var(--text-xs);color:var(--text-strong)">{{ r.code }}</a></td>
+                          <td>
+                            <span data-codecell=""><a href="{{ r.href }}" class="t-mono" style="font-size:var(--text-xs);color:var(--text-strong)">{{ r.code }}</a><button type="button" data-copy="" data-done="{{ r.copied }}" aria-label="{{ r.copyLabel }}" onClick="{{ r.copyCode }}"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="{{ r.copyIcon }}" size="14" hint-size="14px,14px"></x-import></button></span>
+                            <sc-if value="{{ r.stuck }}" hint-placeholder-val="{{ false }}"><span data-stuck=""><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="hourglass" size="11" hint-size="11px,11px"></x-import>висяк</span></sc-if>
+                          </td>
                           <td>{{ r.brand }}</td>
                           <td data-wrap="" style="color:var(--text-strong)">{{ r.name }}<sc-if value="{{ r.note }}" hint-placeholder-val="{{ false }}"><span data-noteline="" title="{{ r.note }}"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="sticky-note" size="11" hint-size="11px,11px"></x-import><span>{{ r.note }}</span></span></sc-if><sc-if value="{{ r.group }}" hint-placeholder-val="{{ false }}"><span data-gline="">{{ r.group }}</span></sc-if><sc-if value="{{ r.why }}" hint-placeholder-val="{{ false }}"><span data-why="" data-cut="{{ r.whyCut }}" title="{{ r.why }}">{{ r.why }}</span></sc-if></td>
                           <td data-r=""><span style="{{ r.qtyStyle }}">{{ r.qty }}</span></td>
@@ -2294,7 +2301,7 @@
                   <span>До залишків</span>
                 </button>
                 <h1 class="ds-section-title" style="margin:0">{{ lg.it.title }}</h1>
-                <p data-sub=""><span class="t-mono">{{ lg.it.code }}</span> · {{ lg.it.brand }}</p>
+                <p data-sub="" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px"><span><span class="t-mono">{{ lg.it.code }}</span> · {{ lg.it.brand }}</span><sc-if value="{{ lg.it.stuck }}" hint-placeholder-val="{{ false }}"><span data-stuck="" style="margin-top:0"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="hourglass" size="11" hint-size="11px,11px"></x-import>висяк</span></sc-if></p>
               </div>
               <sc-if value="{{ lg.it.isArch }}" hint-placeholder-val="{{ false }}">
                 <div data-archnote="" role="status">
@@ -2418,7 +2425,10 @@
                             </a>
                             <span class="ds-article">{{ lg.it.part.art }}</span>
                           </div>
-                          <button type="button" data-tbtn="" onClick="{{ lg.it.startLink }}">Змінити деталь</button>
+                          <span data-actions="" style="gap:var(--space-4)">
+                            <button type="button" data-tbtn="" onClick="{{ lg.it.startLink }}">Змінити деталь</button>
+                            <button type="button" data-tbtn="muted" onClick="{{ lg.it.unlink }}">Відвʼязати деталь</button>
+                          </span>
                         </div>
                         <p data-sub="">{{ lg.it.siteNote }}</p>
                       </sc-if>
@@ -2490,8 +2500,9 @@
                       </sc-if>
                       <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="secondary" block="{{ true }}" icon="pencil" onClick="{{ lg.it.openQty }}" hint-size="100%,44px">Змінити кількість</x-import>
                       <p data-sub="" style="font-size:var(--text-xs)">Прихід, продаж і документи змінюють кількість самі. Тут — лише виправлення з причиною.</p>
+                      <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="secondary" block="{{ true }}" icon="hourglass" onClick="{{ lg.it.toggleStuck }}" hint-size="100%,44px">{{ lg.it.stuckLabel }}</x-import>
                       <sc-if value="{{ lg.it.canArchShow }}" hint-placeholder-val="{{ true }}">
-                        <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="ghost" block="{{ true }}" icon="archive" disabled="{{ lg.it.archOff }}" onClick="{{ lg.it.toArch }}" hint-size="100%,44px">В архів</x-import>
+                        <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="secondary" block="{{ true }}" icon="archive" disabled="{{ lg.it.archOff }}" onClick="{{ lg.it.toArch }}" hint-size="100%,44px">В архів</x-import>
                         <sc-if value="{{ lg.it.archOff }}" hint-placeholder-val="{{ true }}">
                           <p data-sub="" style="font-size:var(--text-xs)">Архівувати можна лише позицію з кількістю 0</p>
                         </sc-if>
@@ -2591,7 +2602,7 @@
                           <p class="ds-field__error" role="alert">{{ lg.rc.eSup }}</p>
                         </sc-if>
                       </div>
-                      <x-import component-from-global-scope="DesignSystem_d7c4f4.TextField" label="№ накладної" mono="{{ true }}" value="{{ lg.rc.inv }}" onChange="{{ lg.rc.onInv }}" error="{{ lg.rc.eInv }}" hint-size="100%,72px"></x-import>
+                      <x-import component-from-global-scope="DesignSystem_d7c4f4.TextField" label="№ накладної" mono="{{ true }}" placeholder="Необовʼязково" value="{{ lg.rc.inv }}" onChange="{{ lg.rc.onInv }}" error="{{ lg.rc.eInv }}" hint-size="100%,72px"></x-import>
                       <x-import component-from-global-scope="DesignSystem_d7c4f4.TextField" label="Дата" inputMode="numeric" value="{{ lg.rc.date }}" onChange="{{ lg.rc.onDate }}" hint-size="100%,72px"></x-import>
                       <div style="display:grid;gap:6px">
                         <span class="ds-field__label" id="rc-cur-l">Ціни в</span>
@@ -4700,13 +4711,13 @@ const L_ITEMS = [
   { id: 4, code: 'DR-0986452041', brand: 'Bosch', name: 'Фільтр масляний 0986452041', qty: 3, res: 0, cur: 'UAH', buy: 198, shelf: 284, manual: 299, part: P(5), sup: 290, note: '', repl: 'W 712/75, OC 90' },
   { id: 5, code: 'DR-BKR6EIX11', brand: 'NGK', name: 'Свічка іридієва BKR6EIX-11', qty: 12, res: 0, cur: 'UAH', buy: 260, shelf: 348, manual: null, part: P(6), sup: null, note: '', repl: 'FR7DPP33, FR7KPP33U, ILZKR7B11, PFR7S8EG, IK20TT, VK20, 0242236565' },
   { id: 6, code: 'DR-GDB1550', brand: 'TRW', name: 'Колодки передні GDB1550', qty: 2, res: 0, cur: 'EUR', buy: 21.4, shelf: 26, manual: null, part: P(10), sup: 1180, note: '', repl: 'FDB1617, 13.0460-7184.2, 0 986 424 707' },
-  { id: 7, code: 'DR-34781', brand: 'Febi', name: 'Натягувач ременя 34781', qty: 2, res: 1, resRef: 'замовлення № 1044', cur: 'UAH', buy: 1210, shelf: 1180, manual: null, part: P(7), sup: 1620, note: 'Старий прайс, перевірити' },
-  { id: 8, code: 'DR-ATE58022', brand: 'ATE', name: 'Рідина гальмівна DOT 4 1 л', qty: 0, res: 0, cur: 'UAH', buy: 268, shelf: 356, manual: null, part: P(8), sup: 360, note: '' },
-  { id: 9, code: 'DR-K015607XS', brand: 'Gates', name: 'Комплект ГРМ K015607XS', qty: 1, res: 0, cur: 'UAH', buy: 3480, shelf: null, manual: null, part: P(2), sup: 4120, note: '' },
-  { id: 10, code: 'DR-575056', brand: 'Valeo', name: 'Помпа водяна 575056', qty: 2, res: 0, cur: 'UAH', buy: 1740, shelf: 2380, manual: null, part: null, sup: null, note: 'У програмі: код VA-506713, бренд VALEO; обʼєднано з карткою 60584 (1 шт.), полиця 4, верхній ряд' },
+  { id: 7, code: 'DR-34781', brand: 'Febi', name: 'Натягувач ременя 34781', qty: 2, res: 1, resRef: 'замовлення № 1044', cur: 'UAH', buy: 1210, shelf: 1180, manual: null, part: P(7), sup: 1620, note: 'Старий прайс, перевірити', stuck: true },
+  { id: 8, code: 'DR-ATE58022', brand: 'ATE', name: 'Рідина гальмівна DOT 4 1 л', qty: 0, res: 0, cur: 'UAH', buy: 268, shelf: 356, manual: null, part: P(8), sup: 360, note: '', stuck: true },
+  { id: 9, code: 'DR-K015607XS', brand: 'Gates', name: 'Комплект ГРМ K015607XS', qty: 1, res: 0, cur: 'UAH', buy: 3480, shelf: null, manual: 3300, part: P(2), sup: 4120, note: '', stuck: true },
+  { id: 10, code: 'DR-575056', brand: 'Valeo', name: 'Помпа водяна 575056', qty: 2, res: 0, cur: 'UAH', buy: 1740, shelf: 2380, manual: null, part: null, sup: null, note: 'У програмі: код VA-506713, бренд VALEO; обʼєднано з карткою 60584 (1 шт.), полиця 4, верхній ряд', stuck: true },
   { id: 11, code: 'DR-7700500155', brand: 'Renault', name: 'Фільтр паливний Renault', qty: 3, res: 0, cur: 'UAH', buy: 520, shelf: 690, manual: null, part: null, sup: null, note: 'Оригінал з розборки' },
   { id: 12, code: 'DR-BRT2108', brand: 'БРТ', name: 'Пильовик ШРУСа 2108', qty: 14, res: 0, cur: 'UAH', buy: 48, shelf: 85, manual: null, part: null, sup: null, note: 'Обʼєднано з карткою 60584 (1 шт.)' },
-  { id: 14, code: 'DR-QB1091263', brand: 'Quick Brake', name: 'Трубка гальмівна 1263', qty: 0, res: 0, cur: 'UAH', buy: 96, shelf: 140, manual: null, part: null, sup: null, note: 'У програмі: код QB109-1263, бренд QUICK BRAKE', repl: 'QB 109-1263, 33.12.63', arch: '05.12.2026' },
+  { id: 14, code: 'DR-QB1091263', brand: 'Quick Brake', name: 'Трубка гальмівна 1263', qty: 0, res: 0, cur: 'UAH', buy: 96, shelf: 140, manual: null, part: null, sup: null, note: 'У програмі: код QB109-1263, бренд QUICK BRAKE', repl: 'QB 109-1263, 33.12.63', arch: '05.12.2026', stuck: true },
   { id: 13, code: 'DR-W712/75', brand: 'Mann', name: 'Фільтр масляний W712/75', qty: 5, res: 0, cur: 'UAH', buy: 140, shelf: 196, manual: 180, part: P(4), sup: 205, note: '', repl: '0 986 452 041, OC 90, OP 526' }
 ]
 const L_TOTAL = 4989
@@ -4767,7 +4778,8 @@ const L_GEN = (() => {
       out.push({ id: 1000 + i, code: L_PREFIX + art, brand: b[0], name: n + ' ' + art, qty, res, resRef: res ? 'замовлення № ' + (1030 + (i % 18)) : '', cur: eur ? 'EUR' : 'UAH', buy, shelf: zp ? null : shelf, manual: zp ? null : manual, part: hasPart ? { brand: b[1], art, name: n } : null, sup, sub: sg.id,
         note: r2n() < 0.67 ? pickR(NOTE)() : '',
         repl: r2n() < 0.62 ? Array.from({ length: r2n() < 0.7 ? 1 : r2n() < 0.85 ? 2 + Math.floor(r2n() * 2) : 4 + Math.floor(r2n() * 2) }, () => pickR(CODE)()).join(pickR([', ', ', ', ' / ', ' '])) : '',
-        arch: qty === 0 && !zp && shelf != null && r2n() < 0.5 ? pickR(ARCH_AT) : null })
+        arch: qty === 0 && !zp && shelf != null && r2n() < 0.5 ? pickR(ARCH_AT) : null,
+        stuck: r2n() < 0.035 })
     }
   }))
   return out
@@ -6124,7 +6136,7 @@ class Component extends DCLogic {
     const searched = []
     all.forEach((x) => { const m = this.lMatch(x.it, rawQ); if (m) searched.push({ ...x, m }) })
     const CH = [['all', 'Усі', () => true], ['site', 'На сайті', (x) => x.f.live], ['nopart', 'Без деталі', (x) => x.f.noPart], ['noprice', 'Без ціни', (x) => x.f.noPrice],
-      ['cheaper', 'Дешевше в постачальника', (x) => x.f.cheaper], ['manual', 'Ручна роздрібна', (x) => x.f.manual], ['below', 'Нижче вхідної', (x) => x.f.below], ['zero', 'Нуль', (x) => x.f.zero]]
+      ['cheaper', 'Дешевше в постачальника', (x) => x.f.cheaper], ['manual', 'Ручна роздрібна', (x) => x.f.manual], ['below', 'Нижче вхідної', (x) => x.f.below], ['zero', 'Нуль', (x) => x.f.zero], ['stuck', 'Висяки', (x) => !!x.it.stuck]]
     const pick = arch ? CH[0] : CH.find((c) => c[0] === s.lf) || CH[0]
     /* «Потребують уваги»: без ціни, нижче вхідної, без деталі — далі решта; всередині — за кодом. */
     const attn = (x) => (x.f.noPrice || x.f.below ? 0 : x.f.noPart ? 1 : 2)
@@ -6140,7 +6152,8 @@ class Component extends DCLogic {
     const showGroup = nodeS == null
     const rows = matched.slice(0, shown).map(({ it, f, m }) => ({
       id: it.id, code: it.code, brand: it.brand, name: it.name, href: '#item/' + it.id,
-      note: it.note || '', why: rawQ ? m.why : '', whyCut: m.cut ? 'true' : 'false',
+      note: it.note || '', why: rawQ ? m.why : '', whyCut: m.cut ? 'true' : 'false', stuck: !!it.stuck,
+      copied: s.copied === 'st' + it.id, copyIcon: s.copied === 'st' + it.id ? 'check' : 'copy', copyCode: () => this.copy('st' + it.id, it.code), copyLabel: 'Скопіювати код ' + it.code,
       group: showGroup ? gi.bySub.get(it.sub) ? (nodeG != null ? gi.bySub.get(it.sub).sname : gi.bySub.get(it.sub).label) : '' : '',
       sel: sel.has(it.id), selLabel: 'Вибрати ' + it.code, onSel: () => toggleSel(it.id),
       qty: num(it.qty), qtyStyle: it.qty === 0 ? 'color:var(--text-faint)' : 'color:var(--text-strong);font-weight:600', res: it.res ? num(it.res) : '—',
@@ -6148,7 +6161,7 @@ class Component extends DCLogic {
       retail: uah2(f.p.v), retailE: f.p.v == null ? '' : eur2(f.p.v / s.lRate.cur),
       flags: [f.manual && ['ручна', 'muted'], f.cheaper && ['дешевше в постачальника', 'warn'], f.below && ['нижче вхідної', 'bad']].filter(Boolean).map(([t, tone]) => ({ t, tone })),
       onSite: f.onSite, siteLabel: it.part ? it.part.brand + ' ' + it.part.art : '', noPart: f.noPart, noPrice: f.noPrice,
-      open: (e) => { if (e && e.target && e.target.closest && e.target.closest('a, input, label')) return; this.go('item', it.id) }
+      open: (e) => { if (e && e.target && e.target.closest && e.target.closest('a, input, label, button')) return; this.go('item', it.id) }
     }))
     const shownIds = rows.map((r) => r.id), allShownSel = shownIds.length > 0 && shownIds.every((id) => sel.has(id))
     /* Дерево груп: «Усі групи», далі групи за абеткою, кожна розгортається в підгрупи. */
@@ -6180,6 +6193,12 @@ class Component extends DCLogic {
       noneText: arch ? 'В архіві за цим пошуком нічого немає.' : 'За цим пошуком і фільтром позицій немає.', resetText: arch ? 'Скинути пошук' : 'Скинути пошук і фільтр',
       archFound: archFound > 0, archFoundText: 'В архіві знайдено ' + pl(archFound, ['позицію', 'позиції', 'позицій']) + '.',
       archOff: zeroSel === 0, archOn: zeroSel > 0,
+      /* «висяк»: лише позначка для персоналу — ні ціни, ні сортування, ні сайту не змінює. */
+      stuckLabel: selItems.length && selItems.every((it) => it.stuck) ? 'Прибрати з висяків' : 'У висяки',
+      toggleStuck: () => {
+        const ids = new Set(s.lSel), n = s.lSel.length, off = selItems.length > 0 && selItems.every((it) => it.stuck)
+        this.setState({ lItems: s.lItems.map((it) => (ids.has(it.id) ? { ...it, stuck: !off } : it)), lSel: [], lStockOk: pl(n, ['позицію', 'позиції', 'позицій']) + (off ? ' прибрано з висяків.' : ' додано у висяки.') })
+      },
       openArch: () => { if (zeroSel) this.setState({ lArchDlg: { ids: s.lSel.slice(), from: 'list' } }) },
       unarchSel: () => {
         const ids = new Set(s.lSel), n = s.lItems.filter((it) => ids.has(it.id) && it.arch).length
@@ -6335,6 +6354,9 @@ class Component extends DCLogic {
       code: it.code, title: it.name, brand: it.brand, back: () => this.go('stock'),
       f, onCode: set('code'), onBrand: set('brand'), onName: set('name'), onNote: set('note'), onRepl: set('repl'), onBuy: set('buy'),
       /* архів */
+      stuck: !!it.stuck, stuckLabel: it.stuck ? 'Прибрати з висяків' : 'У висяки',
+      toggleStuck: () => this.setState((st) => ({ lItems: st.lItems.map((y) => (y.id === it.id ? { ...y, stuck: !it.stuck } : y)), lItemOk: it.stuck ? 'Позицію прибрано з висяків.' : 'Позицію додано у висяки.' })),
+      unlink: () => this.setState((st) => ({ lItems: st.lItems.map((y) => (y.id === it.id ? { ...y, part: null } : y)), lLink: null, lItemOk: 'Деталь відвʼязано. Позиція зникне з сайту протягом кількох хвилин.' })),
       isArch: !!it.arch, archNote: it.arch ? 'Позиція в архіві з ' + it.arch : '', canArchShow: !it.arch, archOff: it.qty > 0,
       toArch: () => { if (it.qty === 0) this.setState({ lArchDlg: { ids: [it.id], from: 'card' } }) },
       unarch: () => this.setState((st) => ({ lItems: st.lItems.map((y) => (y.id === it.id ? { ...y, arch: null } : y)), lItemOk: 'Позицію повернуто з архіву.' })), onShelf: set('shelf'), onManual: set('manual'),
@@ -6407,7 +6429,7 @@ class Component extends DCLogic {
     const { shown, pg } = this.lPager('receipts', all.length, 20, 'Це всі приходи з 01.12, коли склад перенесли з програми.')
     const rows = all.slice(0, shown).map((r) => {
       const sup = s.lSups.find((x) => x.id === r.sup)
-      return { no: '№ ' + r.id, date: r.date, sup: sup ? sup.name : '—', inv: r.inv, lines: pl(r.lines.length, ['позиція', 'позиції', 'позицій']), sum: uah2(this.lRcSum(r)),
+      return { no: '№ ' + r.id, date: r.date, sup: sup ? sup.name : '—', inv: r.inv || '—', lines: pl(r.lines.length, ['позиція', 'позиції', 'позицій']), sum: uah2(this.lRcSum(r)),
         stLabel: r.state === 'posted' ? 'Проведено' : 'Скасовано', stTone: r.state === 'posted' ? 'best-date' : 'analog', open: () => this.go('receipt', r.id) }
     })
     return { rows, pg, has: rows.length > 0, none: rows.length === 0, add: () => this.go('receipt', 'new') }
@@ -6427,7 +6449,7 @@ class Component extends DCLogic {
     const ref = s.lRcRefuse && s.lRcRefuse.id === r.id ? s.lRcRefuse : null
     return {
       isNew: false, isView: true, title: 'Прихід № ' + r.id, back: () => this.go('receipts'),
-      info: [{ k: 'Постачальник', v: sup ? sup.name : '—' }, { k: '№ накладної', v: r.inv }, { k: 'Дата', v: r.date }, { k: 'Ціни вводили в', v: r.unit === 'EUR' ? '€ (суми — у гривні на день приходу)' : '₴' }, { k: 'Провів', v: r.who }],
+      info: [{ k: 'Постачальник', v: sup ? sup.name : '—' }, { k: '№ накладної', v: r.inv || '—' }, { k: 'Дата', v: r.date }, { k: 'Ціни вводили в', v: r.unit === 'EUR' ? '€ (суми — у гривні на день приходу)' : '₴' }, { k: 'Провів', v: r.who }],
       stLabel: r.state === 'posted' ? 'Проведено' : 'Скасовано', stTone: r.state === 'posted' ? 'best-date' : 'analog',
       lines, total: uah2(this.lRcSum(r)), canCancel: r.state === 'posted', cancelled: r.state === 'cancelled',
       ok: s.lRcOk, hasOk: !!s.lRcOk, refused: !!ref, refuseLines: ref ? ref.lines.map((t) => ({ t })) : [],
@@ -6447,7 +6469,7 @@ class Component extends DCLogic {
     const setLine = (k, patch) => upd((r) => ({ ...r, lines: r.lines.map((l) => (l.k === k ? { ...l, ...patch } : l)) }))
     const sym = CUR[rc.unit], rate = s.lRate.cur
     const inUnit = (v) => (rc.unit === 'EUR' ? eur2(v) : uah2(v))
-    const errs = { sup: !rc.sup ? 'Оберіть постачальника' : '', inv: !rc.inv.trim() ? 'Вкажіть номер накладної' : '' }
+    const errs = { sup: !rc.sup ? 'Оберіть постачальника' : '', inv: '' }
     let bad = !!(errs.sup || errs.inv)
     const lines = rc.lines.map((l, i) => {
       const it = l.id ? s.lItems.find((x) => x.id === l.id) : null
