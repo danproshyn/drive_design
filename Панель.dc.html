@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><script src="./_runtime/open-from-disk.js" data-key="ee9f9218-41c4-4835-afa4-474774be73aa"></script>
+<head><script src="./_runtime/open-from-disk.js" data-key="5e71715a-3a31-4638-a937-069c98d2e3d6"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
@@ -422,6 +422,15 @@
   [data-codecell] [data-copy] { width: 28px; height: 28px; }
   /* «висяк» — позначка, не проблема: ні бурштину, ні червоного, ні сірої заливки «без деталі». */
   [data-stuck] { display: flex; align-items: center; gap: 3px; width: max-content; margin-top: 3px; padding: 0 6px 0 5px; border: 1px solid var(--ink-700); border-radius: var(--radius-sm); background: var(--surface); font-size: var(--text-2xs); font-weight: 600; line-height: 18px; letter-spacing: .01em; color: var(--ink-800); white-space: nowrap; }
+  /* Посилання на картку позиції: видно як посилання й без наведення; відкривається в новій вкладці. */
+  [data-itemlink] { display: inline-grid; gap: 2px; color: var(--text-strong); text-decoration: underline; text-decoration-color: var(--ink-300); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: var(--transition-colors); }
+  [data-itemlink][data-inline] { display: inline; }
+  [data-itemlink]:hover { color: var(--text-action, var(--red-600)); text-decoration-color: currentColor; }
+  [data-itemlink]:focus-visible { outline: 2px solid var(--red-500); outline-offset: 2px; border-radius: 2px; }
+  [data-cur] { display: block; margin-top: 4px; font-size: var(--text-2xs); line-height: 1.35; color: var(--text-muted); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  [data-under] { margin-top: 2px; text-align: right; white-space: normal; }
+  [data-warnline] { margin: 2px 0 0; font-size: var(--text-xs); font-weight: 500; line-height: 1.35; color: var(--warning, var(--amber-600)); text-align: right; }
+  [data-qhint][data-wide] { display: block; max-width: 160px; margin-left: auto; white-space: normal; text-align: right; }
   [data-gline] { display: block; margin-top: 2px; font-size: var(--text-2xs); color: var(--text-muted); }
   [data-cbx] { width: 18px; height: 18px; margin: 0; accent-color: var(--ink-800); cursor: pointer; vertical-align: middle; }
   [data-lt] tr[data-sel="true"] td { background: var(--surface-sunken); }
@@ -2230,7 +2239,6 @@
                     </sc-if>
                   </div>
                 </sc-if>
-                <p data-sub="" style="font-size:var(--text-xs)">Пошук і фільтри діють на весь склад, а не лише на показані рядки. Після картки позиції список повертається туди, де ви були. Ціни зберігаються в євро (під кожною ціною, дрібно) і показуються в гривні за поточним курсом: змінився курс — змінилися й гривневі ціни. Роздрібна — ціна продавця, але не дорожче за найдешевшого постачальника, доки її не задано вручну.</p>
               </sc-if>
 
               <sc-if value="{{ lg.st.none }}" hint-placeholder-val="{{ false }}">
@@ -2531,6 +2539,12 @@
                 <p data-sub="">Прихід збільшує кількість і оновлює вхідну ціну. Скасувати можна, поки товар із нього не продано й не зарезервовано.</p>
                 <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="dark" icon="plus" onClick="{{ lg.rl.add }}" hint-size="auto,44px">Новий прихід</x-import>
               </div>
+              <sc-if value="{{ lg.rl.hasOk }}" hint-placeholder-val="{{ false }}">
+                <p data-ok-line="">
+                  <span><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="circle-check" size="16" hint-size="16px,16px"></x-import></span>
+                  <span>{{ lg.rl.ok }}</span>
+                </p>
+              </sc-if>
               <sc-if value="{{ lg.rl.has }}" hint-placeholder-val="{{ true }}">
                 <div data-t="" style="--cols: 72px 96px minmax(0,1.3fr) minmax(0,1fr) 96px 120px 112px 16px">
                   <div data-th=""><span>№</span><span>Дата</span><span>Постачальник</span><span>Накладна</span><span>Рядків</span><span data-end="">Сума</span><span>Стан</span><span></span></div>
@@ -2580,7 +2594,7 @@
                 </button>
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)">
                   <h1 class="ds-section-title" style="margin:0">{{ lg.rc.title }}</h1>
-                  <sc-if value="{{ lg.rc.isView }}" hint-placeholder-val="{{ false }}">
+                  <sc-if value="{{ lg.rc.showBadge }}" hint-placeholder-val="{{ false }}">
                     <x-import component-from-global-scope="DesignSystem_d7c4f4.Badge" tone="{{ lg.rc.stTone }}" hint-size="90px,22px">{{ lg.rc.stLabel }}</x-import>
                   </sc-if>
                 </div>
@@ -2588,6 +2602,15 @@
 
               <sc-if value="{{ lg.rc.isNew }}" hint-placeholder-val="{{ true }}">
                 <div style="display:grid;gap:var(--space-6)">
+                  <sc-if value="{{ lg.rc.hasOk }}" hint-placeholder-val="{{ false }}">
+                <p data-ok-line="">
+                  <span><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="circle-check" size="16" hint-size="16px,16px"></x-import></span>
+                  <span>{{ lg.rc.ok }}</span>
+                </p>
+              </sc-if>
+                  <sc-if value="{{ lg.rc.isEditMode }}" hint-placeholder-val="{{ false }}">
+                    <x-import component-from-global-scope="DesignSystem_d7c4f4.Notice" icon="pencil" hint-size="100%,56px">Прихід уже проведено. Склад і ціни зміняться лише після «Провести зміни».</x-import>
+                  </sc-if>
                   <div data-box="">
                     <div style="display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));align-items:start">
                       <div class="ds-field">
@@ -2635,7 +2658,7 @@
                     <h2 class="t-eyebrow" data-h2="">Рядки</h2>
                     <div data-tw="" style="overflow:visible">
                       <table data-lt="" style="min-width:880px">
-                        <thead><tr><th style="width:28px">№</th><th>Позиція</th><th data-r="" style="width:96px">Кількість</th><th data-r="" style="width:120px">Вхідна, {{ lg.rc.sym }}</th><th data-r="" style="width:140px">Ціна продавця, {{ lg.rc.sym }}</th><th data-r="" style="width:104px">Сума</th><th style="width:44px"></th></tr></thead>
+                        <thead><tr><th style="width:28px">№</th><th>Позиція</th><th data-r="" style="width:96px">Кількість</th><th data-r="" style="width:128px">Вхідна, {{ lg.rc.colU }}</th><th data-r="" style="width:140px">Ціна продавця, {{ lg.rc.colU }}</th><th data-r="" style="width:112px">Сума, {{ lg.rc.colU }}</th><th style="width:44px"></th></tr></thead>
                         <tbody>
                           <sc-for list="{{ lg.rc.lines }}" as="l" hint-placeholder-count="2">
                             <tr data-bad="{{ l.bad }}">
@@ -2658,13 +2681,11 @@
                                 <sc-if value="{{ l.hasItem }}" hint-placeholder-val="{{ false }}">
                                   <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3)">
                                     <span style="display:grid;gap:2px;min-width:0">
-                                      <span class="t-mono" style="font-size:var(--text-xs);color:var(--text-strong)">{{ l.itCode }}</span>
-                                      <span style="font-size:var(--text-sm);color:var(--text-strong)">{{ l.itName }}</span>
+                                      <a href="{{ l.itHref }}" target="_blank" rel="noopener" data-itemlink="" title="Відкрити картку позиції в новій вкладці"><span class="t-mono" style="font-size:var(--text-xs)">{{ l.itCode }}</span><span style="font-size:var(--text-sm)">{{ l.itName }}</span></a>
                                       <span style="font-size:var(--text-xs);color:var(--text-muted)">{{ l.itNow }}</span>
                                       <sc-if value="{{ l.archNote }}" hint-placeholder-val="{{ false }}"><span data-archline=""><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="archive-restore" size="13" hint-size="13px,13px"></x-import>{{ l.archNote }}</span></sc-if>
-                                      <sc-if value="{{ l.curWarn }}" hint-placeholder-val="{{ false }}"><span data-staff="" style="font-weight:500">{{ l.curWarn }}</span></sc-if>
                                     </span>
-                                    <button type="button" data-tbtn="muted" onClick="{{ l.change }}">Змінити</button>
+                                    <button type="button" data-tbtn="muted" disabled="{{ l.locked }}" title="{{ l.lockHint }}" onClick="{{ l.change }}">Змінити</button>
                                   </div>
                                 </sc-if>
                                 <sc-if value="{{ l.isNew }}" hint-placeholder-val="{{ false }}">
@@ -2705,19 +2726,23 @@
                                   <input type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off" aria-label="{{ l.qs.label }}" value="{{ l.qs.v }}" onChange="{{ l.qs.on }}" onKeyDown="{{ l.qs.key }}">
                                   <button type="button" tabIndex="-1" aria-label="Збільшити кількість" disabled="{{ l.qs.incOff }}" onClick="{{ l.qs.inc }}"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="plus" size="14" hint-size="14px,14px"></x-import></button>
                                 </div>
+                                <sc-if value="{{ l.qHint }}" hint-placeholder-val="{{ false }}"><span data-qhint="{{ l.qTone }}" data-wide="" role="status">{{ l.qHint }}</span></sc-if>
                                 <sc-if value="{{ l.eQty }}" hint-placeholder-val="{{ false }}"><p data-err-line="" style="white-space:normal">{{ l.eQty }}</p></sc-if>
                               </td>
                               <td data-r="" style="vertical-align:top">
-                                <input class="ds-input" data-num="" aria-label="Вхідна ціна" inputMode="decimal" value="{{ l.buy }}" onChange="{{ l.onBuy }}" style="width:104px;text-align:right">
-                                <sc-if value="{{ l.eBuy }}" hint-placeholder-val="{{ false }}"><p data-err-line="" style="white-space:normal">{{ l.eBuy }}</p></sc-if>
+                                <input class="ds-input" data-num="" aria-label="Вхідна ціна" inputMode="decimal" value="{{ l.buy }}" onChange="{{ l.onBuy }}" onBlur="{{ l.onBuyBlur }}" style="width:112px;text-align:right">
+                                <sc-if value="{{ l.curBuy }}" hint-placeholder-val="{{ false }}"><span data-cur="">{{ l.curBuy }}</span></sc-if>
+                                <sc-if value="{{ l.eBuy }}" hint-placeholder-val="{{ false }}"><p data-err-line="" data-under="">{{ l.eBuy }}</p></sc-if>
+                                <sc-if value="{{ l.buyNote }}" hint-placeholder-val="{{ false }}"><p data-warnline="">{{ l.buyNote }}</p></sc-if>
                               </td>
                               <td data-r="" style="vertical-align:top">
-                                <input class="ds-input" data-num="" aria-label="Ціна продавця" inputMode="decimal" placeholder="{{ l.shelfPh }}" value="{{ l.shelf }}" onChange="{{ l.onShelf }}" style="width:120px;text-align:right">
-                                <sc-if value="{{ l.eShelf }}" hint-placeholder-val="{{ false }}"><p data-err-line="">{{ l.eShelf }}</p></sc-if>
+                                <input class="ds-input" data-num="" aria-label="Ціна продавця" inputMode="decimal" placeholder="{{ l.shelfPh }}" value="{{ l.shelf }}" onChange="{{ l.onShelf }}" style="width:124px;text-align:right">
+                                <sc-if value="{{ l.curShelf }}" hint-placeholder-val="{{ false }}"><span data-cur="">{{ l.curShelf }}</span></sc-if>
+                                <sc-if value="{{ l.eShelf }}" hint-placeholder-val="{{ false }}"><p data-err-line="" data-under="">{{ l.eShelf }}</p></sc-if>
                               </td>
                               <td data-r="" style="vertical-align:top;padding-top:18px"><span data-strong="">{{ l.sum }}</span></td>
                               <td style="vertical-align:top">
-                                <x-import component-from-global-scope="DesignSystem_d7c4f4.IconButton" icon="trash-2" label="Прибрати рядок" onClick="{{ l.remove }}" hint-size="44px,44px"></x-import>
+                                <span title="{{ l.lockHint }}" style="display:inline-flex"><x-import component-from-global-scope="DesignSystem_d7c4f4.IconButton" icon="trash-2" label="Прибрати рядок" disabled="{{ l.locked }}" onClick="{{ l.remove }}" hint-size="44px,44px"></x-import></span>
                               </td>
                             </tr>
                           </sc-for>
@@ -2731,15 +2756,23 @@
                       </button>
                       <span style="font-size:var(--text-sm);color:var(--text-muted)">Разом <b data-num="" style="margin-left:6px;font-size:var(--text-lg);color:var(--text-strong)">{{ lg.rc.total }}</b></span>
                     </div>
-                    <p data-sub="" style="font-size:var(--text-xs)">Порожня «Ціна продавця» лишає ціну позиції як є. Нова позиція без неї зберігається, але на сайт не потрапляє, доки ціни немає.</p>
+                    <p data-sub="" style="font-size:var(--text-xs)">Порожня «Вхідна» або «Ціна продавця» лишає ціну позиції як є. Нова позиція без ціни продавця зберігається, але на сайт не потрапляє, доки ціни немає.</p>
                   </section>
                   <div data-savebar="">
-                    <span style="font-size:var(--text-sm);color:var(--text-strong)">
+                    <span style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-4);font-size:var(--text-sm);color:var(--text-strong)">
+                      <sc-if value="{{ lg.rc.isDraftMode }}" hint-placeholder-val="{{ false }}"><button type="button" data-tbtn="muted" onClick="{{ lg.rc.delDraft }}">Видалити чернетку</button></sc-if>
                       <sc-if value="{{ lg.rc.showBad }}" hint-placeholder-val="{{ false }}"><span style="color:var(--danger);font-weight:500">Виправте позначені поля — прихід не проведено</span></sc-if>
+                      <sc-if value="{{ lg.rc.noBuyNote }}" hint-placeholder-val="{{ false }}"><span data-warnline="" style="margin:0">{{ lg.rc.noBuyNote }}</span></sc-if>
                     </span>
                     <div data-actions="">
-                      <button type="button" data-tbtn="muted" onClick="{{ lg.rc.back }}">Скасувати</button>
-                      <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="dark" onClick="{{ lg.rc.post }}" hint-size="auto,44px">Провести</x-import>
+                      <sc-if value="{{ lg.rc.notEditMode }}" hint-placeholder-val="{{ true }}">
+                        <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="secondary" onClick="{{ lg.rc.saveDraft }}" hint-size="auto,44px">Зберегти чернетку</x-import>
+                        <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="dark" onClick="{{ lg.rc.post }}" hint-size="auto,44px">Провести</x-import>
+                      </sc-if>
+                      <sc-if value="{{ lg.rc.isEditMode }}" hint-placeholder-val="{{ false }}">
+                        <button type="button" data-tbtn="muted" onClick="{{ lg.rc.cancelEdit }}">Відмінити зміни</button>
+                        <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="dark" disabled="{{ lg.rc.unchanged }}" onClick="{{ lg.rc.postChanges }}" hint-size="auto,44px">Провести зміни</x-import>
+                      </sc-if>
                     </div>
                   </div>
                 </div>
@@ -2762,14 +2795,14 @@
                   </div>
                   <div data-tw="">
                     <table data-lt="" style="min-width:720px">
-                      <thead><tr><th>Код</th><th>Виробник</th><th>Назва</th><th data-r="">Кількість</th><th data-r="">Вхідна, ₴</th><th data-r="">Сума, ₴</th></tr></thead>
+                      <thead><tr><th>Код</th><th>Виробник</th><th>Назва</th><th data-r="">Кількість</th><th data-r="">Вхідна, грн</th><th data-r="">Сума, грн</th></tr></thead>
                       <tbody>
                         <sc-for list="{{ lg.rc.lines }}" as="l" hint-placeholder-count="3">
                           <tr>
-                            <td class="t-mono" style="font-size:var(--text-xs)">{{ l.code }}</td>
+                            <td><a href="{{ l.href }}" target="_blank" rel="noopener" data-itemlink="" class="t-mono" style="font-size:var(--text-xs)">{{ l.code }}</a></td>
                             <td>{{ l.brand }}</td>
                             <td data-wrap="">
-                              <span style="color:var(--text-strong)">{{ l.name }}</span>
+                              <a href="{{ l.href }}" target="_blank" rel="noopener" data-itemlink="">{{ l.name }}</a>
                               <sc-if value="{{ l.noPrice }}" hint-placeholder-val="{{ false }}">
                                 <span style="display:block;margin-top:4px"><x-import component-from-global-scope="DesignSystem_d7c4f4.Badge" tone="staff" icon="eye-off" hint-size="auto,22px">не на сайті — немає ціни</x-import></span>
                               </sc-if>
@@ -2796,9 +2829,12 @@
                   </sc-if>
                   <sc-if value="{{ lg.rc.canCancel }}" hint-placeholder-val="{{ true }}">
                     <div data-actions="" style="padding-top:var(--space-4);border-top:1px solid var(--line)">
+                      <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="secondary" icon="pencil" onClick="{{ lg.rc.edit }}" hint-size="auto,44px">Редагувати</x-import>
                       <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="secondary" icon="undo-2" onClick="{{ lg.rc.cancel }}" hint-size="auto,44px">Скасувати прихід</x-import>
-                      <span data-sub="" style="font-size:var(--text-xs)">Проведений прихід не редагується. Помилку виправляють скасуванням і новим приходом.</span>
                     </div>
+                  </sc-if>
+                  <sc-if value="{{ lg.rc.cancelled }}" hint-placeholder-val="{{ false }}">
+                    <x-import component-from-global-scope="DesignSystem_d7c4f4.Notice" icon="lock" hint-size="100%,56px">Скасований прихід не редагують.</x-import>
                   </sc-if>
                 </div>
               </sc-if>
@@ -2844,8 +2880,7 @@
                             <tr data-bad="{{ l.bad }}">
                               <td data-wrap="">
                                 <span style="display:grid;gap:2px">
-                                  <span class="t-mono" style="font-size:var(--text-xs);color:var(--text-strong)">{{ l.code }}</span>
-                                  <span style="color:var(--text-strong)">{{ l.name }}</span>
+                                  <a href="{{ l.href }}" target="_blank" rel="noopener" data-itemlink="" title="Відкрити картку позиції в новій вкладці"><span class="t-mono" style="font-size:var(--text-xs)">{{ l.code }}</span><span>{{ l.name }}</span></a>
                                   <span style="font-size:var(--text-xs);color:var(--text-muted)">{{ l.free }}</span>
                                 </span>
                               </td>
@@ -2933,7 +2968,7 @@
                             <div style="display:grid;gap:var(--space-2);padding:var(--space-2) var(--space-5) var(--space-4) 46px;background:var(--surface-sunken);border-top:1px solid var(--line-subtle)">
                               <sc-for list="{{ x.lines }}" as="l" hint-placeholder-count="1">
                                 <div style="display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;gap:var(--space-3);font-size:var(--text-sm)">
-                                  <span style="min-width:0"><span class="t-mono" style="font-size:var(--text-xs)">{{ l.code }}</span> · {{ l.name }}</span>
+                                  <span style="min-width:0"><a href="{{ l.href }}" target="_blank" rel="noopener" data-itemlink="" data-inline=""><span class="t-mono" style="font-size:var(--text-xs)">{{ l.code }}</span> · {{ l.name }}</a></span>
                                   <span data-num="" style="color:var(--text-muted)">{{ l.qp }}</span>
                                   <span data-num="" data-strong="">{{ l.sum }}</span>
                                 </div>
@@ -3053,13 +3088,15 @@
                   <span>{{ lg.dc.ok }}</span>
                 </p>
               </sc-if>
-              <sc-if value="{{ lg.dc.ro }}" hint-placeholder-val="{{ false }}">
-                <x-import component-from-global-scope="DesignSystem_d7c4f4.Notice" icon="lock" hint-size="100%,56px">Проведену чи скасовану накладну не редагують. Щоб змінити, скасуйте її й створіть нову.</x-import>
+              <sc-if value="{{ lg.dc.isCancelled }}" hint-placeholder-val="{{ false }}">
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Notice" icon="lock" hint-size="100%,56px">Скасовану накладну не редагують.</x-import>
+              </sc-if>
+              <sc-if value="{{ lg.dc.editPosted }}" hint-placeholder-val="{{ false }}">
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Notice" icon="pencil" hint-size="100%,56px">Накладну вже проведено. Склад зміниться лише після «Провести зміни».</x-import>
               </sc-if>
 
               <div data-box="">
                 <div data-fg="">
-                  <x-import component-from-global-scope="DesignSystem_d7c4f4.TextField" label="№" inputMode="numeric" value="{{ lg.dc.no }}" onChange="{{ lg.dc.onNo }}" error="{{ lg.dc.eNo }}" disabled="{{ lg.dc.ro }}" hint-size="100%,72px"></x-import>
                   <x-import component-from-global-scope="DesignSystem_d7c4f4.TextField" label="Дата" inputMode="numeric" value="{{ lg.dc.date }}" onChange="{{ lg.dc.onDate }}" disabled="{{ lg.dc.ro }}" hint-size="100%,72px"></x-import>
                 </div>
                 <div data-fg2="">
@@ -3130,6 +3167,9 @@
                   <h2 class="t-eyebrow" data-h2="">Рядки</h2>
                   <span data-sub="" style="font-size:var(--text-xs)">«Зі складу» списує товар, коли накладну проведено. «З номенклатури» склад не змінює.</span>
                 </div>
+                <sc-if value="{{ lg.dc.refusedEdit }}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="DesignSystem_d7c4f4.Notice" tone="danger" hint-size="100%,64px">Зміни не проведено: у рядках зі складу більше, ніж вільно. Зменште кількість або замініть рядок на номенклатуру.</x-import>
+                </sc-if>
                 <sc-if value="{{ lg.dc.refused }}" hint-placeholder-val="{{ false }}">
                   <x-import component-from-global-scope="DesignSystem_d7c4f4.Notice" tone="danger" hint-size="100%,64px">Накладну не проведено: у рядках зі складу більше, ніж вільно. Зменште кількість або замініть рядок на номенклатуру.</x-import>
                 </sc-if>
@@ -3145,10 +3185,14 @@
                           <tr data-bad="{{ l.over }}">
                             <td style="color:var(--text-muted)">{{ l.n }}</td>
                             <td><x-import component-from-global-scope="DesignSystem_d7c4f4.Badge" tone="{{ l.srcTone }}" hint-size="auto,22px">{{ l.src }}</x-import></td>
-                            <td class="t-mono" style="font-size:var(--text-xs)">{{ l.code }}</td>
+                            <td>
+                              <sc-if value="{{ l.isStock }}" hint-placeholder-val="{{ true }}"><a href="{{ l.href }}" target="_blank" rel="noopener" data-itemlink="" class="t-mono" style="font-size:var(--text-xs)">{{ l.code }}</a></sc-if>
+                              <sc-if value="{{ l.isNom }}" hint-placeholder-val="{{ false }}"><span class="t-mono" style="font-size:var(--text-xs)">{{ l.code }}</span></sc-if>
+                            </td>
                             <td data-wrap="">
                               <span style="display:grid;gap:2px">
-                                <span style="color:var(--text-strong)">{{ l.name }}</span>
+                                <sc-if value="{{ l.isStock }}" hint-placeholder-val="{{ true }}"><a href="{{ l.href }}" target="_blank" rel="noopener" data-itemlink="">{{ l.name }}</a></sc-if>
+                                <sc-if value="{{ l.isNom }}" hint-placeholder-val="{{ false }}"><span style="color:var(--text-strong)">{{ l.name }}</span></sc-if>
                                 <span style="font-size:var(--text-xs);color:var(--text-muted)">{{ l.hint }}</span>
                                 <sc-if value="{{ l.err }}" hint-placeholder-val="{{ false }}"><span data-err-line="" role="alert">{{ l.err }}</span></sc-if>
                               </span>
@@ -3247,17 +3291,30 @@
                 <sc-if value="{{ lg.dc.canInvoice }}" hint-placeholder-val="{{ false }}">
                   <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="dark" icon="file-output" onClick="{{ lg.dc.toInvoice }}" hint-size="auto,44px">Накладна з рахунку</x-import>
                 </sc-if>
+                <sc-if value="{{ lg.dc.canEdit }}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="secondary" icon="pencil" onClick="{{ lg.dc.edit }}" hint-size="auto,44px">Редагувати</x-import>
+                </sc-if>
                 <sc-if value="{{ lg.dc.canCancel }}" hint-placeholder-val="{{ false }}">
-                  <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="secondary" icon="undo-2" onClick="{{ lg.dc.cancel }}" hint-size="auto,44px">Скасувати</x-import>
+                  <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="secondary" icon="undo-2" onClick="{{ lg.dc.cancel }}" hint-size="auto,44px">Скасувати накладну</x-import>
                 </sc-if>
                 <sc-if value="{{ lg.dc.canPrint }}" hint-placeholder-val="{{ true }}">
-                  <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="secondary" icon="printer" onClick="{{ lg.dc.print }}" hint-size="auto,44px">Друк</x-import>
+                  <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="secondary" icon="printer" disabled="{{ lg.dc.printOff }}" onClick="{{ lg.dc.print }}" hint-size="auto,44px">Друк</x-import>
+                  <sc-if value="{{ lg.dc.printOff }}" hint-placeholder-val="{{ false }}"><span data-sub="" style="font-size:var(--text-xs)">Проведіть зміни, щоб надрукувати документ.</span></sc-if>
                 </sc-if>
                 <sc-if value="{{ lg.dc.canDelete }}" hint-placeholder-val="{{ false }}">
                   <button type="button" data-tbtn="muted" onClick="{{ lg.dc.del }}" style="margin-left:auto">Видалити документ</button>
                 </sc-if>
               </div>
 
+              <sc-if value="{{ lg.dc.editPosted }}" hint-placeholder-val="{{ false }}">
+                <div data-savebar="">
+                  <span style="font-size:var(--text-sm);color:var(--text-strong)"><sc-if value="{{ lg.dc.changed }}" hint-placeholder-val="{{ false }}">Є непроведені зміни</sc-if></span>
+                  <div data-actions="">
+                    <button type="button" data-tbtn="muted" onClick="{{ lg.dc.cancelEdit }}">Відмінити зміни</button>
+                    <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="dark" disabled="{{ lg.dc.unchanged }}" onClick="{{ lg.dc.postChanges }}" hint-size="auto,44px">Провести зміни</x-import>
+                  </div>
+                </div>
+              </sc-if>
               <sc-if value="{{ lg.dc.dirty }}" hint-placeholder-val="{{ false }}">
                 <div data-savebar="">
                   <span style="font-size:var(--text-sm);color:var(--text-strong)">Є незбережені зміни</span>
@@ -3763,8 +3820,8 @@
                 <h2 id="dlg-del-t" class="ds-section-title" style="margin:0;font-size:var(--display-xs)">{{ lg.dd.title }}</h2>
                 <p data-sub="" style="font-size:var(--text-md)">{{ lg.dd.text }}</p>
                 <div data-actions="" style="justify-content:flex-end">
-                  <button type="button" data-tbtn="muted" onClick="{{ lg.dd.close }}">Не видаляти</button>
-                  <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="primary" icon="trash-2" onClick="{{ lg.dd.confirm }}" hint-size="auto,44px">Видалити</x-import>
+                  <button type="button" data-tbtn="muted" onClick="{{ lg.dd.close }}">{{ lg.dd.no }}</button>
+                  <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="primary" icon="{{ lg.dd.icon }}" onClick="{{ lg.dd.confirm }}" hint-size="auto,44px">{{ lg.dd.yes }}</x-import>
                 </div>
               </div>
             </div>
@@ -4685,7 +4742,7 @@ const toEuroItem = (it) => {
   return { ...rest, buyE: buy == null ? null : r4(buy * k), shelfE: shelf == null ? null : r4(shelf * k), manualE: manual == null ? null : r4(manual / L_MIG_RATE) }
 }
 /* Прихід лишається в гривні, як був на день проведення; unit — у чому вводили ціни рядків. */
-const rcNorm = (r) => (r.cur === 'EUR' ? { ...r, cur: undefined, unit: 'EUR', lines: r.lines.map((l) => ({ ...l, buy: r2(l.buy * L_MIG_RATE) })) } : { ...r, cur: undefined, unit: r.unit || 'UAH' })
+const rcNorm = (r) => (r.cur === 'EUR' ? { ...r, cur: undefined, unit: 'EUR', lines: r.lines.map((l) => ({ ...l, buy: l.buy == null ? null : r2(l.buy * L_MIG_RATE) })) } : { ...r, cur: undefined, unit: r.unit || 'UAH' })
 const L_BRANDS = ['ATE', 'BANDO', 'BOSCH', 'BREMBO', 'CASTROL', 'DAYCO', 'FEBI BILSTEIN', 'FILTRON', 'GATES', 'HENGST', 'INA', 'KAMOKA', 'LEMFÖRDER', 'MAHLE', 'MANN-FILTER', 'NGK', 'SACHS', 'SKF', 'TRW', 'VALEO']
 const L_PARTS = [
   { brand: 'GATES', art: '6PK1070', name: 'Ремінь поліклиновий' },
@@ -4706,15 +4763,15 @@ const P = (i) => ({ ...L_PARTS[i] })
 /* sup — найдешевший постачальник цієї деталі, ₴; null — постачальники її не мають. */
 const L_ITEMS = [
   { id: 1, code: 'DR-6PK1070', brand: 'Gates', name: 'Ремінь 6PK1070', qty: 4, res: 1, resRef: 'замовлення № 1047', cur: 'UAH', buy: 372, shelf: 486, manual: null, part: P(0), sup: 512, note: 'Замовляти під номером 2032365', repl: 'DAYCO 6PK1070, CONTITECH 6PK1070' },
-  { id: 2, code: 'DR-HU719/7X', brand: 'Mann', name: 'Фільтр масляний HU719/7x', qty: 6, res: 0, cur: 'UAH', buy: 176, shelf: 250, manual: null, part: P(3), sup: 231, note: '', repl: 'OX 388D, W 719/30' },
+  { id: 2, code: 'DR-HU719/7X', brand: 'Mann', name: 'Фільтр масляний HU719/7x', qty: 6, res: 0, cur: 'UAH', buy: 176, shelf: 250, manual: null, part: P(3), sup: 231, note: '', repl: 'OX 388D, W 719/30', auto: { kind: 'vipro', e: 262 / 51 } },
   { id: 3, code: 'DR-15669A', brand: 'Castrol', name: 'Олива EDGE 5W-30 LL 4 л', qty: 9, res: 2, resRef: 'замовлення № 1041, 1046', cur: 'EUR', buy: 22.8, shelf: 30.5, manual: null, part: P(9), sup: 1540, note: 'Полиця 3, нижня' },
   { id: 4, code: 'DR-0986452041', brand: 'Bosch', name: 'Фільтр масляний 0986452041', qty: 3, res: 0, cur: 'UAH', buy: 198, shelf: 284, manual: 299, part: P(5), sup: 290, note: '', repl: 'W 712/75, OC 90' },
   { id: 5, code: 'DR-BKR6EIX11', brand: 'NGK', name: 'Свічка іридієва BKR6EIX-11', qty: 12, res: 0, cur: 'UAH', buy: 260, shelf: 348, manual: null, part: P(6), sup: null, note: '', repl: 'FR7DPP33, FR7KPP33U, ILZKR7B11, PFR7S8EG, IK20TT, VK20, 0242236565' },
   { id: 6, code: 'DR-GDB1550', brand: 'TRW', name: 'Колодки передні GDB1550', qty: 2, res: 0, cur: 'EUR', buy: 21.4, shelf: 26, manual: null, part: P(10), sup: 1180, note: '', repl: 'FDB1617, 13.0460-7184.2, 0 986 424 707' },
-  { id: 7, code: 'DR-34781', brand: 'Febi', name: 'Натягувач ременя 34781', qty: 2, res: 1, resRef: 'замовлення № 1044', cur: 'UAH', buy: 1210, shelf: 1180, manual: null, part: P(7), sup: 1620, note: 'Старий прайс, перевірити', stuck: true },
-  { id: 8, code: 'DR-ATE58022', brand: 'ATE', name: 'Рідина гальмівна DOT 4 1 л', qty: 0, res: 0, cur: 'UAH', buy: 268, shelf: 356, manual: null, part: P(8), sup: 360, note: '', stuck: true },
+  { id: 7, code: 'DR-34781', brand: 'Febi', name: 'Натягувач ременя 34781', qty: 2, res: 1, resRef: 'замовлення № 1044', cur: 'UAH', buy: 1210, shelf: 1180, manual: null, part: P(7), sup: 1620, note: 'Старий прайс, перевірити', stuck: true, auto: { kind: 'stuckSup', e: 1310 / 51 } },
+  { id: 8, code: 'DR-ATE58022', brand: 'ATE', name: 'Рідина гальмівна DOT 4 1 л', qty: 0, res: 0, cur: 'UAH', buy: 268, shelf: 356, manual: null, part: P(8), sup: 360, note: '', stuck: true, auto: { kind: 'stuckSgn', e: 349 / 51 } },
   { id: 9, code: 'DR-K015607XS', brand: 'Gates', name: 'Комплект ГРМ K015607XS', qty: 1, res: 0, cur: 'UAH', buy: 3480, shelf: null, manual: 3300, part: P(2), sup: 4120, note: '', stuck: true },
-  { id: 10, code: 'DR-575056', brand: 'Valeo', name: 'Помпа водяна 575056', qty: 2, res: 0, cur: 'UAH', buy: 1740, shelf: 2380, manual: null, part: null, sup: null, note: 'У програмі: код VA-506713, бренд VALEO; обʼєднано з карткою 60584 (1 шт.), полиця 4, верхній ряд', stuck: true },
+  { id: 10, code: 'DR-575056', brand: 'Valeo', name: 'Помпа водяна 575056', qty: 2, res: 0, cur: 'UAH', buy: 1740, shelf: 2380, manual: null, part: null, sup: null, note: 'У програмі: код VA-506713, бренд VALEO; обʼєднано з карткою 60584 (1 шт.), полиця 4, верхній ряд', stuck: true, auto: { kind: 'stuckVipro', e: 2150 / 51 } },
   { id: 11, code: 'DR-7700500155', brand: 'Renault', name: 'Фільтр паливний Renault', qty: 3, res: 0, cur: 'UAH', buy: 520, shelf: 690, manual: null, part: null, sup: null, note: 'Оригінал з розборки' },
   { id: 12, code: 'DR-BRT2108', brand: 'БРТ', name: 'Пильовик ШРУСа 2108', qty: 14, res: 0, cur: 'UAH', buy: 48, shelf: 85, manual: null, part: null, sup: null, note: 'Обʼєднано з карткою 60584 (1 шт.)' },
   { id: 14, code: 'DR-QB1091263', brand: 'Quick Brake', name: 'Трубка гальмівна 1263', qty: 0, res: 0, cur: 'UAH', buy: 96, shelf: 140, manual: null, part: null, sup: null, note: 'У програмі: код QB109-1263, бренд QUICK BRAKE', repl: 'QB 109-1263, 33.12.63', arch: '05.12.2026', stuck: true },
@@ -4807,6 +4864,11 @@ const L_SUPS = [
   { id: 4, name: 'ФОП Гончар В. П.', phone: '+380 50 341 77 19', note: 'Розборка, оригінал' }
 ]
 const L_RECEIPTS = [
+  { id: 36, date: '10.12.2026', sup: null, inv: '', cur: 'UAH', state: 'draft', who: 'Олена Кравець', lines: [],
+    form: { key: 36, sup: '', inv: '', date: '10.12.2026', unit: 'UAH', addSup: false, supName: '', tried: false, focus: null, lines: [
+      { k: 3601, id: 4, q: '', isNew: false, code: '', brand: '', name: '', qty: '3', buy: '198', shelf: '', sub: null, gq: null, orig: 0, buyLeft: false },
+      { k: 3602, id: 11, q: '', isNew: false, code: '', brand: '', name: '', qty: '2', buy: '', shelf: '', sub: null, gq: null, orig: 0, buyLeft: false }] } },
+  { id: 35, date: '10.12.2026', sup: 4, inv: 'Г-0388', cur: 'UAH', state: 'posted', who: 'Віктор Савченко', lines: [{ id: 7, qty: 4, buy: 1210 }, { id: 5, qty: 6, buy: 260 }, { id: 12, qty: 10, buy: null }] },
   { id: 34, date: '09.12.2026', sup: 1, inv: 'ЕЛ-004512', cur: 'UAH', state: 'posted', who: 'Олена Кравець', lines: [{ id: 1, qty: 4, buy: 372 }, { id: 2, qty: 4, buy: 176 }, { id: 13, qty: 3, buy: 140 }] },
   { id: 33, date: '06.12.2026', sup: 2, inv: 'AT-22810', cur: 'EUR', state: 'posted', who: 'Віктор Савченко', lines: [{ id: 3, qty: 6, buy: 22.8 }, { id: 6, qty: 2, buy: 21.4 }] },
   { id: 32, date: '02.12.2026', sup: 3, inv: 'В-1187', cur: 'UAH', state: 'cancelled', who: 'Олена Кравець', lines: [{ id: 5, qty: 10, buy: 260 }] }
@@ -4893,7 +4955,7 @@ const L_HIST = (() => {
 const DOC_LINES_544 = [{ src: 'stock', id: 1, qty: 2, price: 486 }, { src: 'nom', nom: 1, qty: 1, price: 200 }, { src: 'stock', id: 12, qty: 1, price: 73 }]
 const L_DOCS = [
   { id: 8, type: 'inv', no: 545, date: '10.12.2026', buyer: 2, seller: 0, basis: 'Основний договір', state: 'draft', lines: [{ src: 'stock', id: 6, qty: 4, price: 1180 }, { src: 'nom', nom: 7, qty: 4, price: 35 }] },
-  { id: 1, type: 'inv', no: 544, date: '10.12.2026', buyer: 1, seller: 0, basis: 'Основний договір', state: 'draft', lines: DOC_LINES_544 },
+  { id: 1, type: 'inv', no: 544, date: '10.12.2026', buyer: 1, seller: 0, basis: 'Основний договір', state: 'posted', lines: DOC_LINES_544 },
   { id: 2, type: 'bill', no: 97, date: '10.12.2026', buyer: 1, recipient: 1, seller: 0, contract: 'Основний договір', purpose: 'Оплата товару', paid: false, lines: DOC_LINES_544 },
   { id: 3, type: 'inv', no: 543, date: '09.12.2026', buyer: 3, seller: 1, basis: 'Рахунок на оплату № 96 від 08.12.2026', state: 'posted', lines: [{ src: 'stock', id: 5, qty: 6, price: 348 }, { src: 'nom', nom: 9, qty: 4, price: 85 }] },
   { id: 4, type: 'bill', no: 96, date: '08.12.2026', buyer: 3, recipient: 3, seller: 1, contract: 'Договір № 14/2026 від 12.01.2026', purpose: 'Оплата товару', paid: true, lines: [{ src: 'stock', id: 5, qty: 6, price: 348 }, { src: 'nom', nom: 9, qty: 4, price: 85 }] },
@@ -5988,14 +6050,14 @@ class Component extends DCLogic {
       lItems: empty ? [] : [...clone(L_ITEMS).map((it) => ({ ...it, sub: L_SUB_ID(...L_ITEM_SUB[it.id]) })), ...L_GEN].map(toEuroItem),
       lGroups: L_GROUPS_SRC.map((g) => ({ id: g.id, name: g.name, subs: g.subs.map((x) => ({ id: x.id, name: x.name })) })), lNode: 'all', lGOpen: [], lSel: [], lTreeOpen: true, lArch: false, lMoves: moves, lReceipts: empty ? [] : [...clone(L_RECEIPTS), ...L_HIST.receipts].map(rcNorm), lSales: empty ? [] : [...clone(L_SALES), ...L_HIST.sales], lDocs: empty ? [] : [...clone(L_DOCS), ...L_HIST.docs],
       lBuyers: clone(L_BUYERS), lSups: clone(L_SUPS), lNom: [...clone(L_NOM), ...L_HIST.nom], lSellers: clone(L_SELLERS), lRate: this.rateInit(p),
-      lSeq: { item: 100, receipt: 35, sale: 122, inv: 546, bill: 98, nom: 1061, buyer: 10, sup: 10, doc: 20, group: 100, sub: 1000 },
+      lSeq: { item: 100, receipt: 37, sale: 122, inv: 546, bill: 98, nom: 1061, buyer: 10, sup: 10, doc: 20, group: 100, sub: 1000 },
       lq: '', lf: 'all', lSort: 'attn', lShown: L_PAGE, lBasket: empty ? [] : [{ k: 1, id: 1, qty: '3', price: '486' }, { k: 2, id: 7, qty: '2', price: '1180' }],
       lPg: {}, lDays: 3, lPay: 'cash', lSaleOk: '', lOpenSale: 120, lDq: '', lDt: 'all', lDy: '2026', lNoDate: false,
       lRefTab: 'buyers', lRefQ: '', lSellDraft: null, lSellOk: false
     }
   }
   lCardBlank() {
-    return { lDraft: null, lItemOk: '', lLink: null, lLinkQ: '', lNew: null, lQtyDlg: null, lRc: null, lRcOk: '', lRcRefuse: null, lSq: '', lSqHi: 0, lDoc: null, lDocTry: false, lDocOk: '', lAdd: null, lAddQ: '', lNomNew: null, lBuyerNew: null, lDel: null, lRefForm: null, lRateDlg: null, lGq: null, lMoveDlg: null, lGEdit: null, lGDel: null, lGRefuse: null, lSheet: false, lStockOk: '', lArchDlg: null }
+    return { lDraft: null, lItemOk: '', lLink: null, lLinkQ: '', lNew: null, lQtyDlg: null, lRc: null, lRcOk: '', lRcRefuse: null, lSq: '', lSqHi: 0, lDoc: null, lDocTry: false, lDocOk: '', lAdd: null, lAddQ: '', lNomNew: null, lBuyerNew: null, lDel: null, lRefForm: null, lRateDlg: null, lGq: null, lMoveDlg: null, lGEdit: null, lGDel: null, lGRefuse: null, lSheet: false, lStockOk: '', lArchDlg: null, lRcEdit: null, lDocEdit: null, lCf: null }
   }
   rateInit(p) {
     const k = p.eurState ?? 'Автоматичний'
@@ -6063,6 +6125,8 @@ class Component extends DCLogic {
     const buy = it.buyE == null ? null : it.buyE * r, shelf = it.shelfE == null ? null : it.shelfE * r
     if (it.manualE != null) { const m = it.manualE * r; return { v: m, manual: true, capped: false, buy, shelf, below: buy != null && m < buy - 0.005 } }
     if (shelf == null) return { v: null, manual: false, capped: false, buy, shelf, below: false }
+    /* Інші правила автоматичної роздрібної (оновлення 6): VIPro й СГН на avto.pro, висяки. */
+    if (it.auto) return { v: it.auto.e * r, manual: false, capped: false, rule: it.auto.kind, buy, shelf, below: buy != null && shelf < buy - 0.005 }
     const capped = it.sup != null && it.sup < shelf
     /* Автоматична роздрібна — ціна продавця, обмежена найдешевшим постачальником. До вхідної її не піднімають. */
     return { v: capped ? it.sup : shelf, manual: false, capped, buy, shelf, below: buy != null && shelf < buy - 0.005 }
@@ -6100,7 +6164,7 @@ class Component extends DCLogic {
     if (!tab) return { lg: {} }
     const lg = {
       tabs: [
-        { key: 'stock', label: 'Залишки', count: null }, { key: 'receipts', label: 'Прихід', count: null },
+        { key: 'stock', label: 'Залишки', count: null }, { key: 'receipts', label: 'Прихід', count: s.lReceipts.filter((r) => r.state === 'draft').length || null },
         { key: 'sale', label: 'Продаж', count: s.lBasket.length || null },
         { key: 'docs', label: 'Документи', count: s.lDocs.filter((d) => d.type === 'inv' && d.state === 'draft').length || null },
         { key: 'refs', label: 'Довідники', count: null }
@@ -6304,9 +6368,10 @@ class Component extends DCLogic {
     let autoText = ''
     if (pAuto.v == null) autoText = 'Без ціни продавця роздрібної немає — позиції не буде на сайті.'
     else {
+      const RULE = { vipro: 'найнижча ціна VIPro на avto.pro з націнкою сайту', stuckSup: 'висяк: закупівельна найдешевшого постачальника − 10 %, з націнкою сайту', stuckVipro: 'висяк: найнижча ціна VIPro на avto.pro − 10 %, з націнкою сайту', stuckSgn: 'висяк: ціна на складі СГН avto.pro з націнкою сайту' }
       const parts = ['ціна продавця ' + uah2(pAuto.shelf)]
       if (pAuto.capped) parts.push('обмежена найдешевшим постачальником ' + uah2(it.sup))
-      autoText = 'Автоматично ' + uah2(pAuto.v) + ': ' + parts.join(', ') + '.'
+      autoText = 'Автоматично ' + uah2(pAuto.v) + ': ' + (pAuto.rule ? RULE[pAuto.rule] : parts.join(', ')) + '.'
     }
     const conv = (k) => { const e = eOf(f, k); if (e == null) return ''; return f[k + 'U'] === 'EUR' ? '= ' + uah2(e * rate) + ' за курсом ' + rate + ' ₴' : '= ' + eur2(e) }
     const prices = [
@@ -6422,58 +6487,82 @@ class Component extends DCLogic {
   }
 
   /* Прихід */
-  lRcSum(r) { return r.lines.reduce((a, l) => a + l.qty * l.buy, 0) }
+  lRcSum(r) { return r.lines.reduce((a, l) => a + (l.buy == null ? 0 : l.qty * l.buy), 0) }
   lvReceipts() {
-    const s = this.state
+    const s = this.state, rate = s.lRate.cur
     const all = s.lReceipts.slice().sort((a, b) => b.id - a.id)
     const { shown, pg } = this.lPager('receipts', all.length, 20, 'Це всі приходи з 01.12, коли склад перенесли з програми.')
     const rows = all.slice(0, shown).map((r) => {
-      const sup = s.lSups.find((x) => x.id === r.sup)
-      return { no: '№ ' + r.id, date: r.date, sup: sup ? sup.name : '—', inv: r.inv || '—', lines: pl(r.lines.length, ['позиція', 'позиції', 'позицій']), sum: uah2(this.lRcSum(r)),
-        stLabel: r.state === 'posted' ? 'Проведено' : 'Скасовано', stTone: r.state === 'posted' ? 'best-date' : 'analog', open: () => this.go('receipt', r.id) }
+      const f = r.state === 'draft' ? r.form : null
+      const sup = s.lSups.find((x) => x.id === Number(f ? f.sup : r.sup))
+      const fl = f ? f.lines.filter((l) => l.id || l.isNew) : r.lines
+      const fsum = f ? f.lines.reduce((a, l) => a + (toNum(l.qty) > 0 && toNum(l.buy) > 0 ? toNum(l.qty) * toNum(l.buy) : 0), 0) * (f.unit === 'EUR' ? rate : 1) : 0
+      const st = DOC_STATE[r.state] || []
+      return { no: '№ ' + r.id, date: f ? f.date : r.date, sup: sup ? sup.name : '—', inv: (f ? f.inv : r.inv) || '—', lines: pl(fl.length, ['позиція', 'позиції', 'позицій']), sum: uah2(f ? fsum : this.lRcSum(r)),
+        stLabel: st[0], stTone: st[1], open: () => this.go('receipt', r.id) }
     })
-    return { rows, pg, has: rows.length > 0, none: rows.length === 0, add: () => this.go('receipt', 'new') }
+    return { rows, pg, has: rows.length > 0, none: rows.length === 0, add: () => this.go('receipt', 'new'), ok: s.lRcOk, hasOk: !!s.lRcOk }
   }
-  lRcBlank() { return { sup: '', inv: '', date: '10.12.2026', unit: 'UAH', addSup: false, supName: '', lines: [{ ...this.lRcLine(), k: 1 }], tried: false, focus: null } }
-  lRcLine() { return { k: this.kNext(), id: null, q: '', isNew: false, code: '', brand: '', name: '', qty: '1', buy: '', shelf: '', sub: null, gq: null } }
+  lRcBlank() { return { key: 'new', sup: '', inv: '', date: L_NOW, unit: 'UAH', addSup: false, supName: '', lines: [{ ...this.lRcLine(), k: 1 }], tried: false, focus: null } }
+  lRcLine() { return { k: this.kNext(), id: null, q: '', isNew: false, code: '', brand: '', name: '', qty: '1', buy: '', shelf: '', sub: null, gq: null, orig: 0, buyLeft: false } }
+  /* Проведений прихід у формі: ціни рядків — як у приході, у валюті, якою їх вводили. */
+  lRcFromPosted(r) {
+    const rate = this.state.lRate.cur
+    return { key: r.id, sup: r.sup == null ? '' : String(r.sup), inv: r.inv || '', date: r.date, unit: r.unit, addSup: false, supName: '', tried: false, focus: null,
+      lines: r.lines.map((l, i) => ({ k: 1000 + i, id: l.id, q: '', isNew: false, code: '', brand: '', name: '', qty: String(l.qty), buy: l.buy == null ? '' : inp2(r.unit === 'EUR' ? l.buy / rate : l.buy), shelf: '', sub: null, gq: null, orig: l.qty, buyLeft: false })) }
+  }
+  /* Питання перед незворотною дією: той самий діалог, що «Видалити документ». */
+  lAsk(title, text, yes, icon, run) { this.setState({ lCf: { title, text, yes, no: yes.startsWith('Видалити') ? 'Не видаляти' : 'Не скасовувати', icon, run } }) }
   lvReceipt() {
     const s = this.state
-    if (s.param === 'new') return this.lvReceiptNew()
+    if (s.param === 'new') return this.lvRcForm(null)
     const r = s.lReceipts.find((x) => x.id === s.param)
     if (!r) return { missing: true, back: () => this.go('receipts') }
+    if (r.state === 'draft' || (r.state === 'posted' && s.lRcEdit === r.id)) return this.lvRcForm(r)
     const sup = s.lSups.find((x) => x.id === r.sup)
     const lines = r.lines.map((l) => {
       const it = s.lItems.find((x) => x.id === l.id) || {}
-      return { code: it.code, brand: it.brand, name: it.name, qty: num(l.qty), buy: uah2(l.buy), sum: uah2(l.qty * l.buy), noPrice: it.shelfE == null }
+      return { code: it.code, brand: it.brand, name: it.name, href: '#item/' + it.id, qty: num(l.qty), buy: l.buy == null ? '—' : uah2(l.buy), sum: l.buy == null ? '—' : uah2(l.qty * l.buy), noPrice: it.shelfE == null }
     })
     const ref = s.lRcRefuse && s.lRcRefuse.id === r.id ? s.lRcRefuse : null
+    const st = DOC_STATE[r.state] || []
+    const doCancel = () => {
+      const bad = []
+      r.lines.forEach((l) => { const it = s.lItems.find((x) => x.id === l.id); const free = this.lFree(it); if (free < l.qty) bad.push(it.brand + ' ' + it.code + ' — прийшло ' + l.qty + ' шт, вільно лише ' + free + ' шт' + (it.res ? ' (' + it.res + ' у резерві, ' + it.resRef + ')' : '') + '.') })
+      if (bad.length) { this.setState({ lRcRefuse: { id: r.id, lines: bad }, lRcOk: '', lCf: null }); return }
+      const items = s.lItems.map((y) => { const l = r.lines.find((z) => z.id === y.id); return l ? { ...y, qty: y.qty - l.qty } : y })
+      this.setState({ lItems: lUnarch(items), lReceipts: s.lReceipts.map((x) => (x.id === r.id ? { ...x, state: 'cancelled' } : x)), lMoves: this.lMoved(s.lMoves, items, r.lines.map((l) => [l.id, 'Скасування приходу', -l.qty, 'Прихід № ' + r.id])), lRcRefuse: null, lCf: null, lRcOk: 'Прихід № ' + r.id + ' скасовано, кількості на складі зменшено.' })
+    }
     return {
-      isNew: false, isView: true, title: 'Прихід № ' + r.id, back: () => this.go('receipts'),
+      isNew: false, isView: true, showBadge: true, title: 'Прихід № ' + r.id, back: () => this.go('receipts'),
       info: [{ k: 'Постачальник', v: sup ? sup.name : '—' }, { k: '№ накладної', v: r.inv || '—' }, { k: 'Дата', v: r.date }, { k: 'Ціни вводили в', v: r.unit === 'EUR' ? '€ (суми — у гривні на день приходу)' : '₴' }, { k: 'Провів', v: r.who }],
-      stLabel: r.state === 'posted' ? 'Проведено' : 'Скасовано', stTone: r.state === 'posted' ? 'best-date' : 'analog',
+      stLabel: st[0], stTone: st[1],
       lines, total: uah2(this.lRcSum(r)), canCancel: r.state === 'posted', cancelled: r.state === 'cancelled',
       ok: s.lRcOk, hasOk: !!s.lRcOk, refused: !!ref, refuseLines: ref ? ref.lines.map((t) => ({ t })) : [],
-      cancel: () => {
-        const bad = []
-        r.lines.forEach((l) => { const it = s.lItems.find((x) => x.id === l.id); const free = this.lFree(it); if (free < l.qty) bad.push(it.brand + ' ' + it.code + ' — прийшло ' + l.qty + ' шт, вільно лише ' + free + ' шт' + (it.res ? ' (' + it.res + ' у резерві, ' + it.resRef + ')' : '') + '.') })
-        if (bad.length) { this.setState({ lRcRefuse: { id: r.id, lines: bad }, lRcOk: '' }); return }
-        const items = s.lItems.map((y) => { const l = r.lines.find((z) => z.id === y.id); return l ? { ...y, qty: y.qty - l.qty } : y })
-        this.setState({ lItems: lUnarch(items), lReceipts: s.lReceipts.map((x) => (x.id === r.id ? { ...x, state: 'cancelled' } : x)), lMoves: this.lMoved(s.lMoves, items, r.lines.map((l) => [l.id, 'Скасування приходу', -l.qty, 'Прихід № ' + r.id])), lRcRefuse: null, lRcOk: 'Прихід № ' + r.id + ' скасовано, кількості на складі зменшено.' })
-      }
+      edit: () => this.setState({ lRcEdit: r.id, lRc: null, lRcOk: '', lRcRefuse: null }),
+      cancel: () => this.lAsk('Скасувати прихід № ' + r.id + '?', 'Кількості на складі зменшаться на те, що прийшло з цим приходом. Прихід лишиться в списку як скасований.', 'Скасувати прихід', 'undo-2', doCancel)
     }
   }
-  lvReceiptNew() {
-    const s = this.state, rc = s.lRc || this.lRcBlank()
-    const upd = (fn) => this.setState((x) => ({ lRc: fn(x.lRc || this.lRcBlank()) }))
-    const set = (k) => (e) => { const v = e && e.target ? e.target.value : e; upd((r) => ({ ...r, [k]: v })) }
-    const setLine = (k, patch) => upd((r) => ({ ...r, lines: r.lines.map((l) => (l.k === k ? { ...l, ...patch } : l)) }))
-    const sym = CUR[rc.unit], rate = s.lRate.cur
+  /* Форма приходу: новий, чернетка або проведений, який редагують. */
+  lvRcForm(r) {
+    const s = this.state
+    const mode = !r ? 'new' : r.state === 'draft' ? 'draft' : 'edit', key = r ? r.id : 'new'
+    const base = !r ? this.lRcBlank() : mode === 'draft' ? { ...r.form, key } : this.lRcFromPosted(r)
+    const rc = s.lRc && s.lRc.key === key ? s.lRc : base
+    const upd = (fn) => this.setState((x) => ({ lRc: fn(x.lRc && x.lRc.key === key ? x.lRc : base), lRcOk: '' }))
+    const set = (k) => (e) => { const v = e && e.target ? e.target.value : e; upd((z) => ({ ...z, [k]: v })) }
+    const setLine = (k, patch) => upd((z) => ({ ...z, lines: z.lines.map((l) => (l.k === k ? { ...l, ...patch } : l)) }))
+    const sym = CUR[rc.unit], rate = s.lRate.cur, colU = rc.unit === 'EUR' ? '€' : 'грн'
     const inUnit = (v) => (rc.unit === 'EUR' ? eur2(v) : uah2(v))
-    const errs = { sup: !rc.sup ? 'Оберіть постачальника' : '', inv: '' }
-    let bad = !!(errs.sup || errs.inv)
+    const nowE = (e) => 'зараз ' + (e == null ? 'не задана' : rc.unit === 'EUR' ? eur2(e) : uah2(e * rate))
+    const errs = { sup: !rc.sup ? 'Оберіть постачальника' : '' }
+    let bad = !!errs.sup, noBuy = 0
     const lines = rc.lines.map((l, i) => {
       const it = l.id ? s.lItems.find((x) => x.id === l.id) : null
-      const q = toNum(l.qty), b = toNum(l.buy), sh = l.shelf.trim() ? toNum(l.shelf) : null
+      const q = toNum(l.qty), hasBuy = String(l.buy).trim() !== '', b = hasBuy ? toNum(l.buy) : null, sh = l.shelf.trim() ? toNum(l.shelf) : null
+      /* Частину товару з проведеного приходу вже продано чи зарезервовано: менше за неї рядок не стане. */
+      const lim = mode === 'edit' && it && l.orig ? Math.max(0, l.orig - this.lFree(it)) : 0
+      const limText = lim ? 'Не менше ' + lim + ' шт: їх уже продано або зарезервовано.' : ''
       /* Нова позиція: група — як у наявних позицій з такою самою назвою; немає таких — обирають самі. */
       const nm = l.name.trim().toLowerCase()
       const guess = l.isNew && nm ? (s.lItems.find((x) => x.name.trim().toLowerCase() === nm) || {}).sub || null : null
@@ -6483,76 +6572,122 @@ class Component extends DCLogic {
         item: !it && !l.isNew ? 'Оберіть позицію або додайте нову' : '',
         code: l.isNew && !l.code.trim() ? 'Код' : l.isNew && s.lItems.some((x) => x.code.toLowerCase() === l.code.trim().toLowerCase()) ? 'Код уже є' : '',
         brand: l.isNew && !l.brand.trim() ? 'Виробник' : '', name: l.isNew && !l.name.trim() ? 'Назва' : '',
-        qty: !(q > 0) || !Number.isInteger(q) ? 'Ціле число більше нуля' : '', buy: !(b > 0) ? 'Вкажіть вхідну' : '', shelf: l.shelf.trim() && !(sh > 0) ? 'Більше нуля' : ''
+        qty: !(q > 0) || !Number.isInteger(q) ? 'Ціле число більше нуля' : lim && q < lim ? limText : '',
+        buy: hasBuy && !(b > 0) ? 'Більше нуля' : '', shelf: l.shelf.trim() && !(sh > 0) ? 'Більше нуля' : ''
       }
       const lineBad = Object.values(e).some(Boolean)
       if (lineBad) bad = true
+      /* Порожня «Вхідна» — не помилка: позиція лишає ту вхідну, що має. */
+      const missBuy = (!!it || l.isNew) && !hasBuy
+      if (missBuy) noBuy += 1
       const qn = l.q.trim().toLowerCase()
       const sugg = rc.focus === l.k && !it && !l.isNew && qn ? this.lFind(l.q.trim(), 5, true) : []
-      const showT = rc.tried
+      const showT = rc.tried, locked = lim > 0
+      const limBad = !!(lim && q != null && q < lim)
       return {
         k: l.k, n: i + 1, hasItem: !!it, isNew: l.isNew, isSearch: !it && !l.isNew,
-        itCode: it ? it.code : '', itName: it ? it.brand + ' · ' + it.name : '', itNow: it ? 'на складі ' + it.qty + ' шт, ціна продавця ' + (it.shelfE == null ? 'не задана' : uah2(it.shelfE * rate) + ' (' + eur2(it.shelfE) + ')') : '',
-        curWarn: '',
-        q: l.q, onQ: (e2) => setLine(l.k, { q: e2.target.value }), onFocus: () => upd((r) => ({ ...r, focus: l.k })), onBlur: () => setTimeout(() => upd((r) => (r.focus === l.k ? { ...r, focus: null } : r)), 150),
+        itCode: it ? it.code : '', itName: it ? it.brand + ' · ' + it.name : '', itHref: it ? '#item/' + it.id : '', itNow: it ? 'на складі ' + it.qty + ' шт' : '',
+        curBuy: it ? nowE(it.buyE) : '', curShelf: it ? nowE(it.shelfE) : '',
+        q: l.q, onQ: (e2) => setLine(l.k, { q: e2.target.value }), onFocus: () => upd((z) => ({ ...z, focus: l.k })), onBlur: () => setTimeout(() => upd((z) => (z.focus === l.k ? { ...z, focus: null } : z)), 150),
         sugg: sugg.map(({ it: x, why, cut }) => ({ label: x.code, sub: x.brand + ' · ' + x.name + ' · ' + x.qty + ' шт', arch: !!x.arch, why, whyCut: cut ? 'true' : 'false', pick: () => setLine(l.k, { id: x.id, q: '' }) })),
         archNote: it && it.arch ? 'повернеться з архіву після проведення' : '',
         open: rc.focus === l.k && !it && !l.isNew && !!qn, newLabel: 'Нова позиція «' + l.q.trim() + '»',
         pickNew: () => setLine(l.k, { isNew: true, code: (l.q.trim().toUpperCase().startsWith(L_PREFIX) ? '' : L_PREFIX) + l.q.trim().toUpperCase().replace(/\s+/g, ''), brand: '', name: '' }),
-        change: () => setLine(l.k, { id: null, isNew: false, q: '' }),
+        locked, lockHint: limText, change: () => { if (!locked) setLine(l.k, { id: null, isNew: false, q: '' }) },
         code: l.code, brand: l.brand, name: l.name, onCode: (e2) => setLine(l.k, { code: e2.target.value }), onBrand: (e2) => setLine(l.k, { brand: e2.target.value }), onName: (e2) => setLine(l.k, { name: e2.target.value }),
-        qty: l.qty, buy: l.buy, shelf: l.shelf, onQty: (e2) => setLine(l.k, { qty: e2.target.value }), onBuy: (e2) => setLine(l.k, { buy: e2.target.value }), onShelf: (e2) => setLine(l.k, { shelf: e2.target.value }),
+        qty: l.qty, buy: l.buy, shelf: l.shelf, onBuy: (e2) => setLine(l.k, { buy: e2.target.value }), onShelf: (e2) => setLine(l.k, { shelf: e2.target.value }),
+        onBuyBlur: () => setLine(l.k, { buyLeft: true }),
         shelfPh: it ? 'як зараз' : '—',
         noPrice: l.isNew && !l.shelf.trim(),
-        eItem: showT ? e.item : '', eNew: showT ? [e.code, e.brand, e.name].filter(Boolean).join(', ') : '', eQty: showT ? e.qty : '', eBuy: showT ? e.buy : '', eShelf: showT ? e.shelf : '',
-        bad: showT && lineBad, sum: q > 0 && b > 0 ? inUnit(q * b) : '—',
-        qs: this.lStep(l.qty, { min: 1, label: 'Кількість', set: (v) => setLine(l.k, { qty: v }) }),
+        eItem: showT ? e.item : '', eNew: showT ? [e.code, e.brand, e.name].filter(Boolean).join(', ') : '', eQty: showT && !limBad ? e.qty : '',
+        eBuy: showT || l.buyLeft ? e.buy : '', eShelf: showT ? e.shelf : '',
+        buyNote: missBuy && (l.buyLeft || showT || mode !== 'new') ? 'Вхідну не вказано' : '',
+        bad: (showT && lineBad) || limBad, sum: q > 0 && b > 0 ? inUnit(q * b) : '—',
+        qs: this.lStep(l.qty, { min: Math.max(1, lim), label: 'Кількість', set: (v) => setLine(l.k, { qty: v }) }),
+        qHint: lim && q != null && q <= lim ? limText : '', qTone: limBad ? 'bad' : 'at',
         gValue: l.gq != null ? l.gq : eff ? this.lGLabel(eff) : '', gSettled: l.gq == null && !!eff, gOpen: l.gq != null, gGuess: l.gq == null && !l.sub && !!guess,
         gOpts: l.gq != null ? this.lGFind(l.gq, 10).map((x) => { const [g, sg] = x.label.split(' › '); return { g, sg, pick: () => setLine(l.k, { sub: x.id, gq: null }) } }) : [],
         onGq: (e2) => setLine(l.k, { gq: e2.target.value }), onGFocus: () => setLine(l.k, { gq: '' }), onGBlur: () => setTimeout(() => setLine(l.k, { gq: null }), 150),
         eGroup: showT ? e.group : '',
-        remove: () => upd((r) => ({ ...r, lines: r.lines.length > 1 ? r.lines.filter((z) => z.k !== l.k) : [this.lRcLine()] }))
+        remove: () => { if (!locked) upd((z) => ({ ...z, lines: z.lines.length > 1 ? z.lines.filter((y) => y.k !== l.k) : [this.lRcLine()] })) }
       }
     })
     const total = rc.lines.reduce((a, l) => a + (toNum(l.qty) > 0 && toNum(l.buy) > 0 ? toNum(l.qty) * toNum(l.buy) : 0), 0)
+    const sig = (f) => JSON.stringify([f.sup, f.inv, f.date, f.unit, f.lines.map((l) => [l.id, l.isNew, l.code, l.brand, l.name, String(l.qty), String(l.buy).trim(), l.shelf.trim(), l.sub])])
+    const changed = sig(rc) !== sig(base)
+    const toE = (v) => (v == null ? null : r4(rc.unit === 'EUR' ? v : v / rate)), toU = (v) => (v == null ? null : r2(rc.unit === 'EUR' ? v * rate : v))
+    /* Рядки форми → позиції складу: нові картки, ціни; повертає рядки приходу й зміну кількості по кожній позиції. */
+    const apply = () => {
+      let seqItem = s.lSeq.item, items = s.lItems.slice()
+      const rlines = [], delta = new Map()
+      rc.lines.forEach((l) => {
+        const q = toNum(l.qty), b = String(l.buy).trim() ? toNum(l.buy) : null, sh = l.shelf.trim() ? toNum(l.shelf) : null
+        let id = l.id
+        if (l.isNew) {
+          id = seqItem++
+          const nm2 = l.name.trim().toLowerCase(), sub = l.sub || (items.find((x) => x.name.trim().toLowerCase() === nm2) || {}).sub
+          items.push({ id, code: l.code.trim(), brand: l.brand.trim(), name: l.name.trim(), qty: 0, res: 0, buyE: toE(b), shelfE: toE(sh), manualE: null, part: null, sup: null, note: '', repl: '', sub })
+        } else {
+          items = items.map((x) => (x.id === id ? { ...x, buyE: b != null ? toE(b) : x.buyE, shelfE: sh != null ? toE(sh) : x.shelfE } : x))
+        }
+        delta.set(id, (delta.get(id) || 0) + q)
+        rlines.push({ id, qty: q, buy: toU(b) })
+      })
+      return { items, rlines, delta, seqItem }
+    }
+    const post = () => {
+      if (bad) { upd((z) => ({ ...z, tried: true })); return }
+      const id = r ? r.id : s.lSeq.receipt
+      const { items: it0, rlines, delta, seqItem } = apply()
+      const items = it0.map((x) => (delta.get(x.id) ? { ...x, qty: x.qty + delta.get(x.id) } : x))
+      const rec = { id, date: rc.date, sup: Number(rc.sup), inv: rc.inv.trim(), unit: rc.unit, state: 'posted', who: this.staffName(), lines: rlines }
+      const units = rlines.reduce((a, l) => a + l.qty, 0)
+      this.setState({ lItems: lUnarch(items), lMoves: this.lMoved(s.lMoves, items, [...delta].map(([iid, d]) => [iid, 'Прихід', d, 'Прихід № ' + id])), lReceipts: r ? s.lReceipts.map((x) => (x.id === id ? rec : x)) : [rec, ...s.lReceipts], lSeq: { ...s.lSeq, receipt: r ? s.lSeq.receipt : id + 1, item: seqItem }, lRc: null })
+      this.go('receipt', id, { lRcOk: 'Прихід № ' + id + ' проведено: ' + pl(rlines.length, ['позиція', 'позиції', 'позицій']) + ', ' + units + ' шт.' })
+    }
+    /* Зміни в проведеному приході: склад змінюється лише на різницю. */
+    const postChanges = () => {
+      if (!changed) return
+      if (bad) { upd((z) => ({ ...z, tried: true })); return }
+      const { items: it0, rlines, delta, seqItem } = apply()
+      r.lines.forEach((l) => delta.set(l.id, (delta.get(l.id) || 0) - l.qty))
+      const items = it0.map((x) => (delta.get(x.id) ? { ...x, qty: x.qty + delta.get(x.id) } : x))
+      const moved = [...delta].filter(([, d]) => d).map(([iid, d]) => [iid, 'Зміна приходу', d, 'Прихід № ' + r.id])
+      this.setState({ lItems: lUnarch(items), lMoves: this.lMoved(s.lMoves, items, moved), lReceipts: s.lReceipts.map((x) => (x.id === r.id ? { ...x, date: rc.date, sup: Number(rc.sup), inv: rc.inv.trim(), unit: rc.unit, lines: rlines } : x)), lSeq: { ...s.lSeq, item: seqItem }, lRc: null })
+      this.go('receipt', r.id, { lRcOk: 'Зміни в приході № ' + r.id + ' проведено.' })
+    }
+    const saveDraft = () => {
+      const id = r ? r.id : s.lSeq.receipt
+      const form = { ...rc, key: id, tried: false, focus: null }
+      const rec = { id, date: rc.date, sup: rc.sup ? Number(rc.sup) : null, inv: rc.inv.trim(), unit: rc.unit, state: 'draft', who: this.staffName(), lines: [], form }
+      this.setState({ lReceipts: r ? s.lReceipts.map((x) => (x.id === id ? rec : x)) : [rec, ...s.lReceipts], lSeq: r ? s.lSeq : { ...s.lSeq, receipt: id + 1 }, lRc: null })
+      this.go('receipt', id, { lRcOk: 'Чернетку приходу № ' + id + ' збережено.' })
+    }
+    const st = r ? DOC_STATE[r.state] || [] : []
     return {
-      isNew: true, isView: false, title: 'Новий прихід', back: () => this.go('receipts'),
+      isNew: true, isView: false, showBadge: !!r, stLabel: st[0], stTone: st[1],
+      isNewMode: mode === 'new', isDraftMode: mode === 'draft', isEditMode: mode === 'edit', notEditMode: mode !== 'edit',
+      title: r ? 'Прихід № ' + r.id : 'Новий прихід', back: () => this.go('receipts'),
+      ok: s.lRcOk, hasOk: !!s.lRcOk,
       sups: s.lSups.map((x) => ({ value: String(x.id), label: x.name })), sup: rc.sup, onSup: set('sup'), eSup: rc.tried ? errs.sup : '',
-      addSup: rc.addSup, noAddSup: !rc.addSup, startAddSup: () => upd((r) => ({ ...r, addSup: true })), supName: rc.supName, onSupName: set('supName'),
-      cancelAddSup: () => upd((r) => ({ ...r, addSup: false, supName: '' })),
+      addSup: rc.addSup, noAddSup: !rc.addSup, startAddSup: () => upd((z) => ({ ...z, addSup: true })), supName: rc.supName, onSupName: set('supName'),
+      cancelAddSup: () => upd((z) => ({ ...z, addSup: false, supName: '' })),
       saveSup: () => {
         const name = rc.supName.trim(); if (!name) return
         const id = s.lSeq.sup
-        this.setState((x) => ({ lSups: [...x.lSups, { id, name, phone: '', note: '' }], lSeq: { ...x.lSeq, sup: id + 1 }, lRc: { ...(x.lRc || rc), sup: String(id), addSup: false, supName: '' } }))
+        this.setState((x) => ({ lSups: [...x.lSups, { id, name, phone: '', note: '' }], lSeq: { ...x.lSeq, sup: id + 1 }, lRc: { ...(x.lRc && x.lRc.key === key ? x.lRc : rc), sup: String(id), addSup: false, supName: '' } }))
       },
-      inv: rc.inv, onInv: set('inv'), eInv: rc.tried ? errs.inv : '', date: rc.date, onDate: set('date'),
-      curs: [['UAH', '₴'], ['EUR', '€']].map(([k, label]) => ({ label, on: rc.unit === k, pick: () => set('unit')(k) })), sym,
+      inv: rc.inv, onInv: set('inv'), eInv: '', date: rc.date, onDate: set('date'),
+      curs: [['UAH', '₴'], ['EUR', '€']].map(([k, label]) => ({ label, on: rc.unit === k, pick: () => set('unit')(k) })), sym, colU,
       unitNote: rc.unit === 'EUR' ? 'Ціни рядків — у євро. У приході суми збережуться в гривні за курсом ' + rate + ' ₴ на сьогодні.' : 'Ціни рядків — у гривні. У позиції вони збережуться в євро за курсом ' + rate + ' ₴.',
-      lines, addLine: () => upd((r) => ({ ...r, lines: [...r.lines, this.lRcLine()] })), total: rc.unit === 'EUR' ? eur2(total) + ' = ' + uah2(total * rate) : uah2(total),
-      showBad: rc.tried && bad,
-      post: () => {
-        if (bad) { upd((r) => ({ ...r, tried: true })); return }
-        const id = s.lSeq.receipt
-        const toE = (v) => (v == null ? null : r4(rc.unit === 'EUR' ? v : v / rate)), toU = (v) => r2(rc.unit === 'EUR' ? v * rate : v)
-        let seqItem = s.lSeq.item
-        let items = s.lItems.slice()
-        const rlines = [], movesList = []
-        rc.lines.forEach((l) => {
-          const q = toNum(l.qty), b = toNum(l.buy), sh = l.shelf.trim() ? toNum(l.shelf) : null
-          if (l.isNew) {
-            const nid = seqItem++
-            const nm2 = l.name.trim().toLowerCase(), sub = l.sub || (items.find((x) => x.name.trim().toLowerCase() === nm2) || {}).sub
-            items.push({ id: nid, code: l.code.trim(), brand: l.brand.trim(), name: l.name.trim(), qty: q, res: 0, buyE: toE(b), shelfE: toE(sh), manualE: null, part: null, sup: null, note: '', sub })
-            rlines.push({ id: nid, qty: q, buy: toU(b) }); movesList.push([nid, 'Прихід', q, 'Прихід № ' + id])
-          } else {
-            items = items.map((x) => (x.id === l.id ? { ...x, qty: x.qty + q, buyE: toE(b), shelfE: sh != null ? toE(sh) : x.shelfE } : x))
-            rlines.push({ id: l.id, qty: q, buy: toU(b) }); movesList.push([l.id, 'Прихід', q, 'Прихід № ' + id])
-          }
-        })
-        const units = rlines.reduce((a, l) => a + l.qty, 0)
-        this.setState({ lItems: lUnarch(items), lMoves: this.lMoved(s.lMoves, items, movesList), lReceipts: [{ id, date: rc.date, sup: Number(rc.sup), inv: rc.inv.trim(), unit: rc.unit, state: 'posted', who: this.staffName(), lines: rlines }, ...s.lReceipts], lSeq: { ...s.lSeq, receipt: id + 1, item: seqItem }, lRc: null })
-        this.go('receipt', id, { lRcOk: 'Прихід № ' + id + ' проведено: ' + pl(rlines.length, ['позиція', 'позиції', 'позицій']) + ', ' + units + ' шт.' })
-      }
+      lines, addLine: () => upd((z) => ({ ...z, lines: [...z.lines, this.lRcLine()] })), total: rc.unit === 'EUR' ? eur2(total) + ' = ' + uah2(total * rate) : uah2(total),
+      showBad: rc.tried && bad, noBuyNote: noBuy && !(rc.tried && bad) ? 'Без вхідної ціни: ' + pl(noBuy, ['рядок', 'рядки', 'рядків']) + '. Прихід можна провести.' : '',
+      post, saveDraft, postChanges, changed, unchanged: !changed,
+      cancelEdit: () => this.setState({ lRcEdit: null, lRc: null }),
+      delDraft: () => this.lAsk('Видалити чернетку приходу № ' + r.id + '?', 'Чернетка зникне зі списку. Відновити її не можна.', 'Видалити', 'trash-2', () => {
+        this.setState({ lReceipts: s.lReceipts.filter((x) => x.id !== r.id), lCf: null })
+        this.go('receipts', null, { lRcOk: 'Чернетку приходу № ' + r.id + ' видалено.' })
+      })
     }
   }
 
@@ -6576,7 +6711,7 @@ class Component extends DCLogic {
       const over = n > free, atMax = n === free
       const err = !(n > 0) || !Number.isInteger(n) ? 'Вкажіть кількість' : over ? 'Вільно лише ' + free + ' шт.' : !(pr > 0) ? 'Вкажіть ціну' : ''
       const setB = (k) => (e) => { const v = e.target.value; this.setState((x) => ({ lBasket: x.lBasket.map((z) => (z.k === b.k ? { ...z, [k]: v } : z)), lSaleOk: '' })) }
-      return { k: b.k, code: it.code, name: it.brand + ' · ' + it.name, free: 'вільно ' + free + ' шт', qty: b.qty, price: b.price, onQty: setB('qty'), onPrice: setB('price'),
+      return { k: b.k, code: it.code, name: it.brand + ' · ' + it.name, href: '#item/' + it.id, free: 'вільно ' + free + ' шт', qty: b.qty, price: b.price, onQty: setB('qty'), onPrice: setB('price'),
         sum: n > 0 && pr > 0 ? uah(n * pr) : '—', err, bad: !!err, qtyLabel: 'Кількість: ' + it.code, priceLabel: 'Ціна: ' + it.code,
         /* Верхня межа рядка продажу — вільний залишок: на ній «+» вимкнено, вище — помилка тим самим текстом. */
         qs: this.lStep(b.qty, { min: 1, max: free, label: 'Кількість: ' + it.code, set: (v) => this.setState((x) => ({ lBasket: x.lBasket.map((z) => (z.k === b.k ? { ...z, qty: v } : z)), lSaleOk: '' })) }),
@@ -6610,11 +6745,11 @@ class Component extends DCLogic {
           return {
             no: '№ ' + x.no, at: x.at, pay: PAYS[x.pay], who: x.who, n: pl(x.lines.length, ['позиція', 'позиції', 'позицій']), sum: uah(xs), open, expanded: open ? 'true' : 'false', cancelled: !!x.cancelled, live: !x.cancelled,
             icon: open ? 'chevron-down' : 'chevron-right', toggle: () => this.setState({ lOpenSale: open ? null : x.no }),
-            lines: x.lines.map((l) => { const it = s.lItems.find((y) => y.id === l.id) || {}; return { code: it.code, name: it.brand + ' · ' + it.name, qp: l.qty + ' × ' + uah(l.price), sum: uah(l.qty * l.price) } }),
-            cancel: () => {
+            lines: x.lines.map((l) => { const it = s.lItems.find((y) => y.id === l.id) || {}; return { code: it.code, name: it.brand + ' · ' + it.name, href: '#item/' + it.id, qp: l.qty + ' × ' + uah(l.price), sum: uah(l.qty * l.price) } }),
+            cancel: () => this.lAsk('Скасувати продаж № ' + x.no + '?', 'Товар повернеться на склад. Продаж лишиться в журналі як скасований.', 'Скасувати продаж', 'undo-2', () => {
               const items = s.lItems.map((y) => { const l = x.lines.find((z) => z.id === y.id); return l ? { ...y, qty: y.qty + l.qty } : y })
-              this.setState({ lItems: lUnarch(items), lSales: s.lSales.map((z) => (z.no === x.no ? { ...z, cancelled: true } : z)), lMoves: this.lMoved(s.lMoves, items, x.lines.map((l) => [l.id, 'Скасування продажу', l.qty, 'Продаж № ' + x.no])), lSaleOk: 'Продаж № ' + x.no + ' скасовано, товар повернуто на склад.' })
-            }
+              this.setState({ lCf: null, lItems: lUnarch(items), lSales: s.lSales.map((z) => (z.no === x.no ? { ...z, cancelled: true } : z)), lMoves: this.lMoved(s.lMoves, items, x.lines.map((l) => [l.id, 'Скасування продажу', l.qty, 'Продаж № ' + x.no])), lSaleOk: 'Продаж № ' + x.no + ' скасовано, товар повернуто на склад.' })
+            })
           }
         })
       }
@@ -6674,27 +6809,30 @@ class Component extends DCLogic {
     const d = s.lDoc && s.lDoc.key === s.param ? s.lDoc.doc : baseDoc
     const dirty = isNewDoc || JSON.stringify(d) !== JSON.stringify(baseDoc)
     const isInv = d.type === 'inv', isBill = !isInv
-    const ro = isInv && d.state !== 'draft'
+    /* Проведену накладну редагують на місці: склад зміниться лише на різницю після «Провести зміни». */
+    const editPosted = isInv && !!saved && saved.state === 'posted' && s.lDocEdit === saved.id
+    const ro = isInv && d.state !== 'draft' && !editPosted
+    const origOf = (id) => (editPosted ? saved.lines.filter((l) => l.src === 'stock' && l.id === id).reduce((a, l) => a + l.qty, 0) : 0)
     const upd = (fn) => this.setState((x) => ({ lDoc: { key: s.param, doc: fn(x.lDoc && x.lDoc.key === s.param ? x.lDoc.doc : baseDoc) }, lDocOk: '' }))
     const set = (k) => (e) => { const v = e && e.target ? e.target.value : e; upd((z) => ({ ...z, [k]: v })) }
     const try_ = s.lDocTry
     const lines = d.lines.map((l, i) => {
       const it = l.src === 'stock' ? s.lItems.find((x) => x.id === l.id) : null
       const nm = l.src === 'nom' ? s.lNom.find((x) => x.id === l.nom) : null
-      const n = toNum(l.qty), pr = toNum(l.price), free = this.lFree(it)
-      const over = isInv && it && n > free
+      const n = toNum(l.qty), pr = toNum(l.price), free = this.lFree(it), avail = free + (it ? origOf(it.id) : 0)
+      const over = isInv && !ro && it && n > avail
       const setL = (k) => (e) => { const v = e.target.value; upd((z) => ({ ...z, lines: z.lines.map((y, j) => (j === i ? { ...y, [k]: v } : y)) })) }
-      return { n: i + 1, isStock: !!it, isNom: !!nm, src: it ? 'Зі складу' : 'З номенклатури', srcTone: it ? 'staff' : 'neutral', code: it ? it.code : nm ? nm.code : '', name: it ? it.brand + ' ' + it.name : nm ? nm.name : '', unit: it ? 'шт' : nm ? nm.unit : '',
-        hint: it ? 'вільно ' + free + ' шт' : nm ? (nm.kind === 'service' ? 'послуга' : 'товар, склад не змінюється') : '',
+      return { n: i + 1, isStock: !!it, isNom: !!nm, href: it ? '#item/' + it.id : '', src: it ? 'Зі складу' : 'З номенклатури', srcTone: it ? 'staff' : 'neutral', code: it ? it.code : nm ? nm.code : '', name: it ? it.brand + ' ' + it.name : nm ? nm.name : '', unit: it ? 'шт' : nm ? nm.unit : '',
+        hint: it ? (editPosted ? 'вільно ще ' + free + ' шт' : 'вільно ' + free + ' шт') : nm ? (nm.kind === 'service' ? 'послуга' : 'товар, склад не змінюється') : '',
         qty: l.qty, price: l.price, onQty: setL('qty'), onPrice: setL('price'), sum: n > 0 && pr >= 0 && pr != null ? grn(n * pr) : '—',
         qs: this.lStep(l.qty, { min: 1, label: 'Кількість', set: (v) => upd((z) => ({ ...z, lines: z.lines.map((y, j) => (j === i ? { ...y, qty: v } : y)) })) }),
         qtyText: num(n || 0), priceText: pr == null ? '—' : grn(pr),
-        err: (try_ || over) && over ? 'Вільно лише ' + free + ' шт.' : try_ && (!(n > 0) || !Number.isInteger(n)) ? 'Вкажіть кількість' : try_ && !(pr > 0) ? 'Вкажіть ціну' : '', over,
+        err: (try_ || over) && over ? 'Вільно лише ' + avail + ' шт.' : try_ && (!(n > 0) || !Number.isInteger(n)) ? 'Вкажіть кількість' : try_ && !(pr > 0) ? 'Вкажіть ціну' : '', over,
         remove: () => upd((z) => ({ ...z, lines: z.lines.filter((y, j) => j !== i) })) }
     })
     const anyOver = lines.some((l) => l.over)
     const lineErr = lines.some((l) => !(toNum(l.qty) > 0) || !Number.isInteger(toNum(l.qty)) || !(toNum(l.price) > 0))
-    const hErr = { buyer: !d.buyer ? 'Оберіть покупця' : '', no: !(toNum(d.no) > 0) ? 'Номер' : '' }
+    const hErr = { buyer: !d.buyer ? 'Оберіть покупця' : '', no: '' }
     const invalid = !!(hErr.buyer || hErr.no) || lineErr || d.lines.length === 0
     /* додавання рядків */
     const aq = s.lAddQ.trim().toLowerCase()
@@ -6749,12 +6887,25 @@ class Component extends DCLogic {
         upd((z) => ({ ...z, lines: [...z.lines, { src: 'nom', nom: id, qty: '1', price: '' }] }))
         this.setState((x) => ({ lNom: [...x.lNom, { id, code: nn.code.trim(), name: nn.name.trim(), unit: nn.unit.trim(), kind: nn.kind }], lSeq: { ...x.lSeq, nom: id + 1 }, lNomNew: null, lAdd: null, lAddQ: '' }))
       },
-      dirty: dirty && !ro, saveLabel: isNewDoc ? 'Створити документ' : 'Зберегти',
+      dirty: dirty && !ro && !editPosted, saveLabel: isNewDoc ? 'Створити документ' : 'Зберегти',
       save: () => { if (invalid) { this.setState({ lDocTry: true }); return } const id = save(); if (isNewDoc) this.go('doc', id, { lDocOk: 'Документ створено.' }); else this.setState({ lDocOk: 'Збережено.' }) },
       reset: () => (isNewDoc ? this.go('docs') : this.setState({ lDoc: null, lDocTry: false })),
       ok: s.lDocOk, hasOk: !!s.lDocOk,
-      refused: try_ && anyOver, invalidNote: try_ && invalid && !anyOver,
-      canPost: isInv && d.state === 'draft', canCancel: isInv && d.state === 'posted', isCancelled: isInv && d.state === 'cancelled', canInvoice: isBill && !isNewDoc,
+      refused: try_ && anyOver && !editPosted, refusedEdit: try_ && anyOver && editPosted, invalidNote: try_ && invalid && !anyOver,
+      canPost: isInv && d.state === 'draft', canCancel: isInv && d.state === 'posted' && !editPosted, isCancelled: isInv && d.state === 'cancelled', canInvoice: isBill && !isNewDoc,
+      canEdit: isInv && !!saved && saved.state === 'posted' && !editPosted, editPosted, notEditPosted: !editPosted, changed: dirty, unchanged: !dirty,
+      edit: () => this.setState({ lDocEdit: saved.id, lDoc: null, lDocTry: false, lDocOk: '' }),
+      cancelEdit: () => this.setState({ lDocEdit: null, lDoc: null, lDocTry: false }),
+      postChanges: () => {
+        if (!dirty) return
+        if (invalid || anyOver) { this.setState({ lDocTry: true }); return }
+        const sum = (ls) => { const m = new Map(); ls.filter((l) => l.src === 'stock').forEach((l) => m.set(l.id, (m.get(l.id) || 0) + toNum(l.qty))); return m }
+        const before = sum(saved.lines), after = sum(d.lines)
+        const deltas = [...new Set([...before.keys(), ...after.keys()])].map((id) => [id, (after.get(id) || 0) - (before.get(id) || 0)]).filter(([, x]) => x)
+        const items = s.lItems.map((y) => { const z = deltas.find((q) => q[0] === y.id); return z ? { ...y, qty: y.qty - z[1] } : y })
+        save()
+        this.setState({ lItems: lUnarch(items), lMoves: this.lMoved(s.lMoves, items, deltas.map(([id, x]) => [id, 'Зміна накладної', -x, 'Видаткова накладна № ' + d.no])), lDocEdit: null, lDocOk: 'Зміни в накладній № ' + d.no + ' проведено.' })
+      },
       post: () => {
         if (invalid || anyOver) { this.setState({ lDocTry: true }); return }
         const sl = d.lines.filter((l) => l.src === 'stock').map((l) => ({ id: l.id, qty: toNum(l.qty) }))
@@ -6763,27 +6914,29 @@ class Component extends DCLogic {
         this.setState({ lItems: lUnarch(items), lMoves: this.lMoved(s.lMoves, items, sl.map((l) => [l.id, 'Документ № ' + d.no, -l.qty, 'Видаткова накладна № ' + d.no])), lDocOk: 'Накладну № ' + d.no + ' проведено' + (sl.length ? ', товар списано зі складу.' : '.') })
         if (isNewDoc) this.go('doc', id, { lDocOk: 'Накладну № ' + d.no + ' проведено.' })
       },
-      cancel: () => {
+      cancel: () => this.lAsk('Скасувати накладну № ' + saved.no + '?', 'Товар зі складу повернеться на склад. Накладна лишиться в списку як скасована.', 'Скасувати накладну', 'undo-2', () => {
         const sl = saved.lines.filter((l) => l.src === 'stock')
         const items = s.lItems.map((y) => { const q = sl.filter((z) => z.id === y.id).reduce((a, z) => a + z.qty, 0); return q ? { ...y, qty: y.qty + q } : y })
-        this.setState({ lItems: lUnarch(items), lDocs: s.lDocs.map((x) => (x.id === saved.id ? { ...x, state: 'cancelled' } : x)), lMoves: this.lMoved(s.lMoves, items, sl.map((l) => [l.id, 'Скасування документа', l.qty, 'Видаткова накладна № ' + saved.no])), lDoc: null, lDocOk: 'Накладну № ' + saved.no + ' скасовано' + (sl.length ? ', товар повернуто на склад.' : '.') })
-      },
+        this.setState({ lItems: lUnarch(items), lDocs: s.lDocs.map((x) => (x.id === saved.id ? { ...x, state: 'cancelled' } : x)), lMoves: this.lMoved(s.lMoves, items, sl.map((l) => [l.id, 'Скасування документа', l.qty, 'Видаткова накладна № ' + saved.no])), lDoc: null, lCf: null, lDocOk: 'Накладну № ' + saved.no + ' скасовано' + (sl.length ? ', товар повернуто на склад.' : '.') })
+      }),
       toInvoice: () => {
         const id = s.lSeq.doc, no = s.lSeq.inv
         const inv = { id, type: 'inv', no, date: L_NOW, buyer: saved.buyer, seller: saved.seller, basis: 'Рахунок на оплату № ' + saved.no + ' від ' + saved.date, state: 'draft', lines: clone(saved.lines) }
         this.setState({ lDocs: [inv, ...s.lDocs], lSeq: { ...s.lSeq, doc: id + 1, inv: no + 1 } })
         this.go('doc', id, { lDocOk: 'Накладну № ' + no + ' створено з рахунку № ' + saved.no + '. Перевірте й проведіть.' })
       },
-      print: () => this.go('print', d.id), canPrint: !isNewDoc,
-      owner, canDelete: !isNewDoc,
+      print: () => { if (!(dirty && !isNewDoc)) this.go('print', d.id) }, canPrint: !isNewDoc, printOff: dirty && !isNewDoc,
+      owner, canDelete: !isNewDoc && !editPosted,
       del: () => this.setState({ lDel: d.id })
     }
   }
   lvDelDlg() {
-    const s = this.state, d = s.lDel != null ? s.lDocs.find((x) => x.id === s.lDel) : null
+    const s = this.state
+    if (s.lCf) { const c = s.lCf, close = () => this.setState({ lCf: null }); return { on: true, title: c.title, text: c.text, no: c.no, yes: c.yes, icon: c.icon, close, onKey: (e) => { if (e.key === 'Escape') close() }, confirm: c.run } }
+    const d = s.lDel != null ? s.lDocs.find((x) => x.id === s.lDel) : null
     if (!d) return { on: false }
     return {
-      on: true, title: 'Видалити ' + (d.type === 'inv' ? 'видаткову накладну' : 'рахунок на оплату') + ' № ' + d.no + '?',
+      on: true, no: 'Не видаляти', yes: 'Видалити', icon: 'trash-2', title: 'Видалити ' + (d.type === 'inv' ? 'видаткову накладну' : 'рахунок на оплату') + ' № ' + d.no + '?',
       text: d.type === 'inv' && d.state === 'posted' ? 'Накладну проведено: її товар повернеться на склад. Документ зникне зі списку, його номер більше не використовується.' : 'Документ зникне зі списку, його номер більше не використовується. Відновити його не можна.',
       close: () => this.setState({ lDel: null }), onKey: (e) => { if (e.key === 'Escape') this.setState({ lDel: null }) },
       confirm: () => {
