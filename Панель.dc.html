@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<head><script src="./_runtime/open-from-disk.js" data-key="5e71715a-3a31-4638-a937-069c98d2e3d6"></script>
+<head><script src="./_runtime/open-from-disk.js" data-key="4934b44b-a913-4e80-8c23-f5a853bb70db"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
@@ -431,6 +431,16 @@
   [data-under] { margin-top: 2px; text-align: right; white-space: normal; }
   [data-warnline] { margin: 2px 0 0; font-size: var(--text-xs); font-weight: 500; line-height: 1.35; color: var(--warning, var(--amber-600)); text-align: right; }
   [data-qhint][data-wide] { display: block; max-width: 160px; margin-left: auto; white-space: normal; text-align: right; }
+  /* «Змінено» — довідка, не попередження: тихіше за «Скасовано», сума лишається помітною. */
+  [data-edited] { display: inline-flex; align-items: center; gap: 3px; font-size: var(--text-xs); font-weight: 500; color: var(--text-muted); white-space: nowrap; }
+  [data-se-act] { display: grid; gap: var(--space-2); }
+  [data-se-status] { font-size: var(--text-sm); font-weight: 500; color: var(--text-strong); }
+  [data-se-bar] { display: none; }
+  @container main (max-width: 999px) {
+    [data-se] [data-se-act], [data-se] [data-se-keys] { display: none; }
+    [data-se-bar] { display: flex; }
+    [data-se-bar] [data-err-line] { margin: 0; }
+  }
   [data-gline] { display: block; margin-top: 2px; font-size: var(--text-2xs); color: var(--text-muted); }
   [data-cbx] { width: 18px; height: 18px; margin: 0; accent-color: var(--ink-800); cursor: pointer; vertical-align: middle; }
   [data-lt] tr[data-sel="true"] td { background: var(--surface-sunken); }
@@ -2956,7 +2966,7 @@
                             <span style="display:inline-flex;color:var(--text-muted)"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="{{ x.icon }}" size="16" hint-size="16px,16px"></x-import></span>
                             <span data-strong="">{{ x.no }}</span>
                             <span data-num="" style="color:var(--text-muted)">{{ x.at }}</span>
-                            <span data-cell=""><span>{{ x.pay }} · {{ x.n }}</span><small>{{ x.who }}</small></span>
+                            <span data-cell=""><span>{{ x.pay }} · {{ x.n }}</span><small>{{ x.who }}<sc-if value="{{ x.isEdited }}" hint-placeholder-val="{{ false }}"> · <span data-edited=""><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="pencil-line" size="11" hint-size="11px,11px"></x-import>Змінено</span></sc-if></small></span>
                             <span style="display:inline-flex;align-items:center;gap:var(--space-2);justify-self:end">
                               <sc-if value="{{ x.cancelled }}" hint-placeholder-val="{{ false }}">
                                 <x-import component-from-global-scope="DesignSystem_d7c4f4.Badge" tone="analog" hint-size="80px,22px">Скасовано</x-import>
@@ -2973,8 +2983,14 @@
                                   <span data-num="" data-strong="">{{ l.sum }}</span>
                                 </div>
                               </sc-for>
+                              <sc-if value="{{ x.isEdited }}" hint-placeholder-val="{{ false }}">
+                                <p data-edited="" style="margin:0"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="pencil-line" size="12" hint-size="12px,12px"></x-import>{{ x.editedNote }}</p>
+                              </sc-if>
                               <sc-if value="{{ x.live }}" hint-placeholder-val="{{ true }}">
-                                <div><button type="button" data-tbtn="" onClick="{{ x.cancel }}">Скасувати продаж</button></div>
+                                <div data-actions="" style="gap:var(--space-5)">
+                                  <button type="button" data-tbtn="" onClick="{{ x.edit }}">Редагувати</button>
+                                  <button type="button" data-tbtn="" onClick="{{ x.cancel }}">Скасувати продаж</button>
+                                </div>
                               </sc-if>
                             </div>
                           </sc-if>
@@ -2995,6 +3011,175 @@
                   </div>
                 </sc-if>
               </section>
+            </div>
+          </sc-if>
+
+          <!-- ═══ Продаж: зміна проведеного ═══ -->
+          <sc-if value="{{ lg.isSaleEdit }}" hint-placeholder-val="{{ false }}">
+            <div data-sale="" data-se="" onKeyDown="{{ lg.se.onKeys }}" style="display:grid;gap:var(--space-6)">
+              <div style="display:grid;gap:var(--space-2)">
+                <button type="button" data-back="" onClick="{{ lg.se.back }}">
+                  <x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="arrow-left" size="15" hint-size="15px,15px"></x-import>
+                  <span>До продажу</span>
+                </button>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3)">
+                  <h1 class="ds-section-title" style="margin:0">{{ lg.se.title }}</h1>
+                  <sc-if value="{{ lg.se.cancelled }}" hint-placeholder-val="{{ false }}">
+                    <x-import component-from-global-scope="DesignSystem_d7c4f4.Badge" tone="analog" hint-size="80px,22px">Скасовано</x-import>
+                  </sc-if>
+                </div>
+                <p data-sub="">{{ lg.se.meta }}<sc-if value="{{ lg.se.isEdited }}" hint-placeholder-val="{{ false }}"> · <span data-edited=""><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="pencil-line" size="12" hint-size="12px,12px"></x-import>{{ lg.se.editedNote }}</span></sc-if></p>
+              </div>
+              <sc-if value="{{ lg.se.editable }}" hint-placeholder-val="{{ true }}">
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Notice" icon="pencil" hint-size="100%,56px">Продаж уже проведено. Склад зміниться лише після «Провести зміни».</x-import>
+              </sc-if>
+              <sc-if value="{{ lg.se.ro }}" hint-placeholder-val="{{ false }}">
+                <x-import component-from-global-scope="DesignSystem_d7c4f4.Notice" icon="lock" hint-size="100%,56px">Скасований продаж не редагують.</x-import>
+              </sc-if>
+              <div data-split="">
+                <section data-sec="">
+                  <sc-if value="{{ lg.se.editable }}" hint-placeholder-val="{{ true }}">
+                    <div data-suggest="" style="max-width:560px">
+                      <label class="ds-field__label" for="se-q">Додати позицію</label>
+                      <input id="se-q" ref="{{ lg.se.qRef }}" class="ds-input" type="search" placeholder="Код, виробник, назва, примітка або замінник" autoComplete="off" disabled="{{ lg.se.sqOff }}" role="combobox" aria-expanded="{{ lg.se.sqOpen }}" value="{{ lg.se.sq }}" onChange="{{ lg.se.onSq }}" onKeyDown="{{ lg.se.onSqKey }}" style="margin-top:6px">
+                      <sc-if value="{{ lg.se.sqOpen }}" hint-placeholder-val="{{ false }}">
+                        <ul data-suggest-list="" role="listbox">
+                          <sc-for list="{{ lg.se.sugg }}" as="o" hint-placeholder-count="3">
+                            <li><button type="button" tabIndex="-1" data-hl="{{ o.hl }}" aria-selected="{{ o.hl }}" onMouseDown="{{ o.pick }}">
+                              <span style="display:flex;justify-content:space-between;gap:var(--space-3)"><span class="t-mono" style="font-size:var(--text-xs)">{{ o.code }}</span><span style="font-size:var(--text-xs);color:var(--text-muted);font-weight:400">{{ o.meta }}</span></span>
+                              <span style="font-weight:400">{{ o.name }}</span>
+                              <sc-if value="{{ o.why }}" hint-placeholder-val="{{ false }}"><span data-why="" data-cut="{{ o.whyCut }}" title="{{ o.why }}">{{ o.why }}</span></sc-if>
+                            </button></li>
+                          </sc-for>
+                          <sc-if value="{{ lg.se.noSugg }}" hint-placeholder-val="{{ false }}">
+                            <li style="padding:10px 14px;font-size:var(--text-sm);color:var(--text-muted)">Нічого не знайдено</li>
+                          </sc-if>
+                        </ul>
+                      </sc-if>
+                    </div>
+                  </sc-if>
+
+                  <sc-if value="{{ lg.se.loading }}" hint-placeholder-val="{{ false }}">
+                    <div data-tw="" aria-busy="true" aria-label="Завантаження продажу">
+                      <table data-lt="" style="min-width:640px">
+                        <thead><tr><th>Позиція</th><th data-r="" style="width:112px">Кількість</th><th data-r="" style="width:120px">Ціна, грн</th><th data-r="" style="width:104px">Сума, грн</th><th style="width:44px"></th></tr></thead>
+                        <tbody>
+                          <sc-for list="{{ lg.se.sk }}" as="k" hint-placeholder-count="8">
+                            <tr>
+                              <td><span style="display:grid;gap:6px"><x-import component-from-global-scope="DesignSystem_d7c4f4.Skeleton" width="96px" height="12px" hint-size="96px,12px"></x-import><x-import component-from-global-scope="DesignSystem_d7c4f4.Skeleton" width="220px" height="14px" hint-size="220px,14px"></x-import></span></td>
+                              <td data-r=""><x-import component-from-global-scope="DesignSystem_d7c4f4.Skeleton" width="105px" height="34px" hint-size="105px,34px"></x-import></td>
+                              <td data-r=""><x-import component-from-global-scope="DesignSystem_d7c4f4.Skeleton" width="104px" height="34px" hint-size="104px,34px"></x-import></td>
+                              <td data-r=""><x-import component-from-global-scope="DesignSystem_d7c4f4.Skeleton" width="64px" height="14px" hint-size="64px,14px"></x-import></td>
+                              <td></td>
+                            </tr>
+                          </sc-for>
+                        </tbody>
+                      </table>
+                    </div>
+                  </sc-if>
+
+                  <sc-if value="{{ lg.se.has }}" hint-placeholder-val="{{ true }}">
+                    <div data-tw="">
+                      <table data-lt="" style="min-width:640px">
+                        <thead><tr><th>Позиція</th><th data-r="" style="width:112px">Кількість</th><th data-r="" style="width:120px">Ціна, грн</th><th data-r="" style="width:104px">Сума, грн</th><th style="width:44px"></th></tr></thead>
+                        <tbody>
+                          <sc-for list="{{ lg.se.lines }}" as="l" hint-placeholder-count="13">
+                            <tr data-bad="{{ l.bad }}">
+                              <td data-wrap="">
+                                <span style="display:grid;gap:2px">
+                                  <a href="{{ l.href }}" target="_blank" rel="noopener" data-itemlink="" title="Відкрити картку позиції в новій вкладці"><span class="t-mono" style="font-size:var(--text-xs)">{{ l.code }}</span><span>{{ l.name }}</span></a>
+                                  <sc-if value="{{ lg.se.editable }}" hint-placeholder-val="{{ true }}"><span style="font-size:var(--text-xs);color:var(--text-muted)">{{ l.free }}</span></sc-if>
+                                </span>
+                              </td>
+                              <td data-r="">
+                                <sc-if value="{{ lg.se.editable }}" hint-placeholder-val="{{ true }}">
+                                  <div class="ds-qty" data-qty="sm">
+                                    <button type="button" tabIndex="-1" aria-label="Зменшити кількість" disabled="{{ l.qs.decOff }}" onClick="{{ l.qs.dec }}"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="minus" size="14" hint-size="14px,14px"></x-import></button>
+                                    <input type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off" aria-label="{{ l.qs.label }}" value="{{ l.qs.v }}" onChange="{{ l.qs.on }}" onKeyDown="{{ l.qs.key }}">
+                                    <button type="button" tabIndex="-1" aria-label="Збільшити кількість" disabled="{{ l.qs.incOff }}" onClick="{{ l.qs.inc }}"><x-import component-from-global-scope="DesignSystem_d7c4f4.Icon" name="plus" size="14" hint-size="14px,14px"></x-import></button>
+                                  </div>
+                                  <sc-if value="{{ l.qHint }}" hint-placeholder-val="{{ false }}"><span data-qhint="{{ l.qTone }}" role="status">{{ l.qHint }}</span></sc-if>
+                                </sc-if>
+                                <sc-if value="{{ lg.se.ro }}" hint-placeholder-val="{{ false }}"><span data-num="">{{ l.qtyText }}</span></sc-if>
+                              </td>
+                              <td data-r="">
+                                <sc-if value="{{ lg.se.editable }}" hint-placeholder-val="{{ true }}"><input class="ds-input" data-num="" aria-label="{{ l.priceLabel }}" inputMode="decimal" value="{{ l.price }}" onChange="{{ l.onPrice }}" style="width:104px;text-align:right"></sc-if>
+                                <sc-if value="{{ lg.se.ro }}" hint-placeholder-val="{{ false }}"><span data-num="">{{ l.priceText }}</span></sc-if>
+                              </td>
+                              <td data-r=""><span data-strong="">{{ l.sum }}</span></td>
+                              <td>
+                                <sc-if value="{{ lg.se.editable }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="DesignSystem_d7c4f4.IconButton" icon="trash-2" label="Прибрати з продажу" onClick="{{ l.remove }}" hint-size="44px,44px"></x-import></sc-if>
+                              </td>
+                            </tr>
+                            <sc-if value="{{ l.bad }}" hint-placeholder-val="{{ false }}">
+                              <sc-if value="{{ l.otherErr }}" hint-placeholder-val="{{ false }}"><tr data-bad="true"><td colSpan="5" style="padding-top:0"><p data-err-line="" role="alert" style="text-align:right">{{ l.otherErr }}</p></td></tr></sc-if>
+                            </sc-if>
+                          </sc-for>
+                        </tbody>
+                      </table>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ lg.se.empty }}" hint-placeholder-val="{{ false }}">
+                    <p data-empty-line="">У продажу має лишитися хоча б одна позиція. Щоб повернути весь товар, скасуйте продаж.</p>
+                  </sc-if>
+                </section>
+
+                <aside data-sticky="">
+                  <div data-aside-box="">
+                    <section>
+                      <h2 class="t-eyebrow" data-h2="" id="se-pay-l">Оплата</h2>
+                      <sc-if value="{{ lg.se.editable }}" hint-placeholder-val="{{ true }}">
+                        <div data-seg="" role="radiogroup" aria-labelledby="se-pay-l" style="width:100%">
+                          <sc-for list="{{ lg.se.pays }}" as="p" hint-placeholder-count="3">
+                            <button type="button" role="radio" aria-checked="{{ p.on }}" data-on="{{ p.on }}" onClick="{{ p.pick }}" style="flex:1 1 0">{{ p.label }}</button>
+                          </sc-for>
+                        </div>
+                      </sc-if>
+                      <sc-if value="{{ lg.se.ro }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-size:var(--text-md);color:var(--text-strong)">{{ lg.se.payText }}</p></sc-if>
+                      <div data-kv="" data-total="" style="font-size:var(--text-md)"><dt>Разом, {{ lg.se.count }}</dt><dd>
+                        <sc-if value="{{ lg.se.ready }}" hint-placeholder-val="{{ true }}">{{ lg.se.total }}</sc-if>
+                        <sc-if value="{{ lg.se.loading }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="DesignSystem_d7c4f4.Skeleton" width="88px" height="18px" hint-size="88px,18px"></x-import></sc-if>
+                      </dd></div>
+                      <sc-if value="{{ lg.se.editable }}" hint-placeholder-val="{{ true }}">
+                        <div data-se-act="">
+                          <sc-if value="{{ lg.se.changed }}" hint-placeholder-val="{{ false }}"><span data-se-status="">Є непроведені зміни</span></sc-if>
+                        <sc-if value="{{ lg.se.showBad }}" hint-placeholder-val="{{ false }}"><p data-err-line="" role="alert">Виправте позначені поля — зміни не проведено.</p></sc-if>
+                        <sc-if value="{{ lg.se.conflict }}" hint-placeholder-val="{{ false }}"><p data-err-line="" role="alert">Цей продаж уже змінив хтось інший. Оновіть сторінку, щоб побачити останню версію.</p></sc-if>
+                          <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="dark" block="{{ true }}" disabled="{{ lg.se.blocked }}" onClick="{{ lg.se.post }}" hint-size="100%,44px">Провести зміни</x-import>
+                          <button type="button" data-tbtn="muted" onClick="{{ lg.se.cancelEdit }}" style="justify-self:center">Відмінити зміни</button>
+                        </div>
+                      </sc-if>
+                    </section>
+                    <sc-if value="{{ lg.se.editable }}" hint-placeholder-val="{{ true }}">
+                      <section data-se-keys="">
+                        <h2 class="t-eyebrow" data-h2="">Клавіші</h2>
+                        <dl style="display:grid;gap:6px;margin:0;font-size:var(--text-xs);color:var(--text-muted)">
+                          <div data-kv=""><dt><span data-kbd="">Enter</span></dt><dd>додати першу знахідку</dd></div>
+                          <div data-kv=""><dt><span data-kbd="">↑</span> <span data-kbd="">↓</span></dt><dd>вибрати знахідку</dd></div>
+                          <div data-kv=""><dt><span data-kbd="">Tab</span></dt><dd>кількість, ціна, наступний рядок</dd></div>
+                          <div data-kv=""><dt><span data-kbd="">Alt</span> + <span data-kbd="">1</span> <span data-kbd="">2</span> <span data-kbd="">3</span></dt><dd>готівка, картка, безготівка</dd></div>
+                          <div data-kv=""><dt><span data-kbd="">Ctrl</span> + <span data-kbd="">Enter</span></dt><dd>провести зміни</dd></div>
+                        </dl>
+                      </section>
+                    </sc-if>
+                  </div>
+                </aside>
+              </div>
+
+              <sc-if value="{{ lg.se.editable }}" hint-placeholder-val="{{ true }}">
+                <div data-savebar="" data-se-bar="">
+                  <span style="display:grid;gap:2px;min-width:0">
+                    <span style="font-size:var(--text-sm);color:var(--text-muted)">Разом <b data-num="" style="margin-left:4px;font-size:var(--text-md);color:var(--text-strong)">{{ lg.se.total }}</b></span>
+                    <sc-if value="{{ lg.se.changed }}" hint-placeholder-val="{{ false }}"><span data-se-status="">Є непроведені зміни</span></sc-if>
+                        <sc-if value="{{ lg.se.showBad }}" hint-placeholder-val="{{ false }}"><p data-err-line="" role="alert">Виправте позначені поля — зміни не проведено.</p></sc-if>
+                        <sc-if value="{{ lg.se.conflict }}" hint-placeholder-val="{{ false }}"><p data-err-line="" role="alert">Цей продаж уже змінив хтось інший. Оновіть сторінку, щоб побачити останню версію.</p></sc-if>
+                  </span>
+                  <div data-actions="">
+                    <button type="button" data-tbtn="muted" onClick="{{ lg.se.cancelEdit }}">Відмінити зміни</button>
+                    <x-import component-from-global-scope="DesignSystem_d7c4f4.Button" variant="dark" disabled="{{ lg.se.blocked }}" onClick="{{ lg.se.post }}" hint-size="auto,44px">Провести зміни</x-import>
+                  </div>
+                </div>
+              </sc-if>
             </div>
           </sc-if>
 
@@ -4416,7 +4601,7 @@
 </div>
 </sc-if>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;login&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Сесія&quot;}, &quot;loginError&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Немає&quot;, &quot;Невірний логін або пароль&quot;, &quot;Забагато спроб&quot;], &quot;default&quot;: &quot;Немає&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Сесія&quot;}, &quot;role&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Власник&quot;, &quot;Продавець&quot;], &quot;default&quot;: &quot;Власник&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Сесія&quot;}, &quot;shift&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Відкрита&quot;, &quot;Закрита&quot;], &quot;default&quot;: &quot;Відкрита&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Сесія&quot;}, &quot;data&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Робочий день&quot;, &quot;Порожньо&quot;], &quot;default&quot;: &quot;Робочий день&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Дані&quot;}, &quot;ledgerLoad&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Облік&quot;}, &quot;eurState&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Автоматичний&quot;, &quot;Ручний&quot;, &quot;Затримана зміна&quot;, &quot;Не оновлювався&quot;], &quot;default&quot;: &quot;Автоматичний&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Облік&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;login&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Сесія&quot;}, &quot;loginError&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Немає&quot;, &quot;Невірний логін або пароль&quot;, &quot;Забагато спроб&quot;], &quot;default&quot;: &quot;Немає&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Сесія&quot;}, &quot;role&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Власник&quot;, &quot;Продавець&quot;], &quot;default&quot;: &quot;Власник&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Сесія&quot;}, &quot;shift&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Відкрита&quot;, &quot;Закрита&quot;], &quot;default&quot;: &quot;Відкрита&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Сесія&quot;}, &quot;data&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Робочий день&quot;, &quot;Порожньо&quot;], &quot;default&quot;: &quot;Робочий день&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Дані&quot;}, &quot;ledgerLoad&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Облік&quot;}, &quot;eurState&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;Автоматичний&quot;, &quot;Ручний&quot;, &quot;Затримана зміна&quot;, &quot;Не оновлювався&quot;], &quot;default&quot;: &quot;Автоматичний&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Облік&quot;}, &quot;saleConflict&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Облік&quot;}}">
 const uah = (n) => new Intl.NumberFormat('uk-UA').format(Math.round(n)) + '\u00a0₴'
 const num = (n) => new Intl.NumberFormat('uk-UA').format(n)
 const plural = (n, f) => { const a = Math.abs(n) % 100, b = a % 10; return f[(a > 10 && a < 20) ? 2 : b === 1 ? 0 : (b >= 2 && b <= 4) ? 1 : 2] }
@@ -4720,7 +4905,7 @@ const SETTINGS = {
 /* ── Облік: власний склад магазину (§75) ──────────────────────────────────
    Пʼять вкладок — окремі адреси, як «Ціни». Позиції складу перенесено зі старої програми.
    Три ціни: вхідна і ціна продавця — у валюті позиції, роздрібна — завжди в гривні. */
-const LEDGER = { stock: 'stock', item: 'stock', receipts: 'receipts', receipt: 'receipts', sale: 'sale', docs: 'docs', doc: 'docs', print: 'docs', refs: 'refs', rate: 'refs' }
+const LEDGER = { stock: 'stock', item: 'stock', receipts: 'receipts', receipt: 'receipts', sale: 'sale', saleEdit: 'sale', docs: 'docs', doc: 'docs', print: 'docs', refs: 'refs', rate: 'refs' }
 const L_NOW = '10.12.2026'
 const L_PREFIX = 'DR-'
 const CUR = { UAH: '₴', EUR: '€' }
@@ -4876,11 +5061,17 @@ const L_RECEIPTS = [
 const PAYS = { cash: 'Готівка', card: 'Картка', noncash: 'Безготівка' }
 const L_SALES = [
   { no: 121, day: '10.12', at: '10:42', pay: 'cash', who: 'Олена Кравець', lines: [{ id: 5, qty: 2, price: 348 }] },
-  { no: 120, day: '10.12', at: '09:15', pay: 'card', who: 'Олена Кравець', lines: [{ id: 1, qty: 1, price: 486 }, { id: 13, qty: 1, price: 196 }] },
-  { no: 119, day: '09.12', at: '17:40', pay: 'noncash', who: 'Віктор Савченко', lines: [{ id: 6, qty: 1, price: 1180 }] },
+  { no: 120, day: '10.12', at: '09:15', pay: 'card', who: 'Олена Кравець', lines: [
+    { id: 1, qty: 2, price: 486 }, { id: 13, qty: 1, price: 196 }, { id: 2, qty: 2, price: 250 }, { id: 4, qty: 1, price: 299 }, { id: 5, qty: 4, price: 348 },
+    { id: 6, qty: 1, price: 1180 }, { id: 8, qty: 1, price: 356 }, { id: 12, qty: 2, price: 85 }, { id: 3, qty: 1, price: 1556 }, { id: 9, qty: 1, price: 3300 },
+    { id: 11, qty: 1, price: 690 }, { id: 10, qty: 1, price: 2380 }, { id: 7, qty: 1, price: 1180 }] },
+  { no: 119, day: '09.12', at: '17:40', pay: 'noncash', who: 'Віктор Савченко', lines: [{ id: 6, qty: 1, price: 1180 }, { id: 13, qty: 2, price: 196 }], edited: { at: '09.12.2026, 18:02', by: 'Віктор' } },
   { no: 118, day: '09.12', at: '12:05', pay: 'cash', who: 'Олена Кравець', lines: [{ id: 2, qty: 1, price: 250 }] },
-  { no: 117, day: '08.12', at: '16:20', pay: 'card', who: 'Максим Руденко', lines: [{ id: 4, qty: 1, price: 299 }, { id: 12, qty: 2, price: 85 }] }
+  { no: 117, day: '08.12', at: '16:20', pay: 'card', who: 'Максим Руденко', lines: [{ id: 4, qty: 1, price: 299 }, { id: 12, qty: 2, price: 85 }], edited: { at: '08.12.2026, 17:10', by: 'Максим' }, cancelled: true }
 ]
+const L_SALE_DAY = { '10.12': 'Сьогодні, четвер 10.12', '09.12': 'Вчора, середа 09.12', '08.12': 'Вівторок, 08.12', '07.12': 'Понеділок, 07.12', '05.12': 'Субота, 05.12', '04.12': 'Пʼятниця, 04.12', '03.12': 'Четвер, 03.12', '02.12': 'Середа, 02.12', '01.12': 'Вівторок, 01.12' }
+/* «Змінено 09.12, 18:02»: рік — лише для минулих років. */
+const lEditedAt = (at) => { const m = /^(\d\d\.\d\d)\.(\d{4}), (.+)$/.exec(at || ''); return !m ? at : m[2] === '2026' ? m[1] + ', ' + m[3] : m[1] + '.' + m[2] + ', ' + m[3] }
 const L_BUYERS = [
   { id: 1, name: 'ТОВ «Агроспецсервіс»', code: '38451277', addr: '69063, м. Запоріжжя, вул. Космічна, 112', phone: '+380 61 224 18 30', note: '' },
   { id: 2, name: 'ФОП Литвиненко Сергій Іванович', code: '3012409876', addr: '69001, м. Запоріжжя, просп. Соборний, 41, кв. 7', phone: '+380 67 455 20 18', note: '' },
@@ -6057,7 +6248,7 @@ class Component extends DCLogic {
     }
   }
   lCardBlank() {
-    return { lDraft: null, lItemOk: '', lLink: null, lLinkQ: '', lNew: null, lQtyDlg: null, lRc: null, lRcOk: '', lRcRefuse: null, lSq: '', lSqHi: 0, lDoc: null, lDocTry: false, lDocOk: '', lAdd: null, lAddQ: '', lNomNew: null, lBuyerNew: null, lDel: null, lRefForm: null, lRateDlg: null, lGq: null, lMoveDlg: null, lGEdit: null, lGDel: null, lGRefuse: null, lSheet: false, lStockOk: '', lArchDlg: null, lRcEdit: null, lDocEdit: null, lCf: null }
+    return { lDraft: null, lItemOk: '', lLink: null, lLinkQ: '', lNew: null, lQtyDlg: null, lRc: null, lRcOk: '', lRcRefuse: null, lSq: '', lSqHi: 0, lDoc: null, lDocTry: false, lDocOk: '', lAdd: null, lAddQ: '', lNomNew: null, lBuyerNew: null, lDel: null, lRefForm: null, lRateDlg: null, lGq: null, lMoveDlg: null, lGEdit: null, lGDel: null, lGRefuse: null, lSheet: false, lStockOk: '', lArchDlg: null, lRcEdit: null, lDocEdit: null, lCf: null, lSaleEd: null, lSeQ: '', lSeHi: 0 }
   }
   rateInit(p) {
     const k = p.eurState ?? 'Автоматичний'
@@ -6171,13 +6362,14 @@ class Component extends DCLogic {
       ],
       tab, showTabs: ['stock', 'receipts', 'sale', 'docs', 'refs'].includes(s.screen), goTab: (k) => this.go(k),
       isStock: s.screen === 'stock', isItem: s.screen === 'item', isReceipts: s.screen === 'receipts', isReceipt: s.screen === 'receipt',
-      isSale: s.screen === 'sale', isDocs: s.screen === 'docs', isDoc: s.screen === 'doc', isPrint: s.screen === 'print', isRefs: s.screen === 'refs', isRate: s.screen === 'rate'
+      isSale: s.screen === 'sale', isSaleEdit: s.screen === 'saleEdit', isDocs: s.screen === 'docs', isDoc: s.screen === 'doc', isPrint: s.screen === 'print', isRefs: s.screen === 'refs', isRate: s.screen === 'rate'
     }
     if (lg.isStock) lg.st = this.lvStock()
     if (lg.isItem) lg.it = this.lvItem()
     if (lg.isReceipts) lg.rl = this.lvReceipts()
     if (lg.isReceipt) lg.rc = this.lvReceipt()
     if (lg.isSale) lg.sa = this.lvSale()
+    if (lg.isSaleEdit) lg.se = this.lvSaleEdit()
     if (lg.isDocs) lg.dl = this.lvDocs()
     if (lg.isDoc) lg.dc = this.lvDoc()
     if (lg.isPrint) lg.pr = this.lvPrint()
@@ -6728,7 +6920,7 @@ class Component extends DCLogic {
       this.setState({ lItems: lUnarch(items), lMoves: this.lMoved(s.lMoves, items, sl.map((l) => [l.id, 'Продаж', -l.qty, 'Продаж № ' + no])), lSales: [{ no, day: '10.12', at, pay: s.lPay, who: this.staffName(), lines: sl }, ...s.lSales], lSeq: { ...s.lSeq, sale: no + 1 }, lBasket: [], lOpenSale: no,
         lSaleOk: 'Продаж № ' + no + ' проведено: ' + pl(sl.length, ['позиція', 'позиції', 'позицій']) + ' на ' + uah(total) + ', ' + PAYS[s.lPay].toLowerCase() + '.' })
     }
-    const DAY = { '10.12': 'Сьогодні, четвер 10.12', '09.12': 'Вчора, середа 09.12', '08.12': 'Вівторок, 08.12', '07.12': 'Понеділок, 07.12', '05.12': 'Субота, 05.12', '04.12': 'Пʼятниця, 04.12', '03.12': 'Четвер, 03.12', '02.12': 'Середа, 02.12', '01.12': 'Вівторок, 01.12' }
+    const DAY = L_SALE_DAY
     const allDays = [...new Set(s.lSales.map((x) => x.day))]
     const days = allDays.slice(0, s.lDays)
     const dayForms = ['день', 'дні', 'днів']
@@ -6743,7 +6935,7 @@ class Component extends DCLogic {
         sales: list.map((x) => {
           const open = s.lOpenSale === x.no, xs = x.lines.reduce((b, l) => b + l.qty * l.price, 0)
           return {
-            no: '№ ' + x.no, at: x.at, pay: PAYS[x.pay], who: x.who, n: pl(x.lines.length, ['позиція', 'позиції', 'позицій']), sum: uah(xs), open, expanded: open ? 'true' : 'false', cancelled: !!x.cancelled, live: !x.cancelled,
+            no: '№ ' + x.no, at: x.at, pay: PAYS[x.pay], who: x.who, isEdited: !!x.edited, editedNote: x.edited ? 'Змінено ' + lEditedAt(x.edited.at) + ' · ' + x.edited.by : '', edit: () => this.go('saleEdit', x.no), n: pl(x.lines.length, ['позиція', 'позиції', 'позицій']), sum: uah(xs), open, expanded: open ? 'true' : 'false', cancelled: !!x.cancelled, live: !x.cancelled,
             icon: open ? 'chevron-down' : 'chevron-right', toggle: () => this.setState({ lOpenSale: open ? null : x.no }),
             lines: x.lines.map((l) => { const it = s.lItems.find((y) => y.id === l.id) || {}; return { code: it.code, name: it.brand + ' · ' + it.name, href: '#item/' + it.id, qp: l.qty + ' × ' + uah(l.price), sum: uah(l.qty * l.price) } }),
             cancel: () => this.lAsk('Скасувати продаж № ' + x.no + '?', 'Товар повернеться на склад. Продаж лишиться в журналі як скасований.', 'Скасувати продаж', 'undo-2', () => {
@@ -6773,6 +6965,89 @@ class Component extends DCLogic {
       pays: [['cash', 'Готівка'], ['card', 'Картка'], ['noncash', 'Безготівка']].map(([k, label]) => ({ label, on: s.lPay === k, pick: () => this.setState({ lPay: k }) })),
       sell, blocked, hasBad: lines.some((l) => l.bad), clear: () => this.setState({ lBasket: [] }),
       ok: s.lSaleOk, hasOk: !!s.lSaleOk, journal, daysPg, hasJournal: journal.length > 0
+    }
+  }
+
+  /* Продаж: зміна проведеного — окрема сторінка; кошик на «Продажі» лишається як був. */
+  lvSaleEdit() {
+    const s = this.state, no = s.param
+    const x = s.lSales.find((z) => z.no === no)
+    const back = () => this.go('sale', null, { lOpenSale: no })
+    if (!x) return { missing: true, back, title: 'Продаж № ' + no }
+    const loading = this.props.ledgerLoad === true, ro = !!x.cancelled
+    const base = { no, pay: x.pay, lines: x.lines.map((l, i) => ({ k: 'o' + i, id: l.id, qty: String(l.qty), price: String(l.price) })), tried: false, conflict: false }
+    const f = s.lSaleEd && s.lSaleEd.no === no ? s.lSaleEd : base
+    const upd = (fn) => this.setState((z) => ({ lSaleEd: { ...fn(z.lSaleEd && z.lSaleEd.no === no ? z.lSaleEd : base), conflict: false } }))
+    /* Те, що цей продаж уже забрав зі складу, для нього вільне. */
+    const orig = new Map()
+    x.lines.forEach((l) => orig.set(l.id, (orig.get(l.id) || 0) + l.qty))
+    const q = s.lSeQ.trim().toLowerCase()
+    const found = q && !ro ? this.lFind(s.lSeQ.trim(), 6, false) : [], matches = found.map((z) => z.it)
+    const hi = Math.min(s.lSeHi, Math.max(0, matches.length - 1))
+    const add = (it) => {
+      upd((z) => {
+        const has = z.lines.find((b) => b.id === it.id)
+        /* Доданий рядок починається з поточної ціни продавця, як у кошику. */
+        return { ...z, lines: has ? z.lines.map((b) => (b.id === it.id ? { ...b, qty: String((toNum(b.qty) || 0) + 1) } : b)) : [...z.lines, { k: this.kNext(), id: it.id, qty: '1', price: String(this.lShelfUah(it) ?? '') }] }
+      })
+      this.setState({ lSeQ: '', lSeHi: 0 })
+      try { this.seQ && this.seQ.current && this.seQ.current.focus() } catch (e) {}
+    }
+    const lines = f.lines.map((b) => {
+      const it = s.lItems.find((z) => z.id === b.id) || {}
+      const n = toNum(b.qty), pr = toNum(b.price), free = this.lFree(it), avail = free + (orig.get(b.id) || 0)
+      const over = n > avail, atMax = n === avail
+      const err = !(n > 0) || !Number.isInteger(n) ? 'Вкажіть кількість' : over ? 'Вільно лише ' + avail + ' шт.' : !(pr > 0) ? 'Вкажіть ціну' : ''
+      const setL = (patch) => upd((z) => ({ ...z, lines: z.lines.map((y) => (y.k === b.k ? { ...y, ...patch } : y)) }))
+      return { k: b.k, code: it.code, name: it.brand + ' · ' + it.name, href: '#item/' + it.id, free: 'вільно ще ' + free + ' шт', price: b.price, onPrice: (e) => setL({ price: e.target.value }),
+        sum: n > 0 && pr > 0 ? uah(n * pr) : '—', err, bad: !!err, priceLabel: 'Ціна: ' + it.code, qtyText: num(n || 0), priceText: pr == null ? '—' : uah(pr),
+        qs: this.lStep(b.qty, { min: 1, max: avail, label: 'Кількість: ' + it.code, set: (v) => setL({ qty: v }) }),
+        qHint: over || atMax ? 'Вільно лише ' + avail + ' шт.' : '', qTone: over ? 'bad' : 'at', otherErr: err && !over ? err : '',
+        remove: () => upd((z) => ({ ...z, lines: z.lines.filter((y) => y.k !== b.k) })) }
+    })
+    const total = f.lines.reduce((a, b) => a + (toNum(b.qty) > 0 && toNum(b.price) > 0 ? toNum(b.qty) * toNum(b.price) : 0), 0)
+    const sig = (z) => JSON.stringify([z.pay, z.lines.map((l) => [l.id, String(l.qty).trim(), String(l.price).trim()])])
+    const changed = !ro && sig(f) !== sig(base), empty = !ro && f.lines.length === 0, hasBad = lines.some((l) => l.bad)
+    const post = () => {
+      if (!changed || empty) return
+      if (hasBad) { this.setState({ lSaleEd: { ...f, tried: true, conflict: false } }); return }
+      /* Хтось інший провів зміни раніше: нічого не проводимо, введене лишається на сторінці. */
+      if (this.props.saleConflict === true) { this.setState({ lSaleEd: { ...f, tried: false, conflict: true } }); return }
+      const nl = f.lines.map((l) => ({ id: l.id, qty: toNum(l.qty), price: toNum(l.price) }))
+      const after = new Map()
+      nl.forEach((l) => after.set(l.id, (after.get(l.id) || 0) + l.qty))
+      const deltas = [...new Set([...orig.keys(), ...after.keys()])].map((id) => [id, (after.get(id) || 0) - (orig.get(id) || 0)]).filter(([, d]) => d)
+      const items = s.lItems.map((y) => { const z = deltas.find((p) => p[0] === y.id); return z ? { ...y, qty: y.qty - z[1] } : y })
+      const at = L_NOW + ', ' + this.stamp().slice(6), by = this.staffName().split(' ')[0]
+      this.setState({ lItems: lUnarch(items), lMoves: this.lMoved(s.lMoves, items, deltas.map(([id, d]) => [id, 'Зміна продажу', -d, 'Продаж № ' + no])), lSales: s.lSales.map((z) => (z.no === no ? { ...z, pay: f.pay, lines: nl, edited: { at, by } } : z)), lSaleEd: null })
+      this.go('sale', null, { lOpenSale: no, lSaleOk: 'Зміни в продажу № ' + no + ' проведено.' })
+    }
+    if (!this.seQ) this.seQ = React.createRef()
+    return {
+      title: 'Продаж № ' + no, back, loading, ready: !loading, ro, editable: !ro, cancelled: ro,
+      meta: (L_SALE_DAY[x.day] || x.day) + ' · ' + x.at + ' · ' + x.who,
+      isEdited: !!x.edited, editedNote: x.edited ? 'Змінено ' + lEditedAt(x.edited.at) + ' · ' + x.edited.by : '',
+      qRef: this.seQ, sq: s.lSeQ, onSq: (e) => this.setState({ lSeQ: e.target.value, lSeHi: 0 }), sqOff: loading,
+      onSqKey: (e) => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); this.setState({ lSeHi: Math.min(hi + 1, matches.length - 1) }) }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); this.setState({ lSeHi: Math.max(hi - 1, 0) }) }
+        else if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); if (matches[hi]) add(matches[hi]) }
+        else if (e.key === 'Escape') this.setState({ lSeQ: '', lSeHi: 0 })
+      },
+      sqOpen: !!q && !ro, sugg: matches.map((z, i) => ({ why: found[i].why, whyCut: found[i].cut ? 'true' : 'false', code: z.code, name: z.brand + ' · ' + z.name, meta: 'вільно ' + this.lFree(z) + ' шт · ' + (this.lShelfUah(z) == null ? 'без ціни' : uah(this.lShelfUah(z))), hl: i === hi ? 'true' : 'false', pick: () => add(z) })),
+      noSugg: !!q && matches.length === 0,
+      onKeys: (e) => {
+        if (ro) return
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); post() }
+        else if (e.altKey && ['1', '2', '3'].includes(e.key)) { e.preventDefault(); const k = ['cash', 'card', 'noncash'][Number(e.key) - 1]; upd((z) => ({ ...z, pay: k })) }
+      },
+      lines, has: !loading && lines.length > 0, empty: !loading && empty, sk: [1, 2, 3, 4, 5, 6, 7, 8],
+      total: loading ? '' : uah(total), count: pl(lines.length, ['позиція', 'позиції', 'позицій']),
+      pays: [['cash', 'Готівка'], ['card', 'Картка'], ['noncash', 'Безготівка']].map(([k, label]) => ({ label, on: f.pay === k, pick: () => upd((z) => ({ ...z, pay: k })) })),
+      payText: PAYS[x.pay],
+      changed, unchanged: !changed, blocked: loading || !changed || empty, post,
+      cancelEdit: back,
+      showBad: f.tried && hasBad, conflict: !!f.conflict
     }
   }
 
